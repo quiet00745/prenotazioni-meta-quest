@@ -354,3 +354,15 @@ Sì, stile ovunque
 Sì, unisci
 
 ---
+
+## 2026-11-30 12:57 — Claude Code
+
+Prestiti a casa
+
+---
+
+## 2026-11-30 13:01 — Claude Code
+
+Sì, unisci e vai
+
+---

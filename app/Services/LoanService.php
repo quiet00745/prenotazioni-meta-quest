@@ -1,0 +1,199 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Headset;
+use App\Models\Loan;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * Tutte le regole dei prestiti a casa (requisiti R23–R28).
+ *
+ * Ciclo di vita di un prestito:
+ *   in_attesa → (il prof approva) → approvato → (il prof segna la riconsegna) → riconsegnato
+ *            ↘ rifiutato                       ↘ (scade l'orario) → in_ritardo + allievo bloccato
+ *
+ * Gli errori usano la stessa eccezione delle prenotazioni (BookingNotAllowed),
+ * così le pagine mostrano i messaggi nello stesso modo.
+ */
+class LoanService
+{
+    /**
+     * L'allievo chiede di portare a casa un visore la sera del giorno indicato.
+     *
+     * @throws BookingNotAllowed
+     */
+    public function request(User $user, Headset $headset, CarbonInterface $pickupDate): Loan
+    {
+        return DB::transaction(function () use ($user, $headset, $pickupDate) {
+            $pickupDate = CarbonImmutable::parse($pickupDate->toDateString());
+
+            if ($user->isBlocked()) {
+                $this->deny('Il tuo account è bloccato perché non hai riportato un visore in tempo. Rivolgiti al prof.');
+            }
+            if (! $headset->available) {
+                $this->deny("{$headset->name} non è disponibile al momento.");
+            }
+            if ($pickupDate->isWeekend()) {
+                $this->deny('Il ritiro si fa in un giorno di scuola (da lunedì a venerdì).');
+            }
+            if ($this->pickupAt($pickupDate)->isPast()) {
+                $this->deny('Le lezioni di quel giorno sono già finite: scegli un altro giorno.');
+            }
+
+            // Un solo prestito aperto alla volta.
+            $open = $user->loans()->whereIn('status', ['in_attesa', 'approvato', 'in_ritardo'])->exists();
+            if ($open) {
+                $this->deny('Hai già una richiesta o un prestito in corso.');
+            }
+
+            // R25: al massimo 1 prestito a settimana (contano anche quelli in attesa o già restituiti).
+            $sameWeek = $user->loans()
+                ->where('status', '!=', 'rifiutato')
+                ->whereDate('pickup_date', '>=', $pickupDate->startOfWeek()->toDateString())
+                ->whereDate('pickup_date', '<=', $pickupDate->endOfWeek()->toDateString())
+                ->exists();
+            if ($sameWeek) {
+                $this->deny('Hai già avuto un prestito questa settimana: massimo 1 a settimana.');
+            }
+
+            if ($this->isTakenThatNight($headset, $pickupDate)) {
+                $this->deny("{$headset->name} è già in prestito quella sera. Scegli un altro visore.");
+            }
+
+            return Loan::create([
+                'user_id' => $user->id,
+                'headset_id' => $headset->id,
+                'pickup_date' => $pickupDate->toDateString(),
+                'due_at' => $this->dueAt($pickupDate),
+                'status' => 'in_attesa',
+            ]);
+        });
+    }
+
+    /**
+     * R24: il prof (o un subadmin con permesso) approva la richiesta.
+     *
+     * @throws BookingNotAllowed
+     */
+    public function approve(User $approver, Loan $loan): void
+    {
+        DB::transaction(function () use ($approver, $loan) {
+            if ($loan->status !== 'in_attesa') {
+                $this->deny('Questa richiesta è già stata gestita.');
+            }
+            if ($this->isTakenThatNight($loan->headset, $loan->pickup_date, except: $loan)) {
+                $this->deny("{$loan->headset->name} è già in prestito a un altro allievo quella sera.");
+            }
+
+            $loan->update(['status' => 'approvato', 'approved_by' => $approver->id]);
+        });
+    }
+
+    public function reject(Loan $loan): void
+    {
+        if ($loan->status === 'in_attesa') {
+            $loan->update(['status' => 'rifiutato']);
+        }
+    }
+
+    /**
+     * L'allievo ritira la sua richiesta finché non è stata approvata.
+     *
+     * @throws BookingNotAllowed
+     */
+    public function cancel(User $user, Loan $loan): void
+    {
+        if ($loan->user_id !== $user->id || $loan->status !== 'in_attesa') {
+            $this->deny('Puoi annullare solo le tue richieste ancora in attesa.');
+        }
+
+        $loan->delete();
+    }
+
+    /**
+     * R27: il visore è tornato. Se era in ritardo, l'allievo resta bloccato:
+     * lo può sbloccare solo il prof (pulsante "Sblocca" nella pagina Utenti).
+     */
+    public function markReturned(Loan $loan): void
+    {
+        if (in_array($loan->status, ['approvato', 'in_ritardo'], true)) {
+            $loan->update([
+                'status' => $loan->status === 'in_ritardo' ? 'in_ritardo' : 'riconsegnato',
+                'returned_at' => now(),
+            ]);
+        }
+    }
+
+    /**
+     * R27, R28: i prestiti approvati e scaduti diventano "in ritardo" e l'allievo viene bloccato.
+     * Lo esegue ogni 5 minuti il comando "quest:check-loans" e anche ogni apertura delle pagine dei prestiti.
+     *
+     * @return int quanti prestiti sono diventati in ritardo
+     */
+    public function markOverdue(): int
+    {
+        $overdue = Loan::with('user')
+            ->where('status', 'approvato')
+            ->whereNull('returned_at')
+            ->where('due_at', '<', now())
+            ->get();
+
+        foreach ($overdue as $loan) {
+            $loan->update(['status' => 'in_ritardo']);
+            $loan->user->update(['blocked_at' => $loan->user->blocked_at ?? now()]);
+        }
+
+        return $overdue->count();
+    }
+
+    /**
+     * Fine lezioni del giorno di ritiro.
+     */
+    public function pickupAt(CarbonInterface $pickupDate): CarbonImmutable
+    {
+        return CarbonImmutable::parse($pickupDate->toDateString().' '.config('quest.lessons_end'));
+    }
+
+    /**
+     * Inizio lezioni del giorno di scuola successivo (il venerdì → il lunedì).
+     */
+    public function dueAt(CarbonInterface $pickupDate): CarbonImmutable
+    {
+        $day = CarbonImmutable::parse($pickupDate->toDateString())->addDay();
+        while ($day->isWeekend()) {
+            $day = $day->addDay();
+        }
+
+        return CarbonImmutable::parse($day->toDateString().' '.config('quest.lessons_start'));
+    }
+
+    /**
+     * Il visore è già fuori (o promesso) quella sera? Due prestiti si sovrappongono
+     * se uno inizia prima che l'altro finisca. Un prestito in ritardo blocca sempre il visore.
+     */
+    private function isTakenThatNight(Headset $headset, CarbonInterface $pickupDate, ?Loan $except = null): bool
+    {
+        $start = $this->pickupAt($pickupDate);
+        $end = $this->dueAt($pickupDate);
+
+        return $headset->loans()
+            ->whereIn('status', ['approvato', 'in_ritardo', 'in_attesa'])
+            ->whereNull('returned_at')
+            ->when($except, fn ($q) => $q->where('id', '!=', $except->id))
+            ->get()
+            ->contains(fn (Loan $other) => $other->status === 'in_ritardo'
+                || ($this->pickupAt($other->pickup_date)->lessThan($end) && $start->lessThan($other->due_at)));
+    }
+
+    /**
+     * @throws BookingNotAllowed
+     */
+    private function deny(string $message): never
+    {
+        throw new BookingNotAllowed($message);
+    }
+}

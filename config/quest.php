@@ -13,4 +13,8 @@ return [
         fn ($email) => mb_strtolower(trim($email)),
         explode(',', (string) env('QUEST_ADMIN_EMAILS', ''))
     )),
+
+    // Prestiti a casa: si ritira a fine lezioni e si riporta all'inizio delle lezioni del giorno di scuola dopo.
+    'lessons_start' => env('QUEST_LESSONS_START', '08:00'),
+    'lessons_end' => env('QUEST_LESSONS_END', '14:00'),
 ];
