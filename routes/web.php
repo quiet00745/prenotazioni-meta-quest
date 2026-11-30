@@ -32,6 +32,10 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
 
     // Amministrazione utenti: prof e subadmin con il permesso "gestire_utenti".
     Route::livewire('admin/utenti', 'pages::admin.users')->middleware('can:gestire_utenti')->name('admin.users');
+
+    // Prestiti a casa: richiesta dell'allievo e gestione per chi ha "approvare_prestiti".
+    Route::livewire('prestito', 'pages::loans.index')->name('loans.index');
+    Route::livewire('admin/prestiti', 'pages::admin.loans')->middleware('can:approvare_prestiti')->name('admin.loans');
 });
 
 require __DIR__.'/settings.php';

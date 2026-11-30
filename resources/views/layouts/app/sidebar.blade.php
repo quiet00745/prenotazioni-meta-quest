@@ -18,6 +18,9 @@
                     <flux:sidebar.item icon="calendar-days" :href="route('bookings.index')" :current="request()->routeIs('bookings.index')" wire:navigate>
                         Prenota
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="home" :href="route('loans.index')" :current="request()->routeIs('loans.index')" wire:navigate>
+                        Prestito a casa
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="sparkles" :href="route('home')">
                         Scopri i visori
                     </flux:sidebar.item>
@@ -29,6 +32,12 @@
                             @php($pending = \App\Models\User::where('status', 'in_attesa')->count())
                             <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" :badge="$pending ?: null" wire:navigate>
                                 Utenti
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('approvare_prestiti')
+                            @php($pendingLoans = \App\Models\Loan::where('status', 'in_attesa')->count())
+                            <flux:sidebar.item icon="arrow-path-rounded-square" :href="route('admin.loans')" :current="request()->routeIs('admin.loans')" :badge="$pendingLoans ?: null" wire:navigate>
+                                Prestiti
                             </flux:sidebar.item>
                         @endcan
                         @can('gestire_orari')
