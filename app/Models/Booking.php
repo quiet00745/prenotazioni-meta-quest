@@ -18,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonInterface $date
  * @property CarbonInterface|null $cancelled_at
  */
-#[Fillable(['user_id', 'headset_id', 'break_id', 'date', 'cancelled_at'])]
+#[Fillable(['user_id', 'headset_id', 'break_id', 'date', 'cancelled_at', 'cancel_reason'])]
 class Booking extends Model
 {
     protected function casts(): array

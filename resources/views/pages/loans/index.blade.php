@@ -57,10 +57,28 @@ new #[Title('Prestito a casa')] class extends Component {
         return $days;
     }
 
+    /**
+     * I visori con il loro stato per la sera scelta: si può scegliere solo un visore libero.
+     */
     #[Computed]
     public function headsets(): Collection
     {
-        return Headset::orderByDesc('model')->orderBy('name')->get();
+        $service = app(LoanService::class);
+        $date = $this->date ? CarbonImmutable::parse($this->date) : null;
+
+        return Headset::orderByDesc('model')->orderBy('name')->get()->each(function (Headset $headset) use ($service, $date) {
+            $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date);
+            $headset->label = match (true) {
+                ! $headset->available => 'Non disponibile',
+                ! $headset->free => 'Già in prestito',
+                default => $headset->modelName(),
+            };
+        });
+    }
+
+    public function updatedDate(): void
+    {
+        $this->reset('headsetId');   // cambiando sera, il visore scelto potrebbe non essere più libero
     }
 
     #[Computed]
@@ -133,11 +151,11 @@ new #[Title('Prestito a casa')] class extends Component {
                 <p class="mb-3 font-semibold text-zinc-900 dark:text-white">Quale visore?</p>
                 <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
                     @foreach ($this->headsets as $headset)
-                        <label wire:key="h-{{ $headset->id }}" @class(['cursor-pointer' => $headset->available, 'cursor-not-allowed opacity-50' => ! $headset->available])>
-                            <input type="radio" wire:model="headsetId" value="{{ $headset->id }}" class="peer sr-only" @disabled(! $headset->available)>
+                        <label wire:key="h-{{ $headset->id }}" @class(['cursor-pointer' => $headset->free, 'cursor-not-allowed opacity-50' => ! $headset->free])>
+                            <input type="radio" wire:model="headsetId" value="{{ $headset->id }}" class="peer sr-only" @disabled(! $headset->free)>
                             <span class="flex flex-col rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10 transition peer-checked:bg-sky-500 peer-checked:ring-sky-400">
                                 <span class="text-sm font-semibold text-white">{{ $headset->name }}</span>
-                                <span class="text-xs text-white/60">{{ $headset->available ? $headset->modelName() : 'Non disponibile' }}</span>
+                                <span class="text-xs text-white/60">{{ $headset->label }}</span>
                             </span>
                         </label>
                     @endforeach

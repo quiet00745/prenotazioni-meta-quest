@@ -320,6 +320,10 @@ new #[Title('Prenota un visore')] class extends Component {
                         <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             {{ ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM')) }} · {{ $booking->schoolBreak->position }}ª pausa
                         </p>
+                        @if ($booking->cancel_reason)
+                            {{-- Avviso: annullata dal prof, es. perché il visore si è guastato (R21) --}}
+                            <p class="mt-1 text-sm font-medium text-red-300">{{ $booking->cancel_reason }}. Prenotane un altro.</p>
+                        @endif
                     </div>
                     <span @class([
                         'shrink-0 rounded-full px-2.5 py-1 text-xs font-medium',

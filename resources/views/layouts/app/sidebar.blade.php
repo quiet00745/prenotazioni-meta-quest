@@ -43,6 +43,11 @@
                                 Prestiti
                             </flux:sidebar.item>
                         @endcan
+                        @can('gestire_visori')
+                            <flux:sidebar.item icon="cube" :href="route('admin.headsets')" :current="request()->routeIs('admin.headsets')" wire:navigate>
+                                Visori
+                            </flux:sidebar.item>
+                        @endcan
                         @can('gestire_orari')
                             <flux:sidebar.item icon="clock" :href="route('admin.terms')" :current="request()->routeIs('admin.terms', 'admin.breaks')" wire:navigate>
                                 Trimestri e orari
