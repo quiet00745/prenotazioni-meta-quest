@@ -189,3 +189,9 @@ non danno risposta, sappiamo noi le esigenze perche noi siamo utilizatori del se
 Ecco le esigenze
 
 ---
+
+## 2026-11-30 11:46 — Claude Code
+
+prima cosa, l'app deve avere un aspetto futuristico ma uguale a quello di apple, deve esserci una pagina di accesso da dove fare il login con l'account scolastico ma devono poter acedere solo 2 classi la 4b e l'ifts, quindi solo le mail collegate a queste due classi, l'app deve essere semplice ed intuitiva, con la possibilità di modificare ogli orari facilmente, perche abbiamo 3 trimestri e ogni trimestre cambia l'orario
+
+---
