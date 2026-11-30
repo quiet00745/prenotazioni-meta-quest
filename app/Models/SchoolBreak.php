@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
+
+/**
+ * Una pausa che si ripete ogni settimana (es. "4B, lunedì, 2ª pausa, 10:50-11:05").
+ *
+ * Il modello si chiama SchoolBreak e non Break perché "break" è una parola
+ * riservata di PHP (si usa nei cicli) e non può essere il nome di una classe.
+ * La tabella invece si chiama comunque "breaks".
+ *
+ * @property int $id
+ * @property int $term_id
+ * @property string $classe
+ * @property int $weekday 1 = lunedì ... 6 = sabato
+ * @property int $position numero del turno nella giornata
+ * @property string $starts_at "HH:MM:SS"
+ * @property string $ends_at "HH:MM:SS"
+ */
+#[Fillable(['term_id', 'classe', 'weekday', 'position', 'starts_at', 'ends_at'])]
+class SchoolBreak extends Model
+{
+    protected $table = 'breaks';
+
+    public const WEEKDAYS = [
+        1 => 'Lunedì',
+        2 => 'Martedì',
+        3 => 'Mercoledì',
+        4 => 'Giovedì',
+        5 => 'Venerdì',
+        6 => 'Sabato',
+    ];
+
+    public function term(): BelongsTo
+    {
+        return $this->belongsTo(Term::class);
+    }
+
+    public function bookings(): HasMany
+    {
+        return $this->hasMany(Booking::class, 'break_id');
+    }
+
+    /**
+     * Data e ora di inizio di questa pausa in un giorno preciso.
+     */
+    public function startsOn(Carbon|string $date): Carbon
+    {
+        return Carbon::parse(Carbon::parse($date)->toDateString().' '.$this->starts_at);
+    }
+
+    /**
+     * Data e ora di fine di questa pausa in un giorno preciso.
+     */
+    public function endsOn(Carbon|string $date): Carbon
+    {
+        return Carbon::parse(Carbon::parse($date)->toDateString().' '.$this->ends_at);
+    }
+
+    /**
+     * Es. "10:50–11:05"
+     */
+    public function timeRange(): string
+    {
+        return substr($this->starts_at, 0, 5).'–'.substr($this->ends_at, 0, 5);
+    }
+}
