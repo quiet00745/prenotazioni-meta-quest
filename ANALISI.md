@@ -20,6 +20,12 @@
 | E3 | Possono accedere solo gli allievi della 4B e dell'IFTS | F1, F2 |
 | E4 | L'app deve essere semplice e intuitiva | F1, F2 |
 | E5 | Gli orari devono poter essere modificati facilmente, perché cambiano ogni trimestre (3 trimestri) | F1, F2 |
+| E6 | I visori vanno distribuiti in modo equo: chi ha una prenotazione non deve poterne accumulare altre e non deve poter usare il visore in due pause di fila | F1, F2 |
+| E7 | Chi gestisce deve sapere in anticipo chi arriva: niente cambi all'ultimo momento | F1, F2 |
+| E8 | Il prof è il responsabile e deve poter delegare alcuni compiti ad allievi di fiducia, scegliendo lui cosa possono fare | F1, F2 |
+| E9 | Gli allievi devono poter proporre nuove app per i visori e far capire quali sono le più richieste | F1, F2 |
+| E10 | Il prof decide quali app proposte approvare o acquistare | F1, F2 |
+| E11 | Un visore guasto o scarico non deve essere prenotabile | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
@@ -28,6 +34,11 @@
 | Login | "Accedi con Google" con l'account @donboscosandona.it | email + password limitata al dominio; Microsoft |
 | Accesso solo 4B e IFTS | elenco di email autorizzate, ognuna con la sua classe, gestito dall'admin | codice classe; approvazione dell'admin |
 | Orari | l'admin crea i trimestri e, per ognuno, le pause di 4B e IFTS; si prenota un visore per una pausa | pause uguali per tutti; fasce orarie libere |
+| Limite prenotazioni | un visore per pausa; una sola prenotazione attiva alla volta; dopo la pausa usata si può prenotare di nuovo, ma non la pausa subito successiva dello stesso giorno (es. usata la 1ª → si riprenota dalla 3ª) | max 1 al giorno; nessun limite; max 3 a settimana |
+| Scadenze | prenotare e annullare fino a 30 minuti prima dell'inizio della pausa; pause passate non prenotabili | fino all'inizio della pausa; solo il giorno stesso |
+| Ruoli | admin = prof; il prof può nominare allievi "subadmin" e sceglie lui quali permessi dare a ciascuno | admin = gli autori; referente per classe |
+| Proposte di app | modulo (nome, link, prezzo, motivo), voto degli allievi, stato deciso dall'admin | — |
+| Visori | l'admin può segnare un visore come non disponibile | — |
 
 ## 4. Requisiti
 
@@ -45,5 +56,15 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R8 | L'allievo vede le pause della propria classe nel trimestre in corso e i visori liberi per ciascuna | E4, E5 | M | da fare |
 | R9 | L'allievo prenota un visore per una pausa in pochi tocchi | E4 | M | da fare |
 | R10 | Grafica in stile futuristico/Apple, coerente (colori, caratteri, spaziature) e comoda su telefono e tablet | E1, E4 | M | da fare |
-
-> Mancano ancora le esigenze su: regole di prenotazione (quante prenotazioni a testa, annullamento, visori non disponibili) e proposte di nuove applicazioni.
+| R11 | Un visore non può essere prenotato due volte per la stessa pausa nello stesso giorno | E6 | M | da fare |
+| R12 | Un allievo può avere una sola prenotazione attiva (non ancora conclusa) alla volta | E6 | M | da fare |
+| R13 | Dopo una pausa usata, l'allievo non può prenotare la pausa immediatamente successiva dello stesso giorno | E6 | M | da fare |
+| R14 | Non si può prenotare per pause già passate né quando mancano meno di 30 minuti all'inizio della pausa | E7 | M | da fare |
+| R15 | L'allievo può annullare la propria prenotazione fino a 30 minuti prima dell'inizio della pausa | E7 | S | da fare |
+| R16 | Ci sono tre ruoli: studente, subadmin, admin (prof) | E8 | M | da fare |
+| R17 | L'admin può promuovere un allievo a subadmin e scegliere i suoi permessi (es. gestire visori, pause, email autorizzate, proposte, prenotazioni) | E8 | S | da fare |
+| R18 | L'allievo può proporre un'app indicando nome, link, prezzo indicativo e motivo | E9 | S | da fare |
+| R19 | Ogni allievo può votare una proposta una sola volta; l'elenco si ordina per numero di voti | E9 | S | da fare |
+| R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | da fare |
+| R21 | L'admin può segnare un visore come non disponibile: non è più prenotabile e le sue prenotazioni future vengono annullate con un avviso | E11 | S | da fare |
+| R22 | Messaggi d'errore chiari in italiano per ogni regola violata (visore occupato, limite raggiunto, troppo tardi, input non valido) | E4 | M | da fare |

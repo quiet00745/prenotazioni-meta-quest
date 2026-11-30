@@ -203,3 +203,18 @@ L'email (es. nome.cognome@donboscosandona.it) non dice la classe: come facciamo 
 Orari che cambiano ogni trimestre: cosa si prenota e chi modifica gli orari? → Pause per trimestre, admin (Recommended)
 
 ---
+
+## 2026-11-30 11:48 — Claude Code
+
+Proponi tu le opzioni
+
+---
+
+## 2026-11-30 11:58 — Claude Code (risposte alle domande di Claude)
+
+Regola di prenotazione: quanti visori può prenotare un allievo? → fai come la prima azione con l'eccezione che una volta prenotato non puo fare altre prenotazioni ne per quel giorno ne per i successivi fin che non si conclude la pausa che ha prenotato, dopodiche, quando e finita la pausa e di conseguenda la sua prenotazione puo prenotare per altri giorni e anche per le altre pause successive, quindi esempio, su una giornata da 4 pause (4 turni) se un ragazzo si prenota un visore per la prima pausa fin che non finisce la pausa non puo piu prenotare, quando ha finito la pausa puo prenotare di nuovo ma solo dal 3 turno in poi (3 turno compreso, saltando quindi il 2 turno)
+Annullamento e scadenze: fino a quando si può prenotare o annullare? → Fino a 30 minuti prima
+Chi è l'admin (gestisce email autorizzate, trimestri, pause, visori, proposte)? → il ruolo principale va al prof che a sua volta deve poter delegare gli allunni a suo piacimento come subadmin che abbiano meno limitazioni rispetto al profilo studente, ma le limitazioni deve sceglierle il prof
+Cosa volete nelle proposte di nuove app e nella gestione dei visori? (più scelte) → Proposta con nome, link, prezzo, motivo,Voto sulle proposte,Admin approva/rifiuta proposte,Visore non disponibile
+
+---
