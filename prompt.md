@@ -360,3 +360,9 @@ Sì, unisci
 Prestiti a casa
 
 ---
+
+## 2026-11-30 13:01 — Claude Code
+
+Sì, unisci e vai
+
+---
