@@ -13,11 +13,13 @@ class HeadsetSeeder extends Seeder
 {
     public function run(): void
     {
+        // Il numero è quello scritto sull'etichetta del visore: chi prenota il n° 3 prende quello.
         foreach (range(1, 4) as $n) {
-            Headset::create(['name' => "Quest 3 · {$n}", 'model' => 'quest3']);
+            Headset::create(['number' => $n, 'name' => "Quest 3 · {$n}", 'model' => 'quest3']);
         }
 
         Headset::create([
+            'number' => 5,
             'name' => 'Quest 2',
             'model' => 'quest2',
             'available' => false,

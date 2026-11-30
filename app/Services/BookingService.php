@@ -57,7 +57,7 @@ class BookingService
 
         // R21: visore guasto o scarico.
         if (! $headset->available) {
-            $this->deny("{$headset->name} non è disponibile al momento".($headset->note ? " ({$headset->note})." : '.'));
+            $this->deny("{$headset->label()} non è disponibile al momento".($headset->note ? " ({$headset->note})." : '.'));
         }
 
         // Ogni allievo vede e prenota solo le pause della sua classe; il prof (senza classe) tutte (R29).
@@ -94,12 +94,12 @@ class BookingService
 
         // R11: il visore non deve essere già preso in una pausa che si sovrappone (anche dell'altra classe).
         if ($this->isTaken($headset, $break, $date)) {
-            $this->deny("{$headset->name} è già prenotato in questo orario. Scegli un altro visore.");
+            $this->deny("{$headset->label()} è già prenotato in questo orario. Scegli un altro visore.");
         }
 
         // R26: il visore non deve essere a casa di qualcuno in prestito.
         if ($this->isOnLoan($headset, $break, $date)) {
-            $this->deny("{$headset->name} è in prestito a casa in quel momento.");
+            $this->deny("{$headset->label()} è in prestito a casa in quel momento.");
         }
     }
 
@@ -212,7 +212,7 @@ class BookingService
 
     private function describe(Booking $booking): string
     {
-        return $booking->headset->name.', '.$booking->date->isoFormat('dddd D MMMM').', '.$booking->schoolBreak->timeRange();
+        return $booking->headset->label().', '.$booking->date->isoFormat('dddd D MMMM').', '.$booking->schoolBreak->timeRange();
     }
 
     /**

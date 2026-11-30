@@ -478,3 +478,21 @@ mette che nella scelta dei due visori sotto che ci si vedono i due modelli, dato
 Si, unisci il branch e fai il push
 
 ---
+
+## 2026-11-30 20:27 — Claude Code
+
+lancia tutti i test migliora di molto il design della dashboard e anche aggiungi piu colori o un design piu figo nella home e 
+
+[20:53, 30/11/2026] Vasile: Bisogna far si che ci sia il numero del vr tra le descrizioni dei vari vr
+[20:53, 30/11/2026] Vasile: Perche sai che I vr ora hanno un numero
+[20:53, 30/11/2026] Vasile: Domani con calma aggiungiamo anche quello
+[20:54, 30/11/2026] Fil: Sisi mettiamo che uno puo prenotare un numero e quello che lo prenota usa quel numero di visore
+[20:54, 30/11/2026] Vasile: Esatto
+
+---
+
+## 2026-11-30 21:39 — Claude Code
+
+Si, unisci il branch e fai il push
+
+---

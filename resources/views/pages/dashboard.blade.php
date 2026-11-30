@@ -77,7 +77,7 @@ new #[Title('Dashboard')] class extends Component {
         $next = $this->nextBreak;
         $service = app(BookingService::class);
 
-        return Headset::orderByDesc('model')->orderBy('name')->get()
+        return Headset::orderBy('number')->orderBy('name')->get()
             ->map(fn (Headset $headset) => [
                 'headset' => $headset,
                 'status' => $next
@@ -101,6 +101,21 @@ new #[Title('Dashboard')] class extends Component {
     }
 
     /**
+     * Quante prenotazioni (non annullate) l'utente ha da oggi in poi.
+     */
+    #[Computed]
+    public function upcomingCount(): int
+    {
+        return $this->user()->bookings()
+            ->notCancelled()
+            ->whereDate('date', '>=', today()->toDateString())
+            ->with('schoolBreak')
+            ->get()
+            ->filter(fn (Booking $booking) => $booking->isActive())
+            ->count();
+    }
+
+    /**
      * Le 3 proposte ancora in gioco con più voti.
      */
     #[Computed]
@@ -116,7 +131,7 @@ new #[Title('Dashboard')] class extends Component {
     /**
      * Le cose da fare per prof e subadmin: ognuna compare solo a chi ha il permesso giusto.
      *
-     * @return list<array{label: string, count: int, route: string, tone: string}>
+     * @return list<array{label: string, count: int, route: string, tone: string, icon: string}>
      */
     #[Computed]
     public function todo(): array
@@ -125,14 +140,14 @@ new #[Title('Dashboard')] class extends Component {
         $items = [];
 
         if ($user->hasPermission('gestire_utenti')) {
-            $items[] = ['label' => 'Richieste di accesso', 'count' => User::where('status', 'in_attesa')->count(), 'route' => 'admin.users', 'tone' => 'sky'];
+            $items[] = ['label' => 'Richieste di accesso', 'count' => User::where('status', 'in_attesa')->count(), 'route' => 'admin.users', 'tone' => 'sky', 'icon' => 'user-plus'];
         }
         if ($user->hasPermission('approvare_prestiti')) {
-            $items[] = ['label' => 'Prestiti da approvare', 'count' => Loan::where('status', 'in_attesa')->count(), 'route' => 'admin.loans', 'tone' => 'amber'];
-            $items[] = ['label' => 'Visori da riavere', 'count' => Loan::whereIn('status', ['approvato', 'in_ritardo'])->whereNull('returned_at')->count(), 'route' => 'admin.loans', 'tone' => 'red'];
+            $items[] = ['label' => 'Prestiti da approvare', 'count' => Loan::where('status', 'in_attesa')->count(), 'route' => 'admin.loans', 'tone' => 'amber', 'icon' => 'clipboard-document-check'];
+            $items[] = ['label' => 'Visori da riavere', 'count' => Loan::whereIn('status', ['approvato', 'in_ritardo'])->whereNull('returned_at')->count(), 'route' => 'admin.loans', 'tone' => 'red', 'icon' => 'arrow-uturn-left'];
         }
         if ($user->hasPermission('gestire_visori')) {
-            $items[] = ['label' => 'Visori non disponibili', 'count' => Headset::where('available', false)->count(), 'route' => 'admin.headsets', 'tone' => 'zinc'];
+            $items[] = ['label' => 'Visori non disponibili', 'count' => Headset::where('available', false)->count(), 'route' => 'admin.headsets', 'tone' => 'zinc', 'icon' => 'wrench-screwdriver'];
         }
 
         return $items;
@@ -143,141 +158,265 @@ new #[Title('Dashboard')] class extends Component {
     $user = auth()->user();
     $hour = now()->hour;
     $greeting = $hour < 13 ? 'Buongiorno' : ($hour < 18 ? 'Buon pomeriggio' : 'Buonasera');
+    $firstName = \Illuminate\Support\Str::before($user->name, ' ');
+
+    // Stato del visore → [testo, colori della scheda, colore del pallino, colore del testo]
     $statusStyle = [
-        'free' => ['Libero', 'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30', 'bg-emerald-400'],
-        'mine' => ['Tuo', 'bg-sky-500 text-white ring-sky-400', 'bg-white'],
-        'taken' => ['Prenotato', 'bg-white/5 text-zinc-400 ring-white/10', 'bg-zinc-500'],
-        'loan' => ['In prestito', 'bg-amber-500/10 text-amber-300 ring-amber-500/30', 'bg-amber-400'],
-        'unavailable' => ['Non disponibile', 'bg-red-500/10 text-red-300 ring-red-500/30', 'bg-red-400'],
+        'free' => ['Libero', 'from-emerald-500/20 to-emerald-500/5 ring-emerald-400/30', 'bg-emerald-400', 'text-emerald-300'],
+        'mine' => ['Tuo', 'from-sky-500/40 to-indigo-500/20 ring-sky-400/60', 'bg-sky-300', 'text-sky-200'],
+        'taken' => ['Prenotato', 'from-white/[0.06] to-white/[0.02] ring-white/10', 'bg-zinc-500', 'text-zinc-400'],
+        'loan' => ['In prestito', 'from-amber-500/20 to-amber-500/5 ring-amber-400/30', 'bg-amber-400', 'text-amber-300'],
+        'unavailable' => ['Non disponibile', 'from-rose-500/20 to-rose-500/5 ring-rose-400/30', 'bg-rose-400', 'text-rose-300'],
     ];
+    // Colore delle voci "Da fare" → [gradiente del numero, icona, bordo al passaggio del mouse]
     $tones = [
-        'sky' => 'from-sky-400 to-indigo-500',
-        'amber' => 'from-amber-300 to-orange-500',
-        'red' => 'from-rose-400 to-red-500',
-        'zinc' => 'from-zinc-300 to-zinc-500',
+        'sky' => ['from-sky-300 to-indigo-500', 'bg-sky-500/15 text-sky-300', 'hover:ring-sky-400/40'],
+        'amber' => ['from-amber-200 to-orange-500', 'bg-amber-500/15 text-amber-300', 'hover:ring-amber-400/40'],
+        'red' => ['from-rose-300 to-red-500', 'bg-rose-500/15 text-rose-300', 'hover:ring-rose-400/40'],
+        'zinc' => ['from-zinc-100 to-zinc-500', 'bg-white/10 text-zinc-300', 'hover:ring-white/30'],
     ];
-    $card = 'rounded-[1.75rem] bg-zinc-900/60 p-5 ring-1 ring-white/10 backdrop-blur-xl sm:p-6';
+
+    $headsetsNow = $this->headsetsNow;
+    $freeCount = $headsetsNow->where('status', 'free')->count();
+    $totalCount = $headsetsNow->count();
+    $ringLength = 2 * M_PI * 42;   // circonferenza dell'anello (raggio 42)
+    $ringFilled = $totalCount ? $ringLength * $freeCount / $totalCount : 0;
+
+    $card = 'rounded-[2rem] bg-zinc-900/70 p-6 ring-1 ring-white/10 backdrop-blur-xl';
 @endphp
 
-<div class="mx-auto w-full max-w-6xl space-y-6">
-    {{-- Saluto --}}
-    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div class="space-y-1">
-            <p class="text-sm font-medium tracking-wide text-sky-400 uppercase">{{ ucfirst(now()->locale('it')->isoFormat('dddd D MMMM')) }}</p>
-            <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">{{ $greeting }}, {{ \Illuminate\Support\Str::before($user->name, ' ') }}.</h1>
-        </div>
-        <flux:button variant="primary" icon="calendar-days" :href="route('bookings.index')" wire:navigate>Prenota un visore</flux:button>
-    </header>
-
-    @if ($user->isBlocked())
-        <div class="rounded-[1.75rem] border border-red-500/30 bg-red-500/10 p-5 text-red-200">
-            <p class="font-semibold">Il tuo account è bloccato</p>
-            <p class="text-sm text-red-200/80">Un visore in prestito è tornato in ritardo. Finché il prof non ti sblocca non puoi prenotare.</p>
-        </div>
-    @endif
+<div class="relative mx-auto w-full max-w-6xl space-y-6">
+    {{-- Aurora di sfondo: macchie di colore sfocate che si muovono piano (animazione in app.css) --}}
+    <div class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[30rem] w-full max-w-5xl -translate-x-1/2 opacity-60" aria-hidden="true">
+        <div class="aurora-blob absolute top-0 left-10 size-80 rounded-full bg-sky-500/30 blur-3xl"></div>
+        <div class="aurora-blob aurora-delay-1 absolute top-10 right-20 size-96 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
+        <div class="aurora-blob aurora-delay-2 absolute top-32 left-1/3 size-72 rounded-full bg-indigo-500/30 blur-3xl"></div>
+    </div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        {{-- 1. Prossima prenotazione --}}
-        <section class="relative overflow-hidden rounded-[1.75rem] p-6 ring-1 lg:col-span-2 {{ $this->activeBooking ? 'bg-gradient-to-br from-sky-500/25 via-indigo-500/20 to-fuchsia-500/10 ring-sky-400/30' : 'bg-zinc-900/60 ring-white/10' }}">
-            <p class="text-sm font-medium text-white/60">La tua prossima prenotazione</p>
-            @if ($booking = $this->activeBooking)
-                @php
-                    $start = $booking->startsAt();
-                @endphp
-                <div class="mt-3 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <p class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{{ $booking->headset->name }}</p>
-                        <p class="mt-2 text-lg text-white/80">
-                            {{ $booking->date->isToday() ? 'Oggi' : ($booking->date->isTomorrow() ? 'Domani' : ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM'))) }}
-                            · {{ $booking->schoolBreak->position }}ª pausa · <span class="font-mono">{{ $booking->schoolBreak->timeRange() }}</span>
-                        </p>
-                    </div>
-                    <div class="text-left sm:text-right">
-                        <p class="text-xs tracking-wide text-white/50 uppercase">{{ $start->isPast() ? 'In corso' : 'Inizia' }}</p>
-                        <p class="text-2xl font-semibold text-sky-300">{{ $start->isPast() ? 'adesso' : $start->locale('it')->diffForHumans() }}</p>
-                    </div>
-                </div>
-                <div class="mt-6">
-                    <flux:button size="sm" :href="route('bookings.index')" wire:navigate>Gestisci o annulla</flux:button>
-                </div>
-            @else
-                <p class="mt-3 text-2xl font-semibold text-white">Nessuna prenotazione.</p>
-                <p class="mt-1 text-white/50">Scegli una pausa e un visore libero: bastano tre tocchi.</p>
-                <div class="mt-6">
-                    <flux:button size="sm" variant="primary" :href="route('bookings.index')" wire:navigate>Prenota ora</flux:button>
-                </div>
-            @endif
-        </section>
+        {{-- 1. HERO: saluto + prossima prenotazione, con il visore 3D che gira --}}
+        <section class="glow-border relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-500/25 via-indigo-600/25 to-fuchsia-600/25 p-7 ring-1 ring-white/15 lg:col-span-2">
+            <div class="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full bg-fuchsia-500/30 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 left-10 size-72 rounded-full bg-sky-400/25 blur-3xl"></div>
 
-        {{-- 3a. Prestito a casa --}}
-        <section class="{{ $card }} flex flex-col">
-            <p class="text-sm font-medium text-white/60">Prestito a casa</p>
-            @if ($loan = $this->openLoan)
-                <p class="mt-3 text-2xl font-semibold text-white">{{ $loan->headset->name }}</p>
-                <span @class([
-                    'mt-2 inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-medium ring-1',
-                    'bg-amber-500/10 text-amber-300 ring-amber-500/30' => $loan->status === 'in_attesa',
-                    'bg-emerald-500/10 text-emerald-300 ring-emerald-500/30' => $loan->status === 'approvato',
-                    'bg-red-500/10 text-red-300 ring-red-500/30' => $loan->status === 'in_ritardo',
-                ])>{{ \App\Models\Loan::STATUSES[$loan->status] }}</span>
-                <p class="mt-3 text-sm text-white/60">
-                    Ritiro {{ $loan->pickup_date->locale('it')->isoFormat('ddd D MMM') }} ·
-                    da riportare {{ $loan->due_at->locale('it')->isoFormat('ddd D MMM, HH:mm') }}
-                </p>
-            @else
-                <p class="mt-3 text-xl font-semibold text-white">Nessun prestito aperto.</p>
-                <p class="mt-1 text-sm text-white/50">Vuoi provare un visore a casa per una sera?</p>
-            @endif
-            <div class="mt-auto pt-5">
-                <flux:button size="sm" :href="route('loans.index')" wire:navigate>{{ $this->openLoan ? 'Dettagli' : 'Chiedi un prestito' }}</flux:button>
+            <div class="relative grid items-center gap-4 sm:grid-cols-5">
+                <div class="sm:col-span-3">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15">
+                        <flux:icon.calendar class="size-3.5" />
+                        {{ ucfirst(now()->locale('it')->isoFormat('dddd D MMMM')) }}
+                    </span>
+                    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+                        {{ $greeting }},<br>
+                        <span class="bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent">{{ $firstName }}.</span>
+                    </h1>
+
+                    @if ($booking = $this->activeBooking)
+                        @php
+                            $start = $booking->startsAt();
+                            $day = $booking->date->isToday() ? 'Oggi' : ($booking->date->isTomorrow() ? 'Domani' : ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM')));
+                        @endphp
+                        <div class="mt-6 flex items-center gap-4 rounded-2xl bg-black/30 p-4 ring-1 ring-white/10 backdrop-blur">
+                            <x-headset-number :headset="$booking->headset" size="lg" />
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium tracking-wide text-white/50 uppercase">La tua prossima prenotazione</p>
+                                <p class="truncate text-lg font-semibold text-white">{{ $booking->headset->label() }} · {{ $day }}</p>
+                                <p class="text-sm text-white/70">
+                                    {{ $booking->schoolBreak->position }}ª pausa · <span class="font-mono">{{ $booking->schoolBreak->timeRange() }}</span>
+                                    · <span class="font-medium text-sky-300">{{ $start->isPast() ? 'in corso' : $start->locale('it')->diffForHumans() }}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-5">
+                            <flux:button size="sm" :href="route('bookings.index')" wire:navigate>Gestisci o annulla</flux:button>
+                        </div>
+                    @else
+                        <p class="mt-4 max-w-md text-white/70">Nessuna prenotazione in programma. Scegli una pausa e un visore libero: bastano tre tocchi.</p>
+                        <div class="mt-6">
+                            <a href="{{ route('bookings.index') }}" wire:navigate class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 shadow-lg shadow-fuchsia-500/20 transition hover:scale-[1.03]">
+                                <flux:icon.calendar-days class="size-4" /> Prenota ora
+                            </a>
+                        </div>
+                    @endif
+                </div>
+
+                {{-- Visore 3D che gira da solo (solo su schermi medi e grandi) --}}
+                <div class="hidden h-64 sm:col-span-2 sm:block" wire:ignore>
+                    <x-headset-viewer model="quest3" />
+                </div>
             </div>
         </section>
 
-        {{-- 2. Visori nella prossima pausa --}}
-        <section class="{{ $card }} lg:col-span-2">
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <p class="text-sm font-medium text-white/60">Visori nella prossima pausa</p>
+        {{-- Indicatori --}}
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+            <section class="{{ $card }} flex items-center gap-5">
+                {{-- Anello: quanta parte dei visori è libera nella prossima pausa --}}
+                <svg viewBox="0 0 100 100" class="size-24 shrink-0 -rotate-90" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ring-free" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#34d399" />
+                            <stop offset="1" stop-color="#22d3ee" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255 / 0.08)" stroke-width="10" />
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#ring-free)" stroke-width="10" stroke-linecap="round"
+                        stroke-dasharray="{{ $ringFilled }} {{ $ringLength }}" />
+                </svg>
+                <div>
+                    <p class="text-4xl font-semibold text-white tabular-nums">{{ $freeCount }}<span class="text-xl text-white/40">/{{ $totalCount }}</span></p>
+                    <p class="text-sm text-white/60">visori liberi nella prossima pausa</p>
+                </div>
+            </section>
+
+            <section class="{{ $card }} flex items-center gap-5">
+                <div class="flex size-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-lg shadow-fuchsia-500/30">
+                    <flux:icon.ticket class="size-10 text-white" />
+                </div>
+                <div>
+                    <p class="text-4xl font-semibold text-white tabular-nums">{{ $this->upcomingCount }}</p>
+                    <p class="text-sm text-white/60">{{ $this->upcomingCount === 1 ? 'prenotazione in programma' : 'prenotazioni in programma' }}</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    @if ($user->isBlocked())
+        <div class="flex items-start gap-4 rounded-[2rem] bg-gradient-to-r from-rose-500/20 to-red-500/10 p-5 ring-1 ring-rose-400/40">
+            <flux:icon.lock-closed class="mt-0.5 size-6 shrink-0 text-rose-300" />
+            <div>
+                <p class="font-semibold text-rose-100">Il tuo account è bloccato</p>
+                <p class="text-sm text-rose-200/80">Un visore in prestito è tornato in ritardo. Finché il prof non ti sblocca non puoi prenotare.</p>
+            </div>
+        </div>
+    @endif
+
+    {{-- 2. Visori nella prossima pausa --}}
+    <section class="{{ $card }}">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+                <h2 class="text-xl font-semibold text-white">Visori nella prossima pausa</h2>
                 @if ($next = $this->nextBreak)
                     <p class="text-sm text-white/50">
                         {{ $next['day']->isToday() ? 'Oggi' : ucfirst($next['day']->locale('it')->isoFormat('dddd D MMM')) }}
                         · <span class="font-mono text-white/80">{{ $next['break']->timeRange() }}</span>
-                        · {{ $next['break']->classe }}
+                        · classe {{ $next['break']->classe }}
                     </p>
                 @else
                     <p class="text-sm text-white/50">Nessuna pausa nei prossimi giorni</p>
                 @endif
             </div>
-            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-                @foreach ($this->headsetsNow as ['headset' => $headset, 'status' => $status])
-                    @php
-                        [$label, $style, $dot] = $statusStyle[$status] ?? $statusStyle['taken'];
-                    @endphp
-                    <div wire:key="h-{{ $headset->id }}" class="flex flex-col gap-2 rounded-2xl px-3 py-3 ring-1 {{ $style }}">
-                        <span class="flex items-center gap-1.5 text-xs font-medium">
-                            <span class="size-2 rounded-full {{ $dot }}"></span>{{ $label }}
+            <a href="{{ route('bookings.index') }}" wire:navigate class="text-sm font-medium text-sky-300 hover:text-sky-200">Vai a Prenota →</a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            @foreach ($headsetsNow as ['headset' => $headset, 'status' => $status])
+                @php
+                    [$label, $style, $dot, $text] = $statusStyle[$status] ?? $statusStyle['taken'];
+                @endphp
+                <div wire:key="h-{{ $headset->id }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-b p-4 ring-1 transition hover:-translate-y-0.5 {{ $style }}">
+                    {{-- Numero grande "in filigrana" --}}
+                    <span class="pointer-events-none absolute -right-1 -bottom-7 text-8xl font-black text-white/[0.06] tabular-nums">{{ $headset->number }}</span>
+                    <div class="relative flex items-center justify-between gap-2">
+                        <x-headset-number :headset="$headset" />
+                        <span class="flex items-center gap-1.5 text-xs font-medium {{ $text }}">
+                            <span class="relative flex size-2">
+                                @if ($status === 'free')
+                                    <span class="absolute inline-flex size-full animate-ping rounded-full {{ $dot }} opacity-60"></span>
+                                @endif
+                                <span class="relative inline-flex size-2 rounded-full {{ $dot }}"></span>
+                            </span>
+                            {{ $label }}
                         </span>
-                        <span class="text-base font-semibold text-white">{{ $headset->name }}</span>
-                        <span class="text-xs opacity-70">{{ $headset->modelName() }}</span>
                     </div>
-                @endforeach
+                    <p class="relative mt-4 text-lg font-semibold text-white">{{ $headset->label() }}</p>
+                    <p class="relative text-xs text-white/50">{{ $headset->modelName() }}</p>
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    <div class="grid gap-6 lg:grid-cols-2">
+        {{-- 3a. Prestito a casa, con la linea del tempo --}}
+        <section class="{{ $card }} flex flex-col">
+            <div class="flex items-center gap-3">
+                <span class="flex size-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300"><flux:icon.home class="size-5" /></span>
+                <h2 class="text-xl font-semibold text-white">Prestito a casa</h2>
+            </div>
+
+            @if ($loan = $this->openLoan)
+                @php
+                    $late = $loan->status === 'in_ritardo';
+                    $pickedUp = $loan->status !== 'in_attesa' && $loan->pickup_date->isPast() && ! $loan->pickup_date->isToday();
+                    $steps = [
+                        ['Richiesto', true],
+                        ['Approvato', in_array($loan->status, ['approvato', 'in_ritardo'], true)],
+                        ['Ritirato', $pickedUp],
+                        ['Riconsegnato', false],
+                    ];
+                @endphp
+                <div class="mt-5 flex items-center gap-4">
+                    <x-headset-number :headset="$loan->headset" size="lg" />
+                    <div>
+                        <p class="text-lg font-semibold text-white">{{ $loan->headset->label() }}</p>
+                        <p class="text-sm text-white/60">
+                            Ritiro {{ $loan->pickup_date->locale('it')->isoFormat('ddd D MMM') }} ·
+                            da riportare <span @class(['font-medium', 'text-rose-300' => $late, 'text-white/80' => ! $late])>{{ $loan->due_at->locale('it')->isoFormat('ddd D MMM, HH:mm') }}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <ol class="mt-6 grid grid-cols-4 gap-2">
+                    @foreach ($steps as [$stepLabel, $done])
+                        <li class="flex flex-col gap-2">
+                            <span @class([
+                                'h-1.5 rounded-full',
+                                'bg-gradient-to-r from-amber-300 to-orange-500' => $done && ! $late,
+                                'bg-gradient-to-r from-rose-400 to-red-500' => $done && $late,
+                                'bg-white/10' => ! $done,
+                            ])></span>
+                            <span @class(['text-xs', 'font-medium text-white' => $done, 'text-white/40' => ! $done])>{{ $stepLabel }}</span>
+                        </li>
+                    @endforeach
+                </ol>
+                @if ($late)
+                    <p class="mt-4 text-sm font-medium text-rose-300">In ritardo: riportalo al più presto.</p>
+                @endif
+            @else
+                <p class="mt-5 text-white/70">Nessun prestito aperto. Vuoi provare un visore a casa per una sera?</p>
+            @endif
+
+            <div class="mt-auto pt-6">
+                <flux:button size="sm" :href="route('loans.index')" wire:navigate>{{ $this->openLoan ? 'Dettagli' : 'Chiedi un prestito' }}</flux:button>
             </div>
         </section>
 
-        {{-- 3b. Proposte più votate --}}
+        {{-- 3b. Proposte più votate, con le barre dei voti --}}
         <section class="{{ $card }} flex flex-col">
-            <p class="text-sm font-medium text-white/60">Proposte più votate</p>
-            <ol class="mt-3 space-y-3">
+            <div class="flex items-center gap-3">
+                <span class="flex size-10 items-center justify-center rounded-2xl bg-fuchsia-500/15 text-fuchsia-300"><flux:icon.light-bulb class="size-5" /></span>
+                <h2 class="text-xl font-semibold text-white">Proposte più votate</h2>
+            </div>
+
+            @php
+                $maxVotes = max(1, (int) $this->topProposals->max('voters_count'));
+                $barColors = ['from-fuchsia-400 to-pink-500', 'from-indigo-400 to-violet-500', 'from-sky-400 to-cyan-400'];
+            @endphp
+            <ol class="mt-5 space-y-4">
                 @forelse ($this->topProposals as $proposal)
-                    <li wire:key="p-{{ $proposal->id }}" class="flex items-center gap-3">
-                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-sm font-semibold text-white">{{ $loop->iteration }}</span>
-                        <span class="min-w-0 flex-1 truncate font-medium text-white">{{ $proposal->name }}</span>
-                        <span class="shrink-0 text-sm text-white/50 tabular-nums">{{ $proposal->voters_count }} {{ $proposal->voters_count === 1 ? 'voto' : 'voti' }}</span>
+                    <li wire:key="p-{{ $proposal->id }}">
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="min-w-0 truncate font-medium text-white"><span class="mr-2 text-white/40 tabular-nums">{{ $loop->iteration }}</span>{{ $proposal->name }}</span>
+                            <span class="shrink-0 text-sm text-white/50 tabular-nums">{{ $proposal->voters_count }} {{ $proposal->voters_count === 1 ? 'voto' : 'voti' }}</span>
+                        </div>
+                        <div class="mt-2 h-2 overflow-hidden rounded-full bg-white/10">
+                            <div class="h-full rounded-full bg-gradient-to-r {{ $barColors[$loop->index] ?? $barColors[0] }}" style="width: {{ round($proposal->voters_count / $maxVotes * 100) }}%"></div>
+                        </div>
                     </li>
                 @empty
                     <li class="text-sm text-white/50">Ancora nessuna proposta.</li>
                 @endforelse
             </ol>
-            <div class="mt-auto pt-5">
+
+            <div class="mt-auto pt-6">
                 <flux:button size="sm" :href="route('proposals.index')" wire:navigate>Proponi o vota</flux:button>
             </div>
         </section>
@@ -286,11 +425,26 @@ new #[Title('Dashboard')] class extends Component {
     {{-- 4. Da fare (solo prof e subadmin con permessi) --}}
     @if (count($this->todo))
         <section class="space-y-3">
-            <h2 class="text-lg font-semibold text-white">Da fare</h2>
+            <h2 class="text-xl font-semibold text-white">Da fare</h2>
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 @foreach ($this->todo as $item)
-                    <a href="{{ route($item['route']) }}" wire:navigate class="group {{ $card }} transition hover:-translate-y-0.5 hover:ring-white/25">
-                        <p class="bg-gradient-to-b {{ $tones[$item['tone']] }} bg-clip-text text-4xl font-semibold text-transparent tabular-nums">{{ $item['count'] }}</p>
+                    @php
+                        [$gradient, $iconStyle, $hover] = $tones[$item['tone']];
+                    @endphp
+                    <a href="{{ route($item['route']) }}" wire:navigate class="group {{ $card }} transition hover:-translate-y-0.5 {{ $hover }}">
+                        <div class="flex items-start justify-between">
+                            <span class="flex size-10 items-center justify-center rounded-2xl {{ $iconStyle }}">
+                                <flux:icon :icon="$item['icon']" class="size-5" />
+                            </span>
+                            @if ($item['count'] === 0)
+                                <flux:icon.check-circle class="size-5 text-emerald-400" />
+                            @endif
+                        </div>
+                        <p @class([
+                            'mt-4 text-4xl font-semibold tabular-nums',
+                            'bg-gradient-to-b bg-clip-text text-transparent '.$gradient => $item['count'] > 0,
+                            'text-white/30' => $item['count'] === 0,
+                        ])>{{ $item['count'] }}</p>
                         <p class="mt-1 text-sm text-white/60 group-hover:text-white">{{ $item['label'] }} →</p>
                     </a>
                 @endforeach

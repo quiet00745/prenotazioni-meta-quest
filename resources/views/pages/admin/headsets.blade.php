@@ -17,6 +17,14 @@ new #[Title('Visori')] class extends Component {
 
     public string $newName = '';
 
+    /** Numero sull'etichetta del nuovo visore: si propone il primo libero. */
+    public ?int $newNumber = null;
+
+    public function mount(): void
+    {
+        $this->newNumber = Headset::nextNumber();
+    }
+
     public string $newModel = 'quest3';
 
     #[Computed]
@@ -25,7 +33,7 @@ new #[Title('Visori')] class extends Component {
         return Headset::withCount(['bookings as future_bookings_count' => fn ($q) => $q
             ->whereNull('cancelled_at')
             ->whereDate('date', '>=', today()->toDateString())])
-            ->orderByDesc('model')->orderBy('name')->get();
+            ->orderBy('number')->orderBy('name')->get();
     }
 
     public function markUnavailable(int $id): void
@@ -35,7 +43,7 @@ new #[Title('Visori')] class extends Component {
 
         Flux::toast(
             variant: 'success',
-            heading: "{$headset->name} non disponibile",
+            heading: "{$headset->label()} non disponibile",
             text: $cancelled ? "Annullate {$cancelled} prenotazioni: gli allievi vedono l'avviso." : 'Nessuna prenotazione da annullare.',
         );
     }
@@ -45,21 +53,26 @@ new #[Title('Visori')] class extends Component {
         $headset = Headset::findOrFail($id);
         $headset->markAvailable();
         unset($this->notes[$id]);
-        Flux::toast(variant: 'success', text: "{$headset->name} è di nuovo disponibile.");
+        Flux::toast(variant: 'success', text: "{$headset->label()} è di nuovo disponibile.");
     }
 
     public function add(): void
     {
         $data = $this->validate([
+            'newNumber' => ['required', 'integer', 'between:1,99', 'unique:headsets,number'],
             'newName' => ['required', 'string', 'max:40', 'unique:headsets,name'],
             'newModel' => ['required', 'in:'.implode(',', array_keys(Headset::MODELS))],
         ], [
             'newName.required' => 'Scrivi il nome del visore.',
             'newName.unique' => 'Esiste già un visore con questo nome.',
+            'newNumber.required' => "Scrivi il numero dell'etichetta.",
+            'newNumber.unique' => 'Questo numero è già di un altro visore.',
+            'newNumber.between' => 'Il numero va da 1 a 99.',
         ]);
 
-        Headset::create(['name' => $data['newName'], 'model' => $data['newModel']]);
+        Headset::create(['number' => $data['newNumber'], 'name' => $data['newName'], 'model' => $data['newModel']]);
         $this->reset('newName');
+        $this->newNumber = Headset::nextNumber();
         Flux::toast(variant: 'success', text: 'Visore aggiunto.');
     }
 }; ?>
@@ -79,12 +92,10 @@ new #[Title('Visori')] class extends Component {
                 'bg-red-500/10 ring-red-500/30' => ! $headset->available,
             ])>
                 <div class="flex items-start gap-4">
-                    <div @class(['flex size-16 shrink-0 items-center justify-center rounded-2xl bg-black/40', 'grayscale' => ! $headset->available])>
-                        <x-app-logo-icon class="size-11" />
-                    </div>
+                    <x-headset-number :headset="$headset" size="lg" />
                     <div class="min-w-0">
-                        <p class="text-lg font-semibold text-white">{{ $headset->name }}</p>
-                        <p class="text-sm text-zinc-400">{{ $headset->modelName() }}</p>
+                        <p class="text-lg font-semibold text-white">{{ $headset->label() }}</p>
+                        <p class="text-sm text-zinc-400">{{ $headset->modelName() }} · {{ $headset->name }}</p>
                         @if ($headset->available)
                             <p class="mt-1 text-sm text-emerald-300">Disponibile · {{ $headset->future_bookings_count }} prenotazioni in programma</p>
                         @else
@@ -97,7 +108,7 @@ new #[Title('Visori')] class extends Component {
                     <div class="flex flex-col gap-2 sm:flex-row">
                         <input type="text" wire:model="notes.{{ $headset->id }}" placeholder="Motivo (es. batteria scarica)" class="min-w-0 flex-1 rounded-full border-0 bg-white/5 px-4 py-2 text-sm text-white ring-1 ring-white/10 placeholder:text-zinc-500 focus:ring-sky-500">
                         <flux:button size="sm" variant="danger" wire:click="markUnavailable({{ $headset->id }})"
-                            wire:confirm="Segnare {{ $headset->name }} come non disponibile? Le sue prenotazioni future saranno annullate.">
+                            wire:confirm="Segnare {{ $headset->label() }} come non disponibile? Le sue prenotazioni future saranno annullate.">
                             Non disponibile
                         </flux:button>
                     </div>
@@ -108,7 +119,8 @@ new #[Title('Visori')] class extends Component {
         @endforeach
     </section>
 
-    <form wire:submit="add" class="grid gap-4 rounded-[1.75rem] bg-zinc-900/60 p-5 ring-1 ring-white/10 sm:grid-cols-3">
+    <form wire:submit="add" class="grid gap-4 rounded-[1.75rem] bg-zinc-900/60 p-5 ring-1 ring-white/10 sm:grid-cols-4">
+        <flux:input wire:model="newNumber" type="number" min="1" max="99" label="Numero" />
         <flux:input wire:model="newName" label="Nuovo visore" placeholder="es. Quest 3 · 5" />
         <flux:select wire:model="newModel" label="Modello">
             @foreach (\App\Models\Headset::MODELS as $key => $label)
