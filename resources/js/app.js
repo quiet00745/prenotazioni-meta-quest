@@ -203,7 +203,7 @@ function setupScrollScene() {
         }
         hints.forEach((hint) => hint.classList.toggle('opacity-0', !value));
         if (!value) {
-            lockables.forEach((el) => forceOrbit(el, `${el.dataset.lockedOrbit} auto`));
+            lockables.forEach((el) => forceOrbit(el, el.dataset.lockedOrbit));
             if (viewer) {
                 viewer.setAttribute('camera-orbit', '0deg 90deg auto');
                 render(current); // rimette il visore della scena nella posizione dell'animazione

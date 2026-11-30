@@ -138,7 +138,8 @@
                                  Si possono girare solo quando l'animazione è finita (vedi app.js). --}}
                             <div class="h-72 sm:h-80" @if ($model === 'quest3') data-scene-target @endif>
                                 <div @class(['h-full', 'lg:hidden' => $model === 'quest3'])>
-                                    <x-headset-viewer :model="$model" :locked-orbit="$model === 'quest3' ? '-30deg 78deg' : '55deg 78deg'" />
+                                    {{-- Il Quest 2 ha i controller ai lati e verrebbe piccolo: la telecamera si avvicina (75% della distanza normale) --}}
+                                    <x-headset-viewer :model="$model" :locked-orbit="$model === 'quest3' ? '-30deg 78deg' : '18deg 80deg 75%'" />
                                 </div>
                             </div>
                             <div class="p-7 pt-2">
