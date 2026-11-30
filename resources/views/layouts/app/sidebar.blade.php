@@ -21,6 +21,9 @@
                     <flux:sidebar.item icon="home" :href="route('loans.index')" :current="request()->routeIs('loans.index')" wire:navigate>
                         Prestito a casa
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="light-bulb" :href="route('proposals.index')" :current="request()->routeIs('proposals.index')" wire:navigate>
+                        Proposte di app
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="sparkles" :href="route('home')">
                         Scopri i visori
                     </flux:sidebar.item>
