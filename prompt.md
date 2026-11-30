@@ -117,3 +117,9 @@ Fatto
 fai te
 
 ---
+
+## 2026-11-30 10:56 — Claude Code
+
+Sì, push e clone
+
+---
