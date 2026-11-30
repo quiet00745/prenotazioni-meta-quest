@@ -77,7 +77,7 @@ new #[Title('Dashboard')] class extends Component {
         $next = $this->nextBreak;
         $service = app(BookingService::class);
 
-        return Headset::orderByDesc('model')->orderBy('name')->get()
+        return Headset::orderBy('number')->orderBy('name')->get()
             ->map(fn (Headset $headset) => [
                 'headset' => $headset,
                 'status' => $next
@@ -186,7 +186,7 @@ new #[Title('Dashboard')] class extends Component {
                 @endphp
                 <div class="mt-3 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{{ $booking->headset->name }}</p>
+                        <p class="text-4xl font-semibold tracking-tight text-white sm:text-5xl">{{ $booking->headset->label() }}</p>
                         <p class="mt-2 text-lg text-white/80">
                             {{ $booking->date->isToday() ? 'Oggi' : ($booking->date->isTomorrow() ? 'Domani' : ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM'))) }}
                             · {{ $booking->schoolBreak->position }}ª pausa · <span class="font-mono">{{ $booking->schoolBreak->timeRange() }}</span>
@@ -213,7 +213,7 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }} flex flex-col">
             <p class="text-sm font-medium text-white/60">Prestito a casa</p>
             @if ($loan = $this->openLoan)
-                <p class="mt-3 text-2xl font-semibold text-white">{{ $loan->headset->name }}</p>
+                <p class="mt-3 text-2xl font-semibold text-white">{{ $loan->headset->label() }}</p>
                 <span @class([
                     'mt-2 inline-flex w-fit rounded-full px-2.5 py-1 text-xs font-medium ring-1',
                     'bg-amber-500/10 text-amber-300 ring-amber-500/30' => $loan->status === 'in_attesa',
@@ -256,7 +256,7 @@ new #[Title('Dashboard')] class extends Component {
                         <span class="flex items-center gap-1.5 text-xs font-medium">
                             <span class="size-2 rounded-full {{ $dot }}"></span>{{ $label }}
                         </span>
-                        <span class="text-base font-semibold text-white">{{ $headset->name }}</span>
+                        <span class="text-base font-semibold text-white">{{ $headset->label() }}</span>
                         <span class="text-xs opacity-70">{{ $headset->modelName() }}</span>
                     </div>
                 @endforeach

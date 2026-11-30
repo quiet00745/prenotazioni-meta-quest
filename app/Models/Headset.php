@@ -11,12 +11,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * Un visore Meta Quest.
  *
  * @property int $id
+ * @property int|null $number il numero scritto sull'etichetta del visore
  * @property string $name
  * @property string $model 'quest3' o 'quest2'
  * @property bool $available
  * @property string|null $note
  */
-#[Fillable(['name', 'model', 'available', 'note'])]
+#[Fillable(['number', 'name', 'model', 'available', 'note'])]
 class Headset extends Model
 {
     /** I modelli di visore della scuola, con il nome da mostrare. */
@@ -24,6 +25,22 @@ class Headset extends Model
         'quest3' => 'Meta Quest 3',
         'quest2' => 'Meta Quest 2',
     ];
+
+    /**
+     * Come si chiama il visore per chi prenota: "Visore 3". Se non ha ancora un numero, il suo nome.
+     */
+    public function label(): string
+    {
+        return $this->number ? "Visore {$this->number}" : $this->name;
+    }
+
+    /**
+     * Il primo numero libero, per proporlo quando si aggiunge un visore.
+     */
+    public static function nextNumber(): int
+    {
+        return ((int) static::max('number')) + 1;
+    }
 
     public function modelName(): string
     {

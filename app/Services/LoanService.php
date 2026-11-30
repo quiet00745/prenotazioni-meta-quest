@@ -35,7 +35,7 @@ class LoanService
                 $this->deny('Il tuo account è bloccato perché non hai riportato un visore in tempo. Rivolgiti al prof.');
             }
             if (! $headset->available) {
-                $this->deny("{$headset->name} non è disponibile al momento.");
+                $this->deny("{$headset->label()} non è disponibile al momento.");
             }
             if ($pickupDate->isWeekend()) {
                 $this->deny('Il ritiro si fa in un giorno di scuola (da lunedì a venerdì).');
@@ -61,7 +61,7 @@ class LoanService
             }
 
             if ($this->isTakenThatNight($headset, $pickupDate)) {
-                $this->deny("{$headset->name} è già in prestito quella sera. Scegli un altro visore.");
+                $this->deny("{$headset->label()} è già in prestito quella sera. Scegli un altro visore.");
             }
 
             return Loan::create([
@@ -86,7 +86,7 @@ class LoanService
                 $this->deny('Questa richiesta è già stata gestita.');
             }
             if ($this->isTakenThatNight($loan->headset, $loan->pickup_date, except: $loan)) {
-                $this->deny("{$loan->headset->name} è già in prestito a un altro allievo quella sera.");
+                $this->deny("{$loan->headset->label()} è già in prestito a un altro allievo quella sera.");
             }
 
             $loan->update(['status' => 'approvato', 'approved_by' => $approver->id]);

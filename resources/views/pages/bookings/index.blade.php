@@ -89,8 +89,8 @@ new #[Title('Prenota un visore')] class extends Component {
     #[Computed]
     public function headsets(): Collection
     {
-        // Prima i Quest 3, poi il Quest 2.
-        return Headset::orderByDesc('model')->orderBy('name')->get();
+        // In ordine di numero (quello scritto sull'etichetta del visore).
+        return Headset::orderBy('number')->orderBy('name')->get();
     }
 
     #[Computed]
@@ -155,7 +155,7 @@ new #[Title('Prenota un visore')] class extends Component {
             Flux::toast(
                 variant: 'success',
                 heading: 'Prenotato!',
-                text: $booking->headset->name.' · '.$booking->schoolBreak->timeRange(),
+                text: $booking->headset->label().' · '.$booking->schoolBreak->timeRange(),
             );
         } catch (BookingNotAllowed $e) {
             Flux::toast(variant: 'danger', heading: 'Non si può prenotare', text: $e->getMessage());
@@ -192,7 +192,7 @@ new #[Title('Prenota un visore')] class extends Component {
             <div>
                 <p class="text-sm font-medium text-sky-700 dark:text-sky-300">La tua prenotazione</p>
                 <p class="text-lg font-semibold text-zinc-900 dark:text-white">
-                    {{ $this->activeBooking->headset->name }} ·
+                    {{ $this->activeBooking->headset->label() }} ·
                     {{ ucfirst($this->activeBooking->date->locale('it')->isoFormat('dddd D MMMM')) }} ·
                     {{ $this->activeBooking->schoolBreak->timeRange() }}
                 </p>
@@ -271,27 +271,35 @@ new #[Title('Prenota un visore')] class extends Component {
                             <button
                                 type="button"
                                 wire:click="book({{ $headset->id }}, {{ $break->id }})"
-                                wire:confirm="Prenotare {{ $headset->name }} per la {{ $break->position }}ª pausa ({{ $break->timeRange() }})?"
-                                class="group flex flex-col items-start rounded-2xl bg-emerald-50 px-3 py-2.5 text-left ring-1 ring-emerald-200 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md active:translate-y-0 dark:bg-emerald-500/10 dark:ring-emerald-500/30 dark:hover:bg-emerald-500/20"
+                                wire:confirm="Prenotare {{ $headset->label() }} per la {{ $break->position }}ª pausa ({{ $break->timeRange() }})?"
+                                class="group flex items-center gap-2.5 rounded-2xl bg-emerald-50 px-3 py-2.5 text-left ring-1 ring-emerald-200 transition hover:-translate-y-0.5 hover:bg-emerald-100 hover:shadow-md active:translate-y-0 dark:bg-emerald-500/10 dark:ring-emerald-500/30 dark:hover:bg-emerald-500/20"
                             >
-                                <span class="text-sm font-semibold text-zinc-900 dark:text-white">{{ $headset->name }}</span>
-                                <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Libero · Prenota</span>
+                                <x-headset-number :headset="$headset" />
+                                <span class="flex min-w-0 flex-col">
+                                    <span class="text-sm font-semibold text-zinc-900 dark:text-white">{{ $headset->label() }}</span>
+                                    <span class="truncate text-[11px] text-zinc-500 dark:text-zinc-400">{{ $headset->modelName() }}</span>
+                                    <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Libero · Prenota</span>
+                                </span>
                             </button>
                         @else
                             <div @class([
-                                'flex flex-col items-start rounded-2xl px-3 py-2.5 ring-1',
+                                'flex items-center gap-2.5 rounded-2xl px-3 py-2.5 ring-1',
                                 'bg-sky-500 text-white ring-sky-500' => $status === 'mine',
                                 'bg-zinc-50 text-zinc-400 ring-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-500 dark:ring-white/10' => $status !== 'mine',
                             ])>
-                                <span @class(['text-sm font-semibold', 'text-zinc-500 dark:text-zinc-400' => $status !== 'mine'])>{{ $headset->name }}</span>
-                                <span class="text-xs font-medium">
-                                    {{ match ($status) {
-                                        'mine' => 'Tuo',
-                                        'taken' => 'Occupato',
-                                        'unavailable' => 'Non disponibile',
-                                        'loan' => 'In prestito',
-                                        default => 'Chiuso',
-                                    } }}
+                                <x-headset-number :headset="$headset" :class="$status !== 'mine' ? 'opacity-50' : ''" />
+                                <span class="flex min-w-0 flex-col">
+                                    <span @class(['text-sm font-semibold', 'text-zinc-500 dark:text-zinc-400' => $status !== 'mine'])>{{ $headset->label() }}</span>
+                                    <span @class(['truncate text-[11px]', 'text-white/80' => $status === 'mine'])>{{ $headset->modelName() }}</span>
+                                    <span class="text-xs font-medium">
+                                        {{ match ($status) {
+                                            'mine' => 'Tuo',
+                                            'taken' => 'Occupato',
+                                            'unavailable' => 'Non disponibile',
+                                            'loan' => 'In prestito',
+                                            default => 'Chiuso',
+                                        } }}
+                                    </span>
                                 </span>
                             </div>
                         @endif
@@ -315,7 +323,7 @@ new #[Title('Prenota un visore')] class extends Component {
                 <div wire:key="my-{{ $booking->id }}" class="flex items-center justify-between gap-3 px-5 py-3.5">
                     <div>
                         <p class="font-medium text-zinc-900 dark:text-white">
-                            {{ $booking->headset->name }} · {{ $booking->schoolBreak->timeRange() }}
+                            {{ $booking->headset->label() }} · {{ $booking->schoolBreak->timeRange() }}
                         </p>
                         <p class="text-sm text-zinc-500 dark:text-zinc-400">
                             {{ ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM')) }} · {{ $booking->schoolBreak->position }}ª pausa
