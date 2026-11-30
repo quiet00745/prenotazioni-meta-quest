@@ -233,3 +233,17 @@ Prestito a casa: chi approva e quali limiti? → Approvazione admin, 1 a settima
 Prestito a casa: cosa succede se il visore non viene riportato in tempo? → come la prima opzione solo che se non lo riporta in tempo non puo prenotare nessun visore mai piu
 
 ---
+
+## 2026-11-30 12:02 — Claude Code
+
+Sì, proponi
+
+---
+
+## 2026-11-30 12:03 — Claude Code (risposte alle domande di Claude)
+
+Permessi dei subadmin (scelti dal prof): come li salviamo nel database? → Lista in una colonna JSON (Recommended)
+Le classi (4B, IFTS): colonna di testo o tabella a parte? → Colonna di testo (Recommended)
+Login di riserva: teniamo anche email+password dello starter kit oltre a 'Accedi con Google'? → Sì, solo per utenti di prova (Recommended)
+
+---
