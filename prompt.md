@@ -99,3 +99,9 @@ nome: vasile negru & filippo marcon
 email: v.negru@donboscosandona.it & f.marcon@donboscosandona.it
 
 ---
+
+## 2026-11-30 10:51 — Claude Code
+
+Installiamo Ubuntu
+
+---
