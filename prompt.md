@@ -490,3 +490,9 @@ lancia tutti i test migliora di molto il design della dashboard e anche aggiungi
 [20:54, 30/11/2026] Vasile: Esatto
 
 ---
+
+## 2026-11-30 21:39 — Claude Code
+
+Si, unisci il branch e fai il push
+
+---
