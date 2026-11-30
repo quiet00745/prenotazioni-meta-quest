@@ -348,3 +348,9 @@ Sì, unisci e vai
 Sì, stile ovunque
 
 ---
+
+## 2026-11-30 12:56 — Claude Code
+
+Sì, unisci
+
+---
