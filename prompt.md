@@ -297,3 +297,9 @@ Modello 3D dei visori (Quest 3 e Quest 2): da dove lo prendiamo? Attenzione: i m
 Visori: 4 Meta Quest 3 e 1 Meta Quest 2. Come li chiamiamo e quale è il Quest 2? → Quest 3 · 1-4 e Quest 2 (Recommended)
 
 ---
+
+## 2026-11-30 12:34 — Claude Code
+
+Sì, unisci
+
+---
