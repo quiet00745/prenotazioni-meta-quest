@@ -259,3 +259,9 @@ fai si che anche il prof possa prenotare e fai si che ci sia il pulsante di sblo
 Sì, procedi
 
 ---
+
+## 2026-11-30 12:20 — Claude Code
+
+Sì, unisci
+
+---
