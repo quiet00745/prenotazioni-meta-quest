@@ -105,3 +105,9 @@ email: v.negru@donboscosandona.it & f.marcon@donboscosandona.it
 Installiamo Ubuntu
 
 ---
+
+## 2026-11-30 10:53 — Claude Code
+
+Fatto
+
+---
