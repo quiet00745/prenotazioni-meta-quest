@@ -1,4 +1,4 @@
-@props(['model' => 'quest3', 'autoRotate' => true, 'scrollFrom' => null, 'scrollTo' => null])
+@props(['model' => 'quest3', 'autoRotate' => true, 'scrollFrom' => null, 'scrollTo' => null, 'lockedOrbit' => null])
 
 {{--
     Visore in 3D (R32).
@@ -8,8 +8,16 @@
 
     Con scroll-from e scroll-to (es. "-40deg 80deg" → "320deg 70deg") il visore non si tocca:
     ruota da solo mentre si scorre la pagina (lo fa resources/js/app.js cambiando camera-orbit).
+
+    Con locked-orbit (es. "30deg 78deg", oppure "30deg 78deg 75%" per avvicinarlo) il visore sta fermo in quella posizione e non si tocca:
+    app.js lo "sblocca" (si gira col dito/mouse) solo quando l'animazione della homepage è finita,
+    e lo rimette fermo in posizione appena si torna a scorrere verso l'alto.
 --}}
-@php($file = "models/{$model}.glb")
+@php
+    $file = "models/{$model}.glb";
+    // Angoli + distanza della telecamera: se la distanza non c'è, model-viewer la sceglie da solo ("auto").
+    $lockedOrbit = $lockedOrbit && count(explode(' ', trim($lockedOrbit))) < 3 ? "{$lockedOrbit} auto" : $lockedOrbit;
+@endphp
 
 @if (file_exists(public_path($file)))
     <model-viewer
@@ -20,6 +28,13 @@
             data-scroll-from="{{ $scrollFrom }}"
             data-scroll-to="{{ $scrollTo ?? $scrollFrom }}"
             interpolation-decay="80"
+            disable-zoom
+            touch-action="pan-y"
+        @elseif ($lockedOrbit)
+            camera-orbit="{{ $lockedOrbit }}"
+            data-locked-orbit="{{ $lockedOrbit }}"
+            disable-zoom
+            touch-action="pan-y"
         @else
             camera-controls
             disable-zoom {{-- la rotella del mouse deve scorrere la pagina, non ingrandire il visore --}}

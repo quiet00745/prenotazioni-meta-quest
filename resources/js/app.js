@@ -179,6 +179,38 @@ function setupScrollScene() {
         }
     };
 
+    // Visori che si possono girare solo ad animazione finita: quello della scena e quelli con data-locked-orbit.
+    const lockables = [...scene.querySelectorAll('[data-locked-orbit]')];
+    const hints = [...scene.querySelectorAll('[data-unlock-hint]')];
+    let unlocked = false;
+
+    // Cambiare camera-orbit con lo stesso valore di prima non fa niente: se l'utente ha girato il modello,
+    // lo si "sveglia" con un valore diverso e subito dopo si mette quello giusto.
+    const forceOrbit = (el, orbit) => {
+        el.setAttribute('camera-orbit', '0deg 90deg auto');
+        el.setAttribute('camera-orbit', orbit);
+    };
+
+    const setUnlocked = (value) => {
+        if (value === unlocked) {
+            return;
+        }
+        unlocked = value;
+        // Sbloccato: si possono trascinare (camera-controls). Bloccato: tornano fermi nella loro posizione.
+        holder.style.pointerEvents = value ? 'auto' : '';
+        for (const el of [viewer, ...lockables]) {
+            el?.toggleAttribute('camera-controls', value);
+        }
+        hints.forEach((hint) => hint.classList.toggle('opacity-0', !value));
+        if (!value) {
+            lockables.forEach((el) => forceOrbit(el, el.dataset.lockedOrbit));
+            if (viewer) {
+                viewer.setAttribute('camera-orbit', '0deg 90deg auto');
+                render(current); // rimette il visore della scena nella posizione dell'animazione
+            }
+        }
+    };
+
     const targetProgress = () =>
         Math.min(1, Math.max(0, (HEADER - scene.getBoundingClientRect().top) / Math.max(1, resolved.scrollable)));
 
@@ -197,6 +229,8 @@ function setupScrollScene() {
             current = goal;
         }
         render(current);
+        // L'animazione è finita solo quando si è in fondo alla scena e il visore è arrivato.
+        setUnlocked(goal >= 0.999 && current >= 0.999);
         running = current !== goal;
         if (running) {
             requestAnimationFrame(tick);
@@ -222,6 +256,7 @@ function setupScrollScene() {
     // Quando il modello 3D è pronto, lo si mette subito nella posizione giusta.
     viewer?.addEventListener('load', () => render(current));
     render(current);
+    setUnlocked(current >= 0.999);
 }
 
 document.addEventListener('DOMContentLoaded', setupScrollScene);

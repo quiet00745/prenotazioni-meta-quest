@@ -460,3 +460,21 @@ Sopra nella prima parte il visore guarda verso destra al posto che verso sinistr
 Unisci il branch e fai il push
 
 ---
+
+## 2026-11-30 19:52 — Claude Code
+
+mette che nella scelta dei due visori sotto che ci si vedono i due modelli, dato che quello di sinistra è fisso che guarda verso destra circa, metti che quello a destra guarda fisso verso sinistra. e che in entrambi solo quando finisce l'animazione si può in caso cliccare per girare il modello come si vuole. Però se tipo si risale per fare la scroll animation in quel caso non è più possibile modificare e guardare l'oggetto 3D, ma ha la sua posizione fissa che serve per l'animazione scroll.
+
+---
+
+## 2026-11-30 20:02 — Claude Code
+
+[immagine: le due schede con il Quest 3 di tre quarti verso destra e il Quest 2 quasi di fronte, leggermente verso sinistra] dovrebbe venire tipo cosi solo che piu grande il quest 2 e piu centrato, l'ho modificato io era per darti un'idea
+
+---
+
+## 2026-11-30 20:07 — Claude Code
+
+Si, unisci il branch e fai il push
+
+---
