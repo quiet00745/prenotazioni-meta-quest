@@ -378,3 +378,85 @@ Sì, unisci e vai
 Sì, unisci e vai
 
 ---
+
+## 2026-11-30 19:07 — Claude Code
+
+[20:05, 30/11/2026] Fil: Aggiungere il calendario nei trimestri
+[20:05, 30/11/2026] Fil: Per settimana e la settimana deve essere uguale a tutte le altre settimane del trimestre
+[20:05, 30/11/2026] Fil: Pagina login mettere oltre al logo quest anche a sinistra il logo del donboscosandona
+[20:05, 30/11/2026] Fil: Chiedere a claude cosa mettere nella dashboard e sistemare il design
+[20:05, 30/11/2026] Fil: Homepage prima sezione mettere i testi a sinistra e a destra il visore che si muove in 3d in base a quanto scorri la pagina e la sezione quella piccola con 5 4 3 metterla in una grande dove il visore è a sinistra che guarda verso destra e a destra ci sono sti dati
+
+---
+
+## 2026-11-30 19:13 — Claude Code
+
+Si e nel mentre avviami il sito con wsl
+
+---
+
+## 2026-11-30 19:14 — Claude Code
+
+senno ti do la passw
+
+---
+
+## 2026-11-30 19:15 — Claude Code
+
+La passw è "[password omessa: non va nel repository]"
+
+---
+
+## 2026-11-30 19:17 — Claude Code
+
+Si, intanto vai con la dashboard
+
+---
+
+## 2026-11-30 19:20 — Claude Code
+
+Si, intanto vai con la homepage
+
+---
+
+## 2026-11-30 19:21 — Claude Code
+
+Ok, avvisami quando il sito è acceso
+
+---
+
+## 2026-11-30 19:22 — Claude Code
+
+Ok, aspetto
+
+---
+
+## 2026-11-30 19:29 — Claude Code
+
+avvia il sito
+
+---
+
+## 2026-11-30 19:36 — Claude Code
+
+no ma volevo fare un model 3d site scroll animation
+
+---
+
+## 2026-11-30 19:39 — Claude Code
+
+Si, fallo passare anche nella sezione dei modelli
+
+---
+
+## 2026-11-30 19:40 — Claude Code
+
+Sopra nella prima parte il visore guarda verso destra al posto che verso sinistra e poi l'animazione scroll non mi sembra smooth
+
+---
+
+## 2026-11-30 19:50 — Claude Code
+
+Unisci il branch e fai il push
+
+---
