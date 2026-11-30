@@ -52,6 +52,26 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 - Git: Claude fa un commit ogni volta che completa un passo (deciso dagli autori il 30/11), con messaggi chiari e specifici in italiano (mai "modifiche"), e spiega il perché del commit. Autore dei commit: Vasile Negru (config locale del repository); in fondo a ogni messaggio aggiungere `Co-authored-by: Filippo Marcon <f.marcon@donboscosandona.it>`. Un branch per funzionalità (branch e merge li decidono gli autori). Mai caricare `.env` o `vendor`.
 - Plugin attivi (installati dagli autori il 30/11): frontend-design e claude-md-management. Per disegnare le pagine usare il plugin frontend-design. Grafica curata, coerente e comoda anche su tablet e telefono.
 
+## Database (struttura decisa dagli autori il 30/11)
+
+| Tabella | Campi principali | Note |
+|---|---|---|
+| users | name, email, google_id, classe (`4B`/`IFTS`), role (`studente`/`subadmin`/`admin`), permissions (JSON), blocked_at | password solo per gli utenti di prova del seeder |
+| allowed_emails | email, classe, role | solo queste email possono entrare |
+| headsets | name, available, note | i 5 visori |
+| terms | name, starts_on, ends_on | i 3 trimestri |
+| breaks | term_id, classe, weekday, position (n° del turno), starts_at, ends_at | pause che si ripetono ogni settimana |
+| bookings | user_id, headset_id, break_id, date, cancelled_at | il controllo "visore occupato" confronta gli ORARI (le pause di 4B e IFTS possono sovrapporsi) |
+| loans | user_id, headset_id, pickup_date, due_at, status, approved_by, returned_at | prestiti a casa |
+| app_proposals | user_id, name, link, price, reason, status | proposte di app |
+| proposal_votes | user_id, app_proposal_id (coppia unica) | 1 voto a testa |
+
+- Permessi dei subadmin: lista JSON in `users.permissions`, scelti dal prof.
+- Classi: colonna di testo (`4B`, `IFTS`), niente tabella a parte.
+- Login: "Accedi con Google" principale; email + password tenuto solo per gli utenti di prova (registrazione libera da togliere).
+- Anche il prof (admin) può prenotare e chiedere prestiti; solo il prof può sbloccare un allievo (svuota `blocked_at`).
+- Regole di prenotazione e prestito: vedi ANALISI.md (R11–R15, R23–R30).
+
 ===
 
 <laravel-boost-guidelines>

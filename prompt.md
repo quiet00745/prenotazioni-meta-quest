@@ -247,3 +247,9 @@ Le classi (4B, IFTS): colonna di testo o tabella a parte? → Colonna di testo (
 Login di riserva: teniamo anche email+password dello starter kit oltre a 'Accedi con Google'? → Sì, solo per utenti di prova (Recommended)
 
 ---
+
+## 2026-11-30 12:04 — Claude Code
+
+fai si che anche il prof possa prenotare e fai si che ci sia il pulsante di sblocco come hai detto sopra
+
+---

@@ -28,6 +28,8 @@
 | E11 | Un visore guasto o scarico non deve essere prenotabile | F1, F2 |
 | E12 | Gli allievi devono poter portare un visore a casa, con l'obbligo di riportarlo il giorno dopo | F1, F2 |
 | E13 | Chi non riporta il visore in tempo deve essere penalizzato | F1, F2 |
+| E14 | Anche il prof deve poter prenotare i visori | F1, F2 |
+| E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
@@ -79,3 +81,5 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R26 | Durante il prestito (dal ritiro alla riconsegna) il visore non è prenotabile per le pause | E12 | S | da fare |
 | R27 | L'admin segna il visore come riconsegnato; se scade l'orario di riconsegna il prestito diventa "in ritardo" | E13 | S | da fare |
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
+| R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | da fare |
+| R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | da fare |
