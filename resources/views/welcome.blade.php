@@ -134,9 +134,11 @@
                 <div class="mt-14 grid gap-6 md:grid-cols-2">
                     @foreach (['quest3' => ['Il più potente.', 'Realtà mista a colori, lenti pancake sottili e processore di nuova generazione.'], 'quest2' => ['Il classico.', 'Leggero e semplice: perfetto per chi prova la realtà virtuale per la prima volta.']] as $model => [$tagline, $text])
                         <article data-reveal @if ($loop->index) data-reveal-delay="1" @endif class="overflow-hidden rounded-[2rem] bg-gradient-to-b from-zinc-900 to-zinc-950 ring-1 ring-white/10">
+                            {{-- I due visori si guardano: il Quest 3 verso destra, il Quest 2 verso sinistra.
+                                 Si possono girare solo quando l'animazione è finita (vedi app.js). --}}
                             <div class="h-72 sm:h-80" @if ($model === 'quest3') data-scene-target @endif>
                                 <div @class(['h-full', 'lg:hidden' => $model === 'quest3'])>
-                                    <x-headset-viewer :model="$model" :auto-rotate="true" />
+                                    <x-headset-viewer :model="$model" :locked-orbit="$model === 'quest3' ? '-30deg 78deg' : '55deg 78deg'" />
                                 </div>
                             </div>
                             <div class="p-7 pt-2">
@@ -148,6 +150,8 @@
                         </article>
                     @endforeach
                 </div>
+                {{-- Compare solo quando i visori si possono girare (animazione finita) --}}
+                <p data-unlock-hint class="mt-6 text-center text-sm text-white/40 opacity-0 transition-opacity duration-500">Ora puoi girarli: trascina i visori.</p>
             </div>
         </section>
 
