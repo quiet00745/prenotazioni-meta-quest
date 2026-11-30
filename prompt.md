@@ -496,3 +496,21 @@ lancia tutti i test migliora di molto il design della dashboard e anche aggiungi
 Si, unisci il branch e fai il push
 
 ---
+
+## 2026-11-30 21:40 — Claude Code
+
+fai tu
+
+---
+
+## 2026-11-30 21:44 — Claude Code
+
+Quando faccio modifica trimestre orari non mi fa modificare l'orario settimanale. Non so se l'hai aggiunto, nel caso ti ho detto di aggiungerlo, quindi fallo.
+
+---
+
+## 2026-11-30 22:06 — Claude Code
+
+devo spegnere il computer, salvati i tuoi progressi fin'ora cosi domani nel computer della scuola ripartiamo da qua
+
+---

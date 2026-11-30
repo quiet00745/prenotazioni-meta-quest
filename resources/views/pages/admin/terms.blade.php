@@ -8,13 +8,10 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * Admin: elenco dei trimestri (R5). Si creano, si modificano e si eliminano;
- * da ogni trimestre si va alla pagina delle sue pause.
+ * Admin: elenco dei trimestri (R5). Qui si creano e si eliminano;
+ * "Modifica" apre la pagina del trimestre con le date e l'orario settimanale.
  */
 new #[Title('Trimestri')] class extends Component {
-    /** Id del trimestre che si sta modificando; null = se ne crea uno nuovo. */
-    public ?int $editingId = null;
-
     public string $name = '';
 
     public string $starts_on = '';
@@ -27,18 +24,9 @@ new #[Title('Trimestri')] class extends Component {
         return Term::withCount('breaks')->orderBy('starts_on')->get();
     }
 
-    public function edit(int $id): void
-    {
-        $term = Term::findOrFail($id);
-        $this->editingId = $term->id;
-        $this->name = $term->name;
-        $this->starts_on = $term->starts_on->toDateString();
-        $this->ends_on = $term->ends_on->toDateString();
-    }
-
     public function resetForm(): void
     {
-        $this->reset('editingId', 'name', 'starts_on', 'ends_on');
+        $this->reset('name', 'starts_on', 'ends_on');
         $this->resetValidation();
     }
 
@@ -56,7 +44,7 @@ new #[Title('Trimestri')] class extends Component {
         ]);
 
         // Due trimestri non possono sovrapporsi: in un giorno deve valere un solo orario.
-        $overlap = Term::where('id', '!=', $this->editingId)
+        $overlap = Term::query()
             ->whereDate('starts_on', '<=', $data['ends_on'])
             ->whereDate('ends_on', '>=', $data['starts_on'])
             ->first();
@@ -66,10 +54,11 @@ new #[Title('Trimestri')] class extends Component {
             return;
         }
 
-        Term::updateOrCreate(['id' => $this->editingId], $data);
+        $term = Term::create($data);
 
-        Flux::toast(variant: 'success', text: $this->editingId ? 'Trimestre aggiornato.' : 'Trimestre creato.');
-        $this->resetForm();
+        // Appena creato, si passa subito al suo orario settimanale.
+        Flux::toast(variant: 'success', text: 'Trimestre creato: ora aggiungi le pause.');
+        $this->redirectRoute('admin.breaks', $term, navigate: true);
     }
 
     public function delete(int $id): void
@@ -96,7 +85,7 @@ new #[Title('Trimestri')] class extends Component {
     <header class="space-y-1">
         <p class="text-sm font-medium tracking-wide text-sky-600 uppercase dark:text-sky-400">Amministrazione</p>
         <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Trimestri e orari</h1>
-        <p class="text-zinc-500 dark:text-zinc-400">Ogni trimestre ha il suo orario delle pause. Scegli un trimestre per modificarne le pause.</p>
+        <p class="text-zinc-500 dark:text-zinc-400">Ogni trimestre ha il suo orario settimanale delle pause. Con «Modifica» cambi date e orario.</p>
     </header>
 
     {{-- Elenco --}}
@@ -117,8 +106,7 @@ new #[Title('Trimestri')] class extends Component {
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <flux:button variant="primary" size="sm" :href="route('admin.breaks', $term)" wire:navigate>Pause</flux:button>
-                    <flux:button size="sm" wire:click="edit({{ $term->id }})">Modifica</flux:button>
+                    <flux:button variant="primary" size="sm" icon="pencil-square" :href="route('admin.breaks', $term)" wire:navigate>Modifica date e orario</flux:button>
                     <flux:button size="sm" variant="danger" wire:click="delete({{ $term->id }})" wire:confirm="Eliminare «{{ $term->name }}» con tutte le sue pause?">Elimina</flux:button>
                 </div>
             </div>
@@ -129,16 +117,13 @@ new #[Title('Trimestri')] class extends Component {
 
     {{-- Form crea / modifica --}}
     <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-        <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
+        <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">Nuovo trimestre</h2>
         <form wire:submit="save" class="grid gap-4 sm:grid-cols-3">
             <flux:input wire:model="name" label="Nome" placeholder="es. 2° trimestre" />
             <flux:input wire:model="starts_on" type="date" label="Inizio" />
             <flux:input wire:model="ends_on" type="date" label="Fine" />
             <div class="flex gap-2 sm:col-span-3">
-                <flux:button type="submit" variant="primary">{{ $editingId ? 'Salva modifiche' : 'Crea trimestre' }}</flux:button>
-                @if ($editingId)
-                    <flux:button type="button" variant="ghost" wire:click="resetForm">Annulla</flux:button>
-                @endif
+                <flux:button type="submit" variant="primary">Crea trimestre</flux:button>
             </div>
         </form>
     </section>

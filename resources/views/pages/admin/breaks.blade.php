@@ -11,14 +11,24 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /**
- * Admin: le pause di un trimestre, per classe (R6, R7).
+ * Admin: modifica di un trimestre (R5, R6, R7): nome e date in alto, sotto l'orario settimanale
+ * (la "settimana tipo", uguale per tutte le settimane del trimestre), per classe.
  * Per renderlo "facile" (esigenza E5):
+ *  - si clicca un punto vuoto del calendario per aggiungere una pausa a quel giorno e a quell'ora;
+ *  - si clicca una pausa del calendario per modificarla;
  *  - una pausa si aggiunge a più giorni in un colpo solo;
  *  - il numero del turno (1ª, 2ª...) si calcola da solo in base all'orario;
  *  - si può copiare tutto l'orario da un altro trimestre.
  */
-new #[Title('Pause del trimestre')] class extends Component {
+new #[Title('Modifica trimestre')] class extends Component {
     public Term $term;
+
+    /** Nome e date del trimestre, modificabili in cima alla pagina. */
+    public string $termName = '';
+
+    public string $termStartsOn = '';
+
+    public string $termEndsOn = '';
 
     public string $classe = '4B';
 
@@ -37,6 +47,66 @@ new #[Title('Pause del trimestre')] class extends Component {
     public function mount(Term $term): void
     {
         $this->term = $term;
+        $this->termName = $term->name;
+        $this->termStartsOn = $term->starts_on->toDateString();
+        $this->termEndsOn = $term->ends_on->toDateString();
+    }
+
+    /**
+     * Salva nome e date del trimestre (stesse regole della pagina Trimestri).
+     */
+    public function saveTerm(): void
+    {
+        $this->validate([
+            'termName' => ['required', 'string', 'max:50'],
+            'termStartsOn' => ['required', 'date'],
+            'termEndsOn' => ['required', 'date', 'after:termStartsOn'],
+        ], [
+            'termName.required' => 'Scrivi il nome del trimestre.',
+            'termStartsOn.required' => 'Scegli la data di inizio.',
+            'termEndsOn.required' => 'Scegli la data di fine.',
+            'termEndsOn.after' => "La fine deve essere dopo l'inizio.",
+        ]);
+
+        // Due trimestri non possono sovrapporsi: in un giorno deve valere un solo orario.
+        $overlap = Term::where('id', '!=', $this->term->id)
+            ->whereDate('starts_on', '<=', $this->termEndsOn)
+            ->whereDate('ends_on', '>=', $this->termStartsOn)
+            ->first();
+        if ($overlap) {
+            $this->addError('termStartsOn', "Le date si sovrappongono a «{$overlap->name}».");
+
+            return;
+        }
+
+        $this->term->update(['name' => $this->termName, 'starts_on' => $this->termStartsOn, 'ends_on' => $this->termEndsOn]);
+        Flux::toast(variant: 'success', text: 'Trimestre aggiornato.');
+    }
+
+    /**
+     * Clic su un punto vuoto del calendario: prepara una nuova pausa di 10 minuti
+     * in quel giorno e a quell'ora (minuti dalla mezzanotte, arrotondati a 5).
+     */
+    public function addAt(int $weekday, int $minutes): void
+    {
+        if (! array_key_exists($weekday, SchoolBreak::WEEKDAYS)) {
+            return;
+        }
+        $minutes = max(0, min(23 * 60 + 45, intdiv($minutes, 5) * 5));
+
+        $this->resetForm();
+        $this->weekdays = [$weekday];
+        $this->starts_at = sprintf('%02d:%02d', intdiv($minutes, 60), $minutes % 60);
+        $this->ends_at = sprintf('%02d:%02d', intdiv($minutes + 10, 60), ($minutes + 10) % 60);
+        $this->scrollToForm();
+    }
+
+    /**
+     * Porta in vista il modulo della pausa (utile su schermi piccoli).
+     */
+    private function scrollToForm(): void
+    {
+        $this->js("document.getElementById('form-pausa')?.scrollIntoView({ behavior: 'smooth', block: 'center' })");
     }
 
     /**
@@ -96,6 +166,7 @@ new #[Title('Pause del trimestre')] class extends Component {
             $this->selectClasse($break->classe);
         }
         $this->edit($break->id);
+        $this->scrollToForm();
     }
 
     #[Computed]
@@ -254,12 +325,25 @@ new #[Title('Pause del trimestre')] class extends Component {
 <div class="mx-auto w-full max-w-5xl space-y-8">
     <header class="space-y-1">
         <a href="{{ route('admin.terms') }}" wire:navigate class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400">← Trimestri</a>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Pause · {{ $term->name }}</h1>
+        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">{{ $term->name }}</h1>
         <p class="text-zinc-500 dark:text-zinc-400">
             {{ $term->starts_on->locale('it')->isoFormat('D MMM') }} → {{ $term->ends_on->locale('it')->isoFormat('D MMM YYYY') }}.
-            Il numero del turno si calcola da solo in base all'orario.
+            Qui cambi le date del trimestre e il suo orario settimanale.
         </p>
     </header>
+
+    {{-- Nome e date del trimestre --}}
+    <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
+        <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">Trimestre</h2>
+        <form wire:submit="saveTerm" class="grid gap-4 sm:grid-cols-4">
+            <flux:input wire:model="termName" label="Nome" />
+            <flux:input wire:model="termStartsOn" type="date" label="Inizio" />
+            <flux:input wire:model="termEndsOn" type="date" label="Fine" />
+            <div class="flex items-end">
+                <flux:button type="submit" variant="primary">Salva date</flux:button>
+            </div>
+        </form>
+    </section>
 
     {{-- Classe --}}
     <div class="inline-flex rounded-full bg-zinc-100 p-1 dark:bg-zinc-800">
@@ -285,7 +369,7 @@ new #[Title('Pause del trimestre')] class extends Component {
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Settimana tipo</h2>
-                <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla.</p>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Clicca un punto vuoto per aggiungere una pausa lì, oppure una pausa per modificarla.</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-sky-500"></span> 4B</span>
@@ -326,7 +410,11 @@ new #[Title('Pause del trimestre')] class extends Component {
                     {{-- Colonne dei giorni --}}
                     <div class="grid flex-1" style="grid-template-columns: repeat({{ count($cal['days']) }}, minmax(0, 1fr))">
                         @foreach ($cal['days'] as $wd => $label)
-                            <div wire:key="col-{{ $wd }}" class="relative border-l border-zinc-200 dark:border-zinc-700/70">
+                            {{-- Clic sul vuoto: l'ora si calcola dall'altezza del clic (2px = 1 minuto) --}}
+                            <div wire:key="col-{{ $wd }}" class="relative cursor-copy border-l border-zinc-200 transition hover:bg-sky-500/5 dark:border-zinc-700/70"
+                                data-calendar-day="{{ $wd }}"
+                                wire:click.self="addAt({{ $wd }}, {{ $cal['from'] }} + Math.round($event.offsetY / {{ $pxPerMinute }}))"
+                                title="Clicca per aggiungere una pausa di {{ $label }}">
                                 @foreach ($cal['breaks']->get($wd, collect()) as $item)
                                     @php
                                         $b = $item['model'];
@@ -383,7 +471,7 @@ new #[Title('Pause del trimestre')] class extends Component {
 
     <div class="grid gap-4 lg:grid-cols-3">
         {{-- Aggiungi / modifica --}}
-        <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
+        <section id="form-pausa" class="scroll-mt-20 rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
                 {{ $editingId ? 'Modifica pausa' : 'Aggiungi una pausa ('.$classe.')' }}
             </h2>
