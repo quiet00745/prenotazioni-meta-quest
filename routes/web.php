@@ -11,7 +11,13 @@ Route::middleware('guest')->group(function () {
     Route::get('auth/google/callback', [GoogleLoginController::class, 'callback'])->name('google.callback');
 });
 
-Route::middleware(['auth', 'verified'])->group(function () {
+// Pagina "Richiesta di accesso" per chi non è ancora stato accettato dal prof.
+Route::middleware('auth')->group(function () {
+    Route::livewire('richiesta-accesso', 'pages::access.pending')->name('access.pending');
+});
+
+// Tutta l'app: solo per chi ha fatto il login ED è stato accettato dal prof ("approved").
+Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
     // Pagina principale di Quest: prenotazione dei visori per le pause.
@@ -22,6 +28,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::livewire('trimestri', 'pages::admin.terms')->name('terms');
         Route::livewire('trimestri/{term}/pause', 'pages::admin.breaks')->name('breaks');
     });
+
+    // Amministrazione utenti: prof e subadmin con il permesso "gestire_utenti".
+    Route::livewire('admin/utenti', 'pages::admin.users')->middleware('can:gestire_utenti')->name('admin.users');
 });
 
 require __DIR__.'/settings.php';

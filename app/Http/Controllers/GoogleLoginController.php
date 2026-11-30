@@ -2,27 +2,30 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AllowedEmail;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Throwable;
 
 /**
- * "Accedi con Google" (requisiti R1, R2, R3).
+ * "Accedi con Google" (requisiti R1, R2).
  *
  * 1. redirect(): manda l'utente alla pagina di login di Google.
  * 2. Google, dopo il login, rimanda a callback() con un codice.
  * 3. callback(): Socialite scambia il codice con i dati dell'account (nome, email, id).
- *    Entra solo chi ha l'email nell'elenco delle email autorizzate.
+ *    - Solo gli account della scuola (@donboscosandona.it) possono entrare.
+ *    - Al primo accesso si crea l'utente "in attesa": il prof dovrà accettarlo
+ *      (il middleware EnsureUserIsApproved gli mostra la pagina di attesa).
+ *    - Le email in QUEST_ADMIN_EMAILS entrano subito come admin (il prof).
  */
 class GoogleLoginController extends Controller
 {
     public function redirect(): RedirectResponse
     {
         return Socialite::driver('google')
-            ->with(['hd' => config('services.google.hosted_domain'), 'prompt' => 'select_account'])
+            ->with(['hd' => config('quest.school_domain'), 'prompt' => 'select_account'])
             ->redirect();
     }
 
@@ -36,15 +39,22 @@ class GoogleLoginController extends Controller
 
         $email = mb_strtolower($googleUser->getEmail() ?? '');
 
-        // Il controllo vero: l'email deve essere nell'elenco (solo 4B, IFTS e prof).
-        $allowed = AllowedEmail::where('email', $email)->first();
-        if (! $allowed) {
-            return $this->deny("L'account {$email} non è autorizzato. Quest è riservato alla 4B e all'IFTS: chiedi al prof di aggiungerti.");
+        // Il controllo vero sul dominio (il parametro "hd" di Google è solo un suggerimento).
+        if (! Str::endsWith($email, '@'.config('quest.school_domain'))) {
+            return $this->deny('Usa il tuo account della scuola (@'.config('quest.school_domain').'). '.$email.' non è ammesso.');
         }
 
-        // Cerca l'utente per id Google o per email; al primo accesso lo crea con classe e ruolo dell'elenco.
-        $user = User::where('google_id', $googleUser->getId())->orWhere('email', $email)->first()
-            ?? new User(['classe' => $allowed->classe, 'role' => $allowed->role]);
+        $user = User::where('google_id', $googleUser->getId())->orWhere('email', $email)->first();
+
+        if (! $user) {
+            $isProf = in_array($email, config('quest.admin_emails'), true);
+
+            // Nuova richiesta di accesso: classe da scegliere, stato "in attesa" (il prof entra subito).
+            $user = new User([
+                'role' => $isProf ? 'admin' : 'studente',
+                'status' => $isProf ? 'approvato' : 'in_attesa',
+            ]);
+        }
 
         $user->fill([
             'name' => $googleUser->getName() ?: $email,

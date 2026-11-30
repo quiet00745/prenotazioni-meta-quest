@@ -315,3 +315,12 @@ Login con Google
 fai in modo che il professore possa gestire gli utenti che acedono, quindi si i ragazzi fanno laccesso con google ma il professore deve acettare o rifiutare chi fa la richiesta
 
 ---
+
+## 2026-11-30 12:39 — Claude Code (risposte alle domande di Claude)
+
+Con la richiesta di accesso approvata dal prof, cosa facciamo con l'elenco di email autorizzate già fatto? → Solo richieste al prof (Recommended)
+Chi può fare la richiesta? → Solo account della scuola (Recommended)
+La classe (4B o IFTS) chi la indica? → L'allievo la sceglie, il prof conferma (Recommended)
+Cosa succede a chi viene rifiutato? → Vede 'Richiesta rifiutata' (Recommended)
+
+---

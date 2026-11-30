@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\AllowedEmail;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -18,7 +17,7 @@ class UserSeeder extends Seeder
         $users = [
             // nome, email, classe, ruolo, permessi
             ['Prof Demo', 'prof@quest.test', null, 'admin', null],
-            ['Sara Bianchi', 'sara@quest.test', '4B', 'subadmin', ['approvare_prestiti', 'gestire_visori']],
+            ['Sara Bianchi', 'sara@quest.test', '4B', 'subadmin', ['approvare_prestiti', 'gestire_visori', 'gestire_utenti']],
             ['Luca Rossi', 'luca@quest.test', '4B', 'studente', null],
             ['Giulia Verdi', 'giulia@quest.test', '4B', 'studente', null],
             ['Marco Neri', 'marco@quest.test', '4B', 'studente', null],
@@ -29,9 +28,6 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($users as [$name, $email, $classe, $role, $permissions]) {
-            // Ogni utente di prova è anche nell'elenco delle email autorizzate.
-            AllowedEmail::create(['email' => $email, 'classe' => $classe, 'role' => $role]);
-
             User::factory()->create([
                 'name' => $name,
                 'email' => $email,
@@ -41,7 +37,8 @@ class UserSeeder extends Seeder
             ]);
         }
 
-        // Email autorizzate di chi non è ancora entrato: entreranno con "Accedi con Google".
-        AllowedEmail::create(['email' => 'nuovo.allievo@quest.test', 'classe' => '4B', 'role' => 'studente']);
+        // Richieste di accesso in attesa del prof, per provare la pagina "Utenti".
+        User::factory()->pending()->create(['name' => 'Nuovo Allievo', 'email' => 'nuovo@quest.test', 'classe' => '4B']);
+        User::factory()->pending()->create(['name' => 'Altra Richiesta', 'email' => 'richiesta@quest.test', 'classe' => 'IFTS']);
     }
 }
