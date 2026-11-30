@@ -50,7 +50,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 - Dopo ogni funzione: spiegare come provarla nel browser.
 - Spiegare il codice scritto, in modo che entrambi gli autori sappiano rispondere alle domande.
 - Git: Claude fa un commit ogni volta che completa un passo (deciso dagli autori il 30/11), con messaggi chiari e specifici in italiano (mai "modifiche"), e spiega il perché del commit. Autore dei commit: Vasile Negru (config locale del repository); in fondo a ogni messaggio aggiungere `Co-authored-by: Filippo Marcon <f.marcon@donboscosandona.it>`. Un branch per funzionalità (branch e merge li decidono gli autori). Mai caricare `.env` o `vendor`.
-- Per disegnare le pagine usare il plugin frontend-design. Grafica curata, coerente e comoda anche su tablet e telefono.
+- Plugin attivi (installati dagli autori il 30/11): frontend-design e claude-md-management. Per disegnare le pagine usare il plugin frontend-design. Grafica curata, coerente e comoda anche su tablet e telefono.
 
 ===
 
