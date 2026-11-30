@@ -442,3 +442,15 @@ avvia il sito
 no ma volevo fare un model 3d site scroll animation
 
 ---
+
+## 2026-11-30 19:39 — Claude Code
+
+Si, fallo passare anche nella sezione dei modelli
+
+---
+
+## 2026-11-30 19:40 — Claude Code
+
+Sopra nella prima parte il visore guarda verso destra al posto che verso sinistra e poi l'animazione scroll non mi sembra smooth
+
+---

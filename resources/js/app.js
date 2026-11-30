@@ -38,8 +38,8 @@ document.addEventListener('livewire:navigated', setupReveal);
 // Per ogni visore si calcola quanto della sua sezione è stato "attraversato" (0 → 1)
 // e si sceglie l'angolo della telecamera a metà strada tra "from" e "to".
 function setupScrollRotate() {
-    // Quelli dentro una scena [data-scene] li muove setupScrollScene, qui si saltano.
-    const viewers = [...document.querySelectorAll('[data-scroll-from]')].filter((el) => !el.closest('[data-scene]'));
+    // Il visore della scena [data-scene-model] lo muove setupScrollScene, qui si salta.
+    const viewers = [...document.querySelectorAll('[data-scroll-from]')].filter((el) => !el.closest('[data-scene-model]'));
     if (!viewers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
@@ -83,54 +83,145 @@ function setupScrollRotate() {
 document.addEventListener('DOMContentLoaded', setupScrollRotate);
 
 // Scena 3D guidata dallo scroll (homepage): un solo visore fisso sullo schermo che si sposta,
-// gira e cambia grandezza seguendo i "fotogrammi chiave" scritti in data-keyframes.
+// gira e cambia grandezza seguendo le tappe scritte in data-keyframes (vedi welcome.blade.php).
 // progress = quanta parte della scena è stata scorsa: 0 all'inizio, 1 quando la sua fine tocca il fondo dello schermo.
 function setupScrollScene() {
     const scene = document.querySelector('[data-scene]');
     const holder = scene?.querySelector('[data-scene-model]');
-    const viewer = holder?.querySelector('model-viewer');
     if (!scene || !holder) {
         return;
     }
-
+    const viewer = holder.querySelector('model-viewer');
+    const stage = holder.parentElement; // il riquadro largo come la pagina, incollato allo schermo
     const keyframes = JSON.parse(scene.dataset.keyframes);
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HEADER = 48; // altezza della barra in alto (top-12)
+
     // Curva morbida: parte e arriva piano, veloce a metà.
     const ease = (t) => t * t * (3 - 2 * t);
 
-    // Valore di una proprietà (left, theta...) al punto "progress", a metà strada tra i due fotogrammi vicini.
-    const valueAt = (progress, key) => {
+    // Distanza di un elemento dall'inizio della scena, ignorando le animazioni (offsetTop non vede i transform).
+    const offsetIn = (el) => {
+        let top = 0;
+        let left = 0;
+        for (let node = el; node && node !== scene; node = node.offsetParent) {
+            top += node.offsetTop;
+            left += node.offsetLeft;
+        }
+        return { top, left };
+    };
+
+    // Trasforma ogni tappa in numeri: "at" tra 0 e 1 e il riquadro {x, y, w, h} in pixel dentro lo stage.
+    const resolve = () => {
+        const scrollable = scene.offsetHeight - (window.innerHeight - HEADER);
+        const stageW = stage.clientWidth;
+        const stageH = stage.clientHeight;
+        const stageLeft = stage.getBoundingClientRect().left - scene.getBoundingClientRect().left;
+
+        const frames = keyframes.map((k) => {
+            let at = k.at;
+            if (typeof at === 'string') {
+                at = offsetIn(document.querySelector(at)).top / scrollable;
+            }
+            at = at === undefined ? undefined : Math.min(1, at + (k.plus ?? 0));
+
+            let box = { x: (k.left / 100) * stageW, y: 0, w: stageW / 2, h: stageH };
+            if (k.target) {
+                // Dove sarà il riquadro di arrivo quando la scena è finita (progress = 1).
+                const target = document.querySelector(k.target);
+                const pos = offsetIn(target);
+                box = { x: pos.left - stageLeft, y: pos.top - scrollable, w: target.offsetWidth, h: target.offsetHeight };
+            }
+            return { ...k, at, box };
+        });
+
+        // Le tappe "between" stanno a metà tra quella prima e quella dopo.
+        frames.forEach((f, i) => {
+            if (f.between) {
+                f.at = (frames[i - 1].at + frames[i + 1].at) / 2;
+            }
+        });
+
+        return { frames, scrollable };
+    };
+
+    let resolved = resolve();
+    const lerp = (x, y, t) => x + (y - x) * t;
+
+    // Disegna il visore al punto "progress": solo transform (spostamento + scala), così il browser
+    // non deve ricalcolare la pagina né ridimensionare il canvas 3D a ogni fotogramma.
+    const render = (progress) => {
+        const { frames } = resolved;
         let i = 0;
-        while (i < keyframes.length - 2 && progress > keyframes[i + 1].at) {
+        while (i < frames.length - 2 && progress > frames[i + 1].at) {
             i++;
         }
-        const a = keyframes[i];
-        const b = keyframes[i + 1];
-        const t = ease(Math.min(1, Math.max(0, (progress - a.at) / (b.at - a.at))));
-        return a[key] + (b[key] - a[key]) * t;
-    };
+        const a = frames[i];
+        const b = frames[i + 1];
+        const t = ease(Math.min(1, Math.max(0, (progress - a.at) / Math.max(0.0001, b.at - a.at))));
 
-    let ticking = false;
-    const update = () => {
-        ticking = false;
-        const rect = scene.getBoundingClientRect();
-        const scrollable = rect.height - window.innerHeight;
-        const progress = reduceMotion ? 0 : Math.min(1, Math.max(0, -rect.top / Math.max(1, scrollable)));
+        // Riquadro dove deve stare il visore in questo momento.
+        const x = lerp(a.box.x, b.box.x, t);
+        const y = lerp(a.box.y, b.box.y, t);
+        const w = lerp(a.box.w, b.box.w, t);
+        const h = lerp(a.box.h, b.box.h, t);
+        // Il visore è grande metà stage: lo si rimpicciolisce alla larghezza del riquadro, centrato
+        // (il modello 3D si adatta alla larghezza del suo spazio, quindi è quella che conta).
+        const baseW = stage.clientWidth / 2;
+        const baseH = stage.clientHeight;
+        const s = (w / baseW) * lerp(a.scale, b.scale, t);
+        const tx = x + (w - baseW * s) / 2;
+        const ty = y + (h - baseH * s) / 2;
+        holder.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${s})`;
 
-        holder.style.left = `${valueAt(progress, 'left')}%`;
-        holder.style.transform = `scale(${valueAt(progress, 'scale')})`;
-        viewer?.setAttribute('camera-orbit', `${valueAt(progress, 'theta')}deg ${valueAt(progress, 'phi')}deg auto`);
-    };
-    const onScroll = () => {
-        if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(update);
+        if (viewer) {
+            viewer.setAttribute('camera-orbit', `${lerp(a.theta, b.theta, t)}deg ${lerp(a.phi, b.phi, t)}deg auto`);
+            viewer.jumpCameraToGoal?.(); // la telecamera va subito al punto giusto, insieme alla posizione
         }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
+    const targetProgress = () =>
+        Math.min(1, Math.max(0, (HEADER - scene.getBoundingClientRect().top) / Math.max(1, resolved.scrollable)));
+
+    // Inseguimento morbido: il punto mostrato insegue quello vero e lo raggiunge in circa mezzo secondo,
+    // qualunque sia il numero di fotogrammi al secondo. Così gli scatti della rotella diventano fluidi.
+    const SMOOTHING = 0.12; // secondi: più è piccolo, più il visore segue lo scroll da vicino
+    let current = targetProgress();
+    let running = false;
+    let lastTime = performance.now();
+    const tick = (now) => {
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime = now;
+        const goal = targetProgress();
+        current += (goal - current) * (1 - Math.exp(-dt / SMOOTHING));
+        if (Math.abs(goal - current) < 0.0002) {
+            current = goal;
+        }
+        render(current);
+        running = current !== goal;
+        if (running) {
+            requestAnimationFrame(tick);
+        }
+    };
+    const start = () => {
+        if (!running) {
+            running = true;
+            lastTime = performance.now();
+            requestAnimationFrame(tick);
+        }
+    };
+    const recalc = () => {
+        resolved = resolve();
+        render(current);
+        start();
+    };
+
+    window.addEventListener('scroll', start, { passive: true });
+    window.addEventListener('resize', recalc);
+    // Le immagini e i font cambiano le altezze: si ricalcola quando la pagina è caricata del tutto.
+    window.addEventListener('load', recalc);
+    // Quando il modello 3D è pronto, lo si mette subito nella posizione giusta.
+    viewer?.addEventListener('load', () => render(current));
+    render(current);
 }
 
 document.addEventListener('DOMContentLoaded', setupScrollScene);

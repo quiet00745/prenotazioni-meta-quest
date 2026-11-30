@@ -27,7 +27,7 @@
             ar
             @if ($autoRotate) auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" @endif
         @endif
-        shadow-intensity="1"
+        shadow-intensity="{{ $scrollFrom ? 0 : 1 }}" {{-- l'ombra, tagliata ai bordi del riquadro che si muove, lascerebbe delle righe --}}
         exposure="1.1"
         environment-image="neutral"
         interaction-prompt="none"
