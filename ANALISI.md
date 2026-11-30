@@ -26,6 +26,8 @@
 | E9 | Gli allievi devono poter proporre nuove app per i visori e far capire quali sono le più richieste | F1, F2 |
 | E10 | Il prof decide quali app proposte approvare o acquistare | F1, F2 |
 | E11 | Un visore guasto o scarico non deve essere prenotabile | F1, F2 |
+| E12 | Gli allievi devono poter portare un visore a casa, con l'obbligo di riportarlo il giorno dopo | F1, F2 |
+| E13 | Chi non riporta il visore in tempo deve essere penalizzato | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
@@ -39,6 +41,9 @@
 | Ruoli | admin = prof; il prof può nominare allievi "subadmin" e sceglie lui quali permessi dare a ciascuno | admin = gli autori; referente per classe |
 | Proposte di app | modulo (nome, link, prezzo, motivo), voto degli allievi, stato deciso dall'admin | — |
 | Visori | l'admin può segnare un visore come non disponibile | — |
+| Prestito a casa: orari | ritiro a fine lezioni, riconsegna entro l'inizio delle lezioni del giorno di scuola successivo (venerdì → lunedì) | ammesso anche il sabato |
+| Prestito a casa: regole | richiesta dell'allievo approvata dall'admin (o subadmin con permesso); max 1 prestito a settimana | automatico; nessun limite |
+| Prestito a casa: ritardo | l'admin segna la riconsegna; se il visore non torna in tempo il prestito risulta "in ritardo" e l'allievo non può più prenotare nessun visore | solo segnalazione |
 
 ## 4. Requisiti
 
@@ -68,3 +73,9 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | da fare |
 | R21 | L'admin può segnare un visore come non disponibile: non è più prenotabile e le sue prenotazioni future vengono annullate con un avviso | E11 | S | da fare |
 | R22 | Messaggi d'errore chiari in italiano per ogni regola violata (visore occupato, limite raggiunto, troppo tardi, input non valido) | E4 | M | da fare |
+| R23 | L'allievo può chiedere di portare a casa un visore libero: ritiro a fine lezioni, riconsegna entro l'inizio delle lezioni del giorno di scuola successivo | E12 | S | da fare |
+| R24 | La richiesta di prestito resta "in attesa" finché l'admin (o un subadmin con permesso) non la approva o la rifiuta | E12, E8 | S | da fare |
+| R25 | Un allievo può avere al massimo 1 prestito a casa a settimana | E6, E12 | S | da fare |
+| R26 | Durante il prestito (dal ritiro alla riconsegna) il visore non è prenotabile per le pause | E12 | S | da fare |
+| R27 | L'admin segna il visore come riconsegnato; se scade l'orario di riconsegna il prestito diventa "in ritardo" | E13 | S | da fare |
+| R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |

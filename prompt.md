@@ -218,3 +218,18 @@ Chi è l'admin (gestisce email autorizzate, trimestri, pause, visori, proposte)?
 Cosa volete nelle proposte di nuove app e nella gestione dei visori? (più scelte) → Proposta con nome, link, prezzo, motivo,Voto sulle proposte,Admin approva/rifiuta proposte,Visore non disponibile
 
 ---
+
+## 2026-11-30 11:59 — Claude Code
+
+aggiungi anche la possibilità di poter prenotare i visori anche da portare a casa, con limitazioni che deve portarlo indietro il giorno dopo
+
+---
+
+## 2026-11-30 12:01 — Claude Code (risposte alle domande di Claude)
+
+Ho capito così la regola delle pause: 1) un visore per pausa; 2) una sola prenotazione attiva alla volta; 3) finita la pausa usata si può riprenotare, ma non la pausa subito dopo (usata la 1ª → si riprenota dalla 3ª); 4) prenotare/annullare fino a 30 min prima. Nota: se la 3ª pausa inizia meno di 30 min dopo la fine della 1ª, non si farà in tempo a prenotarla. È giusto? → Sì, è giusto
+Prestito a casa: quando si ritira e quando si riporta il visore? → Fine lezioni → inizio lezioni dopo (Recommended)
+Prestito a casa: chi approva e quali limiti? → Approvazione admin, 1 a settimana (Recommended)
+Prestito a casa: cosa succede se il visore non viene riportato in tempo? → come la prima opzione solo che se non lo riporta in tempo non puo prenotare nessun visore mai piu
+
+---
