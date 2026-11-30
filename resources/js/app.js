@@ -2,10 +2,15 @@
  * JavaScript di Quest.
  */
 
-// Il visualizzatore 3D (model-viewer, ~1 MB) si carica solo nelle pagine che lo usano.
-if (document.querySelector('model-viewer')) {
-    import('@google/model-viewer');
+// Il visualizzatore 3D (model-viewer, ~1 MB) si carica solo nelle pagine che lo usano:
+// all'apertura della pagina e anche quando ci si arriva dal menu (wire:navigate non ricarica la pagina).
+function loadModelViewer() {
+    if (document.querySelector('model-viewer')) {
+        import('@google/model-viewer');
+    }
 }
+loadModelViewer();
+document.addEventListener('livewire:navigated', loadModelViewer);
 
 // Animazione "stile Apple": gli elementi con data-reveal compaiono dolcemente quando entrano nello schermo.
 function setupReveal() {
