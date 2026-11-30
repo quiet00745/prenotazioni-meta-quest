@@ -165,3 +165,9 @@ Sì, Boost
 fallo tu
 
 ---
+
+## 2026-11-30 11:21 — Claude Code
+
+come lo faccio?
+
+---
