@@ -378,3 +378,13 @@ Sì, unisci e vai
 Sì, unisci e vai
 
 ---
+
+## 2026-11-30 19:07 — Claude Code
+
+[20:05, 30/11/2026] Fil: Aggiungere il calendario nei trimestri
+[20:05, 30/11/2026] Fil: Per settimana e la settimana deve essere uguale a tutte le altre settimane del trimestre
+[20:05, 30/11/2026] Fil: Pagina login mettere oltre al logo quest anche a sinistra il logo del donboscosandona
+[20:05, 30/11/2026] Fil: Chiedere a claude cosa mettere nella dashboard e sistemare il design
+[20:05, 30/11/2026] Fil: Homepage prima sezione mettere i testi a sinistra e a destra il visore che si muove in 3d in base a quanto scorri la pagina e la sezione quella piccola con 5 4 3 metterla in una grande dove il visore è a sinistra che guarda verso destra e a destra ci sono sti dati
+
+---

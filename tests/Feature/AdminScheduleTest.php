@@ -122,4 +122,26 @@ class AdminScheduleTest extends TestCase
 
         $this->assertSame(2, $second->breaks()->count());
     }
+
+    public function test_il_calendario_mostra_la_settimana_tipo_e_il_clic_apre_la_pausa(): void
+    {
+        $term = $this->term();
+        $term->breaks()->create(['classe' => '4B', 'weekday' => 1, 'position' => 1, 'starts_at' => '09:50', 'ends_at' => '10:05']);
+        $ifts = $term->breaks()->create(['classe' => 'IFTS', 'weekday' => 2, 'position' => 1, 'starts_at' => '11:40', 'ends_at' => '11:55']);
+
+        $page = Livewire::actingAs($this->prof())->test('pages::admin.breaks', ['term' => $term]);
+
+        // Le ore vanno dall'ora piena prima della prima pausa a quella dopo l'ultima.
+        $calendar = $page->instance()->weekCalendar;
+        $this->assertSame(9 * 60, $calendar['from']);
+        $this->assertSame(12 * 60, $calendar['to']);
+        $this->assertCount(5, $calendar['days']);   // niente sabato: non ci sono pause
+        $page->assertSee('Settimana tipo')->assertSee('11:40');
+
+        // Cliccando la pausa IFTS si passa alla classe IFTS e la si apre in modifica.
+        $page->call('editFromCalendar', $ifts->id)
+            ->assertSet('classe', 'IFTS')
+            ->assertSet('editingId', $ifts->id)
+            ->assertSet('starts_at', '11:40');
+    }
 }
