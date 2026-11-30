@@ -103,7 +103,7 @@ new #[Title('Trimestri')] class extends Component {
     <section class="space-y-3">
         @forelse ($this->terms as $term)
             @php($current = today()->between($term->starts_on, $term->ends_on))
-            <div wire:key="term-{{ $term->id }}" class="flex flex-col gap-4 rounded-3xl bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900 dark:ring-zinc-800">
+            <div wire:key="term-{{ $term->id }}" class="flex flex-col gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <div>
                     <div class="flex items-center gap-2">
                         <p class="text-lg font-semibold text-zinc-900 dark:text-white">{{ $term->name }}</p>
@@ -123,12 +123,12 @@ new #[Title('Trimestri')] class extends Component {
                 </div>
             </div>
         @empty
-            <p class="rounded-3xl border border-dashed border-zinc-300 p-8 text-center text-zinc-500 dark:border-zinc-700">Nessun trimestre. Creane uno qui sotto.</p>
+            <p class="rounded-[1.75rem] border border-dashed border-zinc-300 p-8 text-center text-zinc-500 dark:border-zinc-700">Nessun trimestre. Creane uno qui sotto.</p>
         @endforelse
     </section>
 
     {{-- Form crea / modifica --}}
-    <section class="rounded-3xl bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+    <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
         <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
         <form wire:submit="save" class="grid gap-4 sm:grid-cols-3">
             <flux:input wire:model="name" label="Nome" placeholder="es. 2° trimestre" />
