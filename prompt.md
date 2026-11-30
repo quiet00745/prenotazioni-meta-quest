@@ -324,3 +324,9 @@ La classe (4B o IFTS) chi la indica? → L'allievo la sceglie, il prof conferma 
 Cosa succede a chi viene rifiutato? → Vede 'Richiesta rifiutata' (Recommended)
 
 ---
+
+## 2026-11-30 12:44 — Claude Code
+
+la faremo piu avanti
+
+---
