@@ -289,3 +289,11 @@ Pagine admin orari
 per la grafica ho un altra idea, il sito/app di prenotazione deve essere uguale al sito della apple per i telefoni quindi deve esserci il modello 3 d dei visori ecc, abbiamo solo due modelli 4 visori meta quest 3 e 1 visore meta quest 2
 
 ---
+
+## 2026-11-30 12:33 — Claude Code (risposte alle domande di Claude)
+
+Modello 3D dei visori (Quest 3 e Quest 2): da dove lo prendiamo? Attenzione: i modelli 3D ufficiali e le foto di Meta sono protetti da copyright. → File .glb con licenza libera (Recommended)
+'Uguale al sito Apple': copiare il sito Apple (logo, testi, layout identico) non si può per i marchi. Facciamo una pagina originale in stile 'pagina prodotto Apple' (sfondo scuro, titoli enormi, animazioni allo scroll, visore 3D che ruota). Va bene? → Sì, stile Apple originale (Recommended)
+Visori: 4 Meta Quest 3 e 1 Meta Quest 2. Come li chiamiamo e quale è il Quest 2? → Quest 3 · 1-4 e Quest 2 (Recommended)
+
+---

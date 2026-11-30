@@ -30,6 +30,8 @@
 | E13 | Chi non riporta il visore in tempo deve essere penalizzato | F1, F2 |
 | E14 | Anche il prof deve poter prenotare i visori | F1, F2 |
 | E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2 |
+| E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2 |
+| E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
@@ -45,6 +47,9 @@
 | Visori | l'admin può segnare un visore come non disponibile | — |
 | Prestito a casa: orari | ritiro a fine lezioni, riconsegna entro l'inizio delle lezioni del giorno di scuola successivo (venerdì → lunedì) | ammesso anche il sabato |
 | Prestito a casa: regole | richiesta dell'allievo approvata dall'admin (o subadmin con permesso); max 1 prestito a settimana | automatico; nessun limite |
+| Grafica | pagina originale in stile "pagina prodotto Apple" (sfondo scuro, titoli grandi, animazioni allo scroll) applicata a tutta l'app; niente logo, testi o layout copiati da Apple | copia identica del sito Apple (non permessa: marchi e copyright) |
+| Modello 3D | file .glb con licenza libera (Creative Commons) trovato dagli autori, mostrato con model-viewer, con i crediti dell'autore | modello creato in codice; nessun 3D |
+| Nomi dei visori | "Quest 3 · 1"…"Quest 3 · 4" e "Quest 2", con un campo modello | nomi liberi |
 | Prestito a casa: ritardo | l'admin segna la riconsegna; se il visore non torna in tempo il prestito risulta "in ritardo" e l'allievo non può più prenotare nessun visore | solo segnalazione |
 
 ## 4. Requisiti
@@ -83,3 +88,6 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
 | R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | pagina Prenota: il prof sceglie la classe e prenota (BookingService) |
 | R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | da fare |
+| R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | da fare |
+| R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | da fare |
+| R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | da fare |
