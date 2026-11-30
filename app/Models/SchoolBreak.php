@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Date;
 
 /**
  * Una pausa che si ripete ogni settimana (es. "4B, lunedì, 2ª pausa, 10:50-11:05").
@@ -50,17 +51,17 @@ class SchoolBreak extends Model
     /**
      * Data e ora di inizio di questa pausa in un giorno preciso.
      */
-    public function startsOn(Carbon|string $date): Carbon
+    public function startsOn(CarbonInterface|string $date): CarbonInterface
     {
-        return Carbon::parse(Carbon::parse($date)->toDateString().' '.$this->starts_at);
+        return Date::parse(Date::parse($date)->toDateString().' '.$this->starts_at);
     }
 
     /**
      * Data e ora di fine di questa pausa in un giorno preciso.
      */
-    public function endsOn(Carbon|string $date): Carbon
+    public function endsOn(CarbonInterface|string $date): CarbonInterface
     {
-        return Carbon::parse(Carbon::parse($date)->toDateString().' '.$this->ends_at);
+        return Date::parse(Date::parse($date)->toDateString().' '.$this->ends_at);
     }
 
     /**

@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * Il prestito di un visore da portare a casa.
@@ -13,11 +13,11 @@ use Illuminate\Support\Carbon;
  * @property int $id
  * @property int $user_id
  * @property int $headset_id
- * @property Carbon $pickup_date
- * @property Carbon $due_at
+ * @property CarbonInterface $pickup_date
+ * @property CarbonInterface $due_at
  * @property string $status
  * @property int|null $approved_by
- * @property Carbon|null $returned_at
+ * @property CarbonInterface|null $returned_at
  */
 #[Fillable(['user_id', 'headset_id', 'pickup_date', 'due_at', 'status', 'approved_by', 'returned_at'])]
 class Loan extends Model

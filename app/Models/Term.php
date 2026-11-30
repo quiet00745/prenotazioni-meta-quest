@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
 
 /**
  * Un trimestre, con il suo orario delle pause.
  *
  * @property int $id
  * @property string $name
- * @property Carbon $starts_on
- * @property Carbon $ends_on
+ * @property CarbonInterface $starts_on
+ * @property CarbonInterface $ends_on
  */
 #[Fillable(['name', 'starts_on', 'ends_on'])]
 class Term extends Model
@@ -34,7 +34,7 @@ class Term extends Model
     /**
      * Il trimestre che contiene la data indicata (di default oggi), oppure null.
      */
-    public static function forDate(?Carbon $date = null): ?self
+    public static function forDate(?CarbonInterface $date = null): ?self
     {
         $date = ($date ?? now())->toDateString();
 

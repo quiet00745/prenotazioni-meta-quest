@@ -2,11 +2,11 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * La prenotazione di un visore per una pausa in un giorno preciso.
@@ -15,8 +15,8 @@ use Illuminate\Support\Carbon;
  * @property int $user_id
  * @property int $headset_id
  * @property int $break_id
- * @property Carbon $date
- * @property Carbon|null $cancelled_at
+ * @property CarbonInterface $date
+ * @property CarbonInterface|null $cancelled_at
  */
 #[Fillable(['user_id', 'headset_id', 'break_id', 'date', 'cancelled_at'])]
 class Booking extends Model
@@ -52,12 +52,12 @@ class Booking extends Model
         $query->whereNull('cancelled_at');
     }
 
-    public function startsAt(): Carbon
+    public function startsAt(): CarbonInterface
     {
         return $this->schoolBreak->startsOn($this->date);
     }
 
-    public function endsAt(): Carbon
+    public function endsAt(): CarbonInterface
     {
         return $this->schoolBreak->endsOn($this->date);
     }
