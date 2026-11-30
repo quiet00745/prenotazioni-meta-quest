@@ -38,7 +38,8 @@ document.addEventListener('livewire:navigated', setupReveal);
 // Per ogni visore si calcola quanto della sua sezione è stato "attraversato" (0 → 1)
 // e si sceglie l'angolo della telecamera a metà strada tra "from" e "to".
 function setupScrollRotate() {
-    const viewers = [...document.querySelectorAll('[data-scroll-from]')];
+    // Quelli dentro una scena [data-scene] li muove setupScrollScene, qui si saltano.
+    const viewers = [...document.querySelectorAll('[data-scroll-from]')].filter((el) => !el.closest('[data-scene]'));
     if (!viewers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
@@ -80,3 +81,56 @@ function setupScrollRotate() {
 }
 
 document.addEventListener('DOMContentLoaded', setupScrollRotate);
+
+// Scena 3D guidata dallo scroll (homepage): un solo visore fisso sullo schermo che si sposta,
+// gira e cambia grandezza seguendo i "fotogrammi chiave" scritti in data-keyframes.
+// progress = quanta parte della scena è stata scorsa: 0 all'inizio, 1 quando la sua fine tocca il fondo dello schermo.
+function setupScrollScene() {
+    const scene = document.querySelector('[data-scene]');
+    const holder = scene?.querySelector('[data-scene-model]');
+    const viewer = holder?.querySelector('model-viewer');
+    if (!scene || !holder) {
+        return;
+    }
+
+    const keyframes = JSON.parse(scene.dataset.keyframes);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Curva morbida: parte e arriva piano, veloce a metà.
+    const ease = (t) => t * t * (3 - 2 * t);
+
+    // Valore di una proprietà (left, theta...) al punto "progress", a metà strada tra i due fotogrammi vicini.
+    const valueAt = (progress, key) => {
+        let i = 0;
+        while (i < keyframes.length - 2 && progress > keyframes[i + 1].at) {
+            i++;
+        }
+        const a = keyframes[i];
+        const b = keyframes[i + 1];
+        const t = ease(Math.min(1, Math.max(0, (progress - a.at) / (b.at - a.at))));
+        return a[key] + (b[key] - a[key]) * t;
+    };
+
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const rect = scene.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight;
+        const progress = reduceMotion ? 0 : Math.min(1, Math.max(0, -rect.top / Math.max(1, scrollable)));
+
+        holder.style.left = `${valueAt(progress, 'left')}%`;
+        holder.style.transform = `scale(${valueAt(progress, 'scale')})`;
+        viewer?.setAttribute('camera-orbit', `${valueAt(progress, 'theta')}deg ${valueAt(progress, 'phi')}deg auto`);
+    };
+    const onScroll = () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+}
+
+document.addEventListener('DOMContentLoaded', setupScrollScene);

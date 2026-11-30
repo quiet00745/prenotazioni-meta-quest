@@ -33,7 +33,27 @@
     </header>
 
     <main>
-        {{-- HERO: testi a sinistra, visore a destra che ruota mentre si scorre --}}
+        {{-- SCENA 3D (schermi grandi): un solo visore "incollato" allo schermo che, mentre si scorre,
+             parte a destra dei titoli, attraversa la pagina girando su se stesso e si ferma a sinistra,
+             rivolto verso i numeri. Posizione, rotazione e grandezza le calcola resources/js/app.js
+             in base a quanto si è scorsa la scena (data-keyframes: 0 = inizio, 1 = fine). --}}
+        <div class="relative" data-scene
+            data-keyframes='[
+                {"at": 0,    "left": 50, "theta": -30, "phi": 80, "scale": 1},
+                {"at": 0.45, "left": 25, "theta": 120, "phi": 62, "scale": 0.75},
+                {"at": 1,    "left": 0,  "theta": 318, "phi": 78, "scale": 1}
+            ]'>
+            <div class="pointer-events-none absolute inset-0 z-20 hidden lg:block" aria-hidden="true">
+                <div class="sticky top-12 h-[calc(100svh-3rem)]">
+                    <div class="relative mx-auto h-full max-w-6xl px-5">
+                        <div data-scene-model class="absolute top-0 h-full w-1/2 will-change-transform" style="left: 50%">
+                            <x-headset-viewer model="quest3" scroll-from="-30deg 80deg" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        {{-- HERO: testi a sinistra, a destra c'è il visore della scena (sul telefono uno suo, sotto i testi) --}}
         <section class="relative overflow-hidden px-5">
             {{-- Bagliore di sfondo, dietro al visore --}}
             <div class="pointer-events-none absolute top-1/4 right-0 h-[28rem] w-full max-w-3xl rounded-full bg-gradient-to-r from-sky-500/25 via-indigo-500/30 to-fuchsia-500/30 blur-3xl lg:right-[-10%]"></div>
@@ -55,21 +75,25 @@
                     </div>
                 </div>
 
-                {{-- Visore 3D: fa un giro completo mentre la sezione scorre via --}}
+                {{-- Telefono e tablet: visore che ruota sul posto. Schermi grandi: spazio vuoto per il visore della scena. --}}
                 <div class="relative h-[22rem] sm:h-[30rem] lg:h-[38rem]">
-                    <x-headset-viewer model="quest3" scroll-from="-30deg 78deg" scroll-to="330deg 68deg" />
+                    <div class="h-full lg:hidden">
+                        <x-headset-viewer model="quest3" scroll-from="-30deg 78deg" scroll-to="330deg 68deg" />
+                    </div>
                 </div>
             </div>
         </section>
 
         {{-- NUMERI: sezione grande, visore a sinistra che guarda verso i dati a destra --}}
-        <section class="relative overflow-hidden border-y border-white/10 bg-zinc-950 px-5 py-20 lg:py-28">
+        <section class="relative flex items-center overflow-hidden border-y border-white/10 bg-zinc-950 px-5 py-20 lg:min-h-[calc(100svh-3rem)] lg:py-28">
             <div class="pointer-events-none absolute top-1/2 left-0 h-96 w-full max-w-2xl -translate-y-1/2 rounded-full bg-gradient-to-r from-indigo-500/20 to-sky-500/10 blur-3xl"></div>
 
-            <div class="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
-                {{-- Il visore gira piano verso destra mentre si scorre, fino a "guardare" i numeri --}}
+            <div class="relative mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-2">
+                {{-- Qui arriva il visore della scena; sul telefono ce n'è uno suo che si gira verso i numeri --}}
                 <div class="relative h-[20rem] sm:h-[28rem] lg:h-[34rem]">
-                    <x-headset-viewer model="quest3" scroll-from="-140deg 82deg" scroll-to="-65deg 76deg" />
+                    <div class="h-full lg:hidden">
+                        <x-headset-viewer model="quest3" scroll-from="-140deg 82deg" scroll-to="-65deg 76deg" />
+                    </div>
                 </div>
 
                 <div>
@@ -93,6 +117,7 @@
                 </div>
             </div>
         </section>
+        </div>{{-- fine della scena 3D --}}
 
         {{-- MODELLI --}}
         <section id="modelli" class="scroll-mt-12 px-5 py-24">

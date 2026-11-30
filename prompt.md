@@ -430,3 +430,15 @@ Ok, avvisami quando il sito è acceso
 Ok, aspetto
 
 ---
+
+## 2026-11-30 19:29 — Claude Code
+
+avvia il sito
+
+---
+
+## 2026-11-30 19:36 — Claude Code
+
+no ma volevo fare un model 3d site scroll animation
+
+---
