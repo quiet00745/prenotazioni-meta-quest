@@ -3,20 +3,23 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
+    <body class="min-h-screen bg-black text-white antialiased">
+        {{-- Bagliore colorato fisso in alto, come nella home --}}
+        <div class="pointer-events-none fixed inset-x-0 -top-40 -z-0 mx-auto h-96 max-w-4xl rounded-full bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-fuchsia-500/15 blur-3xl"></div>
+
+        <flux:sidebar sticky collapsible="mobile" class="border-e border-white/10 bg-zinc-950/70 backdrop-blur-xl">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route('bookings.index') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
+                <flux:sidebar.group heading="Quest" class="grid">
                     <flux:sidebar.item icon="calendar-days" :href="route('bookings.index')" :current="request()->routeIs('bookings.index')" wire:navigate>
                         Prenota
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="sparkles" :href="route('home')">
+                        Scopri i visori
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
@@ -39,21 +42,11 @@
 
             <flux:spacer />
 
-            <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
-            </flux:sidebar.nav>
-
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
-        <flux:header class="lg:hidden">
+        <flux:header class="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xl lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />

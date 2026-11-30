@@ -18,7 +18,8 @@ Route::middleware('auth')->group(function () {
 
 // Tutta l'app: solo per chi ha fatto il login ED è stato accettato dal prof ("approved").
 Route::middleware(['auth', 'verified', 'approved'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+    // Dopo il login Fortify manda a /dashboard: in Quest la pagina principale è "Prenota".
+    Route::redirect('dashboard', 'prenota')->name('dashboard');
 
     // Pagina principale di Quest: prenotazione dei visori per le pause.
     Route::livewire('prenota', 'pages::bookings.index')->name('bookings.index');

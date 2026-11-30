@@ -89,7 +89,8 @@ new #[Title('Prenota un visore')] class extends Component {
     #[Computed]
     public function headsets(): Collection
     {
-        return Headset::orderBy('name')->get();
+        // Prima i Quest 3, poi il Quest 2.
+        return Headset::orderByDesc('model')->orderBy('name')->get();
     }
 
     #[Computed]
@@ -182,12 +183,12 @@ new #[Title('Prenota un visore')] class extends Component {
 
     {{-- Avvisi: bloccato o prenotazione attiva --}}
     @if (auth()->user()->isBlocked())
-        <div class="rounded-3xl border border-red-200 bg-red-50 p-5 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
+        <div class="rounded-[1.75rem] border border-red-200 bg-red-50 p-5 text-red-800 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200">
             <p class="font-semibold">Account bloccato</p>
             <p class="text-sm">Non hai riportato un visore in tempo, quindi non puoi prenotare. Rivolgiti al prof.</p>
         </div>
     @elseif ($this->activeBooking)
-        <div class="flex flex-col gap-4 rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-sky-500/30 dark:from-sky-500/10 dark:to-indigo-500/10">
+        <div class="flex flex-col gap-4 rounded-[1.75rem] border border-sky-200 bg-gradient-to-br from-sky-50 to-indigo-50 p-5 sm:flex-row sm:items-center sm:justify-between dark:border-sky-500/30 dark:from-sky-500/10 dark:to-indigo-500/10">
             <div>
                 <p class="text-sm font-medium text-sky-700 dark:text-sky-300">La tua prenotazione</p>
                 <p class="text-lg font-semibold text-zinc-900 dark:text-white">
@@ -238,7 +239,7 @@ new #[Title('Prenota un visore')] class extends Component {
                     @class([
                         'flex min-w-[4.5rem] flex-col items-center rounded-2xl px-3 py-2.5 transition',
                         'bg-zinc-900 text-white shadow-lg dark:bg-white dark:text-zinc-900' => $date === $d['date'],
-                        'bg-white text-zinc-700 ring-1 ring-zinc-200 hover:ring-zinc-300 dark:bg-zinc-900 dark:text-zinc-300 dark:ring-zinc-700' => $date !== $d['date'],
+                        'bg-white text-zinc-700 ring-1 ring-zinc-200 hover:ring-zinc-300 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:text-zinc-300 dark:ring-zinc-700' => $date !== $d['date'],
                     ])
                 >
                     <span class="text-xs font-medium opacity-70">{{ $d['weekday'] }}</span>
@@ -256,7 +257,7 @@ new #[Title('Prenota un visore')] class extends Component {
         <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Pause</h2>
 
         @forelse ($this->breaks as $break)
-            <div wire:key="break-{{ $break->id }}" class="rounded-3xl bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900 dark:ring-zinc-800">
+            <div wire:key="break-{{ $break->id }}" class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <div class="mb-3 flex items-baseline justify-between">
                     <p class="font-semibold text-zinc-900 dark:text-white">{{ $break->position }}ª pausa</p>
                     <p class="font-mono text-sm text-zinc-500 dark:text-zinc-400">{{ $break->timeRange() }}</p>
@@ -280,7 +281,7 @@ new #[Title('Prenota un visore')] class extends Component {
                             <div @class([
                                 'flex flex-col items-start rounded-2xl px-3 py-2.5 ring-1',
                                 'bg-sky-500 text-white ring-sky-500' => $status === 'mine',
-                                'bg-zinc-50 text-zinc-400 ring-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-500 dark:ring-zinc-800' => $status !== 'mine',
+                                'bg-zinc-50 text-zinc-400 ring-zinc-200 dark:bg-zinc-800/50 dark:text-zinc-500 dark:ring-white/10' => $status !== 'mine',
                             ])>
                                 <span @class(['text-sm font-semibold', 'text-zinc-500 dark:text-zinc-400' => $status !== 'mine'])>{{ $headset->name }}</span>
                                 <span class="text-xs font-medium">
@@ -298,7 +299,7 @@ new #[Title('Prenota un visore')] class extends Component {
                 </div>
             </div>
         @empty
-            <div class="rounded-3xl border border-dashed border-zinc-300 p-8 text-center text-zinc-500 dark:border-zinc-700">
+            <div class="rounded-[1.75rem] border border-dashed border-zinc-300 p-8 text-center text-zinc-500 dark:border-zinc-700">
                 Nessuna pausa per la classe {{ $classe }} in questo giorno.
             </div>
         @endforelse
@@ -308,7 +309,7 @@ new #[Title('Prenota un visore')] class extends Component {
     <section class="space-y-3">
         <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Le tue prenotazioni</h2>
 
-        <div class="divide-y divide-zinc-200 overflow-hidden rounded-3xl bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900 dark:ring-zinc-800">
+        <div class="divide-y divide-zinc-200 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             @forelse ($this->myBookings as $booking)
                 @php($state = $booking->cancelled_at ? 'Annullata' : ($booking->endsAt()->isPast() ? 'Conclusa' : 'In programma'))
                 <div wire:key="my-{{ $booking->id }}" class="flex items-center justify-between gap-3 px-5 py-3.5">

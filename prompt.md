@@ -336,3 +336,21 @@ la faremo piu avanti
 Sì, unisci e vai
 
 ---
+
+## 2026-11-30 12:47 — Claude Code
+
+@"C:\Users\v.negru_donboscosand\Downloads\oculus_quest_2.glb" @"C:\Users\v.negru_donboscosand\Downloads\meta_quest_3.glb"
+
+---
+
+## 2026-11-30 12:52 — Claude Code
+
+Sì, stile ovunque
+
+---
+
+## 2026-11-30 12:56 — Claude Code
+
+Sì, unisci
+
+---

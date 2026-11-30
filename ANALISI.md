@@ -68,7 +68,7 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | Pause: modifica/eliminazione con un clic, turni numerati da soli, copia orario da un altro trimestre |
 | R8 | L'allievo vede le pause della propria classe nel trimestre in corso e i visori liberi per ciascuna | E4, E5 | M | pagina Prenota (/prenota): scelta del giorno e griglia pause × visori |
 | R9 | L'allievo prenota un visore per una pausa in pochi tocchi | E4 | M | pagina Prenota: tocco su un visore libero + conferma |
-| R10 | Grafica in stile futuristico/Apple, coerente (colori, caratteri, spaziature) e comoda su telefono e tablet | E1, E4 | M | da fare |
+| R10 | Grafica in stile futuristico/Apple, coerente (colori, caratteri, spaziature) e comoda su telefono e tablet | E1, E4 | M | home (/) + layout app e login (stile pagina prodotto, testato su telefono) |
 | R11 | Un visore non può essere prenotato due volte per la stessa pausa nello stesso giorno | E6 | M | BookingService::isTaken (confronta gli orari, anche dell'altra classe) |
 | R12 | Un allievo può avere una sola prenotazione attiva (non ancora conclusa) alla volta | E6 | M | BookingService::activeBookingOf + riquadro "La tua prenotazione" |
 | R13 | Dopo una pausa usata, l'allievo non può prenotare la pausa immediatamente successiva dello stesso giorno | E6 | M | BookingService::usedPreviousTurn |
@@ -89,6 +89,6 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
 | R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | pagina Prenota: il prof sceglie la classe e prenota (BookingService) |
 | R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | Amministrazione → Utenti → pulsante "Sblocca" (solo il prof) |
-| R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | da fare |
-| R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | da fare |
-| R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | da fare |
+| R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | campo headsets.model (quest3 / quest2); nomi "Quest 3 · 1-4" e "Quest 2" |
+| R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | home (/): pagina prodotto con modelli 3D CC-BY (componente headset-viewer, model-viewer) |
+| R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | tutte le pagine: sfondo nero, vetro, logo Quest, accento azzurro, font di sistema; login, app e admin con lo stesso stile; testi in italiano (lang/it.json) |

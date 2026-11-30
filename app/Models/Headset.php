@@ -12,12 +12,24 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  *
  * @property int $id
  * @property string $name
+ * @property string $model 'quest3' o 'quest2'
  * @property bool $available
  * @property string|null $note
  */
-#[Fillable(['name', 'available', 'note'])]
+#[Fillable(['name', 'model', 'available', 'note'])]
 class Headset extends Model
 {
+    /** I modelli di visore della scuola, con il nome da mostrare. */
+    public const MODELS = [
+        'quest3' => 'Meta Quest 3',
+        'quest2' => 'Meta Quest 2',
+    ];
+
+    public function modelName(): string
+    {
+        return self::MODELS[$this->model] ?? $this->model;
+    }
+
     protected function casts(): array
     {
         return [

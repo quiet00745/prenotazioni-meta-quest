@@ -229,7 +229,7 @@ new #[Title('Pause del trimestre')] class extends Component {
     {{-- Settimana --}}
     <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         @foreach (array_slice(\App\Models\SchoolBreak::WEEKDAYS, 0, 5, true) as $wd => $label)
-            <div wire:key="day-{{ $wd }}" class="rounded-3xl bg-white p-4 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+            <div wire:key="day-{{ $wd }}" class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <p class="mb-3 font-semibold text-zinc-900 dark:text-white">{{ $label }}</p>
                 <div class="space-y-2">
                     @forelse ($this->breaksByDay->get($wd, collect()) as $break)
@@ -255,7 +255,7 @@ new #[Title('Pause del trimestre')] class extends Component {
 
     <div class="grid gap-4 lg:grid-cols-3">
         {{-- Aggiungi / modifica --}}
-        <section class="rounded-3xl bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900 dark:ring-zinc-800">
+        <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
                 {{ $editingId ? 'Modifica pausa' : 'Aggiungi una pausa ('.$classe.')' }}
             </h2>
@@ -288,7 +288,7 @@ new #[Title('Pause del trimestre')] class extends Component {
         </section>
 
         {{-- Copia da un altro trimestre --}}
-        <section class="rounded-3xl bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+        <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             <h2 class="mb-1 text-lg font-semibold text-zinc-900 dark:text-white">Copia orario</h2>
             <p class="mb-4 text-sm text-zinc-500 dark:text-zinc-400">Parti dall'orario di un altro trimestre e poi cambia solo quello che serve.</p>
             <form wire:submit="copyFrom" class="space-y-3">

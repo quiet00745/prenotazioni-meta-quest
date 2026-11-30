@@ -140,7 +140,7 @@ new #[Title('Utenti')] class extends Component {
         </h2>
 
         @forelse ($this->requests as $request)
-            <div wire:key="req-{{ $request->id }}" class="flex flex-col gap-4 rounded-3xl bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900 dark:ring-zinc-800">
+            <div wire:key="req-{{ $request->id }}" class="flex flex-col gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <div>
                     <p class="font-semibold text-zinc-900 dark:text-white">{{ $request->name }}</p>
                     <p class="text-sm text-zinc-500 dark:text-zinc-400">{{ $request->email }} · richiesta {{ $request->created_at->locale('it')->diffForHumans() }}</p>
@@ -156,14 +156,14 @@ new #[Title('Utenti')] class extends Component {
                 </div>
             </div>
         @empty
-            <p class="rounded-3xl border border-dashed border-zinc-300 p-6 text-center text-zinc-500 dark:border-zinc-700">Nessuna richiesta in attesa.</p>
+            <p class="rounded-[1.75rem] border border-dashed border-zinc-300 p-6 text-center text-zinc-500 dark:border-zinc-700">Nessuna richiesta in attesa.</p>
         @endforelse
     </section>
 
     {{-- Utenti attivi --}}
     <section class="space-y-3">
         <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Utenti attivi</h2>
-        <div class="divide-y divide-zinc-200 overflow-hidden rounded-3xl bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900 dark:ring-zinc-800">
+        <div class="divide-y divide-zinc-200 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             @foreach ($this->approved as $user)
                 <div wire:key="u-{{ $user->id }}" class="px-5 py-4">
                     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -227,7 +227,7 @@ new #[Title('Utenti')] class extends Component {
         <section class="space-y-3">
             <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Richieste rifiutate</h2>
             @foreach ($this->rejected as $user)
-                <div wire:key="rej-{{ $user->id }}" class="flex items-center justify-between rounded-3xl bg-white px-5 py-3 ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-zinc-800">
+                <div wire:key="rej-{{ $user->id }}" class="flex items-center justify-between rounded-[1.75rem] bg-white px-5 py-3 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                     <p class="text-zinc-700 dark:text-zinc-300">{{ $user->name }} <span class="text-sm text-zinc-500">{{ $user->email }}</span></p>
                     <flux:button size="sm" wire:click="accept({{ $user->id }})">Accetta comunque</flux:button>
                 </div>

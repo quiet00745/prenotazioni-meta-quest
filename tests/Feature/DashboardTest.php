@@ -16,12 +16,13 @@ class DashboardTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    public function test_authenticated_users_can_visit_the_dashboard(): void
+    public function test_la_dashboard_porta_alla_pagina_prenota(): void
     {
         $user = User::factory()->create();
         $this->actingAs($user);
 
+        // In Quest la pagina principale dopo il login è "Prenota".
         $response = $this->get(route('dashboard'));
-        $response->assertOk();
+        $response->assertRedirect(route('bookings.index'));
     }
 }
