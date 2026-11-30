@@ -57,9 +57,9 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R2 | Dopo il login Google l'app accetta solo email presenti nell'elenco delle email autorizzate; le altre vedono un messaggio di accesso negato | E3 | M | da fare |
 | R3 | Ogni email autorizzata è associata alla sua classe (4B o IFTS) | E3, E5 | M | da fare |
 | R4 | L'admin può aggiungere, modificare e togliere email autorizzate | E3 | S | da fare |
-| R5 | L'admin può creare i trimestri (nome, data di inizio, data di fine) | E5 | M | da fare |
-| R6 | Per ogni trimestre l'admin definisce le pause di ciascuna classe (giorno della settimana, ora di inizio, ora di fine) | E5 | M | da fare |
-| R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | da fare |
+| R5 | L'admin può creare i trimestri (nome, data di inizio, data di fine) | E5 | M | Amministrazione → Trimestri e orari (/admin/trimestri) |
+| R6 | Per ogni trimestre l'admin definisce le pause di ciascuna classe (giorno della settimana, ora di inizio, ora di fine) | E5 | M | Trimestri e orari → Pause: settimana per classe, aggiunta su più giorni insieme |
+| R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | Pause: modifica/eliminazione con un clic, turni numerati da soli, copia orario da un altro trimestre |
 | R8 | L'allievo vede le pause della propria classe nel trimestre in corso e i visori liberi per ciascuna | E4, E5 | M | pagina Prenota (/prenota): scelta del giorno e griglia pause × visori |
 | R9 | L'allievo prenota un visore per una pausa in pochi tocchi | E4 | M | pagina Prenota: tocco su un visore libero + conferma |
 | R10 | Grafica in stile futuristico/Apple, coerente (colori, caratteri, spaziature) e comoda su telefono e tablet | E1, E4 | M | da fare |

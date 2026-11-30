@@ -19,6 +19,14 @@
                         Prenota
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+
+                @can('gestire_orari')
+                    <flux:sidebar.group heading="Amministrazione" class="grid">
+                        <flux:sidebar.item icon="clock" :href="route('admin.terms')" :current="request()->routeIs('admin.terms', 'admin.breaks')" wire:navigate>
+                            Trimestri e orari
+                        </flux:sidebar.item>
+                    </flux:sidebar.group>
+                @endcan
             </flux:sidebar.nav>
 
             <flux:spacer />

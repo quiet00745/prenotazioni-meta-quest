@@ -277,3 +277,15 @@ Sì, procedi
 Sì, unisci
 
 ---
+
+## 2026-11-30 12:29 — Claude Code
+
+Pagine admin orari
+
+---
+
+## 2026-11-30 12:30 — Claude Code
+
+per la grafica ho un altra idea, il sito/app di prenotazione deve essere uguale al sito della apple per i telefoni quindi deve esserci il modello 3 d dei visori ecc, abbiamo solo due modelli 4 visori meta quest 3 e 1 visore meta quest 2
+
+---
