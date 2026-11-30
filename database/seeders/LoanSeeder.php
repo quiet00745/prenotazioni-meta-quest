@@ -20,7 +20,7 @@ class LoanSeeder extends Seeder
         // In attesa di approvazione: Chiara vuole portarlo a casa oggi.
         Loan::create([
             'user_id' => User::where('email', 'chiara@quest.test')->value('id'),
-            'headset_id' => Headset::where('name', 'Quest 4')->value('id'),
+            'headset_id' => Headset::where('name', 'Quest 3 · 4')->value('id'),
             'pickup_date' => today(),
             'due_at' => today()->addWeekday()->setTime(8, 0),
             'status' => 'in_attesa',
@@ -30,7 +30,7 @@ class LoanSeeder extends Seeder
         $pickup = today()->subWeek();
         Loan::create([
             'user_id' => User::where('email', 'giulia@quest.test')->value('id'),
-            'headset_id' => Headset::where('name', 'Quest 2')->value('id'),
+            'headset_id' => Headset::where('name', 'Quest 3 · 2')->value('id'),
             'pickup_date' => $pickup,
             'due_at' => $pickup->copy()->addWeekday()->setTime(8, 0),
             'status' => 'riconsegnato',
@@ -43,7 +43,7 @@ class LoanSeeder extends Seeder
         $davide = User::where('email', 'davide@quest.test')->first();
         Loan::create([
             'user_id' => $davide->id,
-            'headset_id' => Headset::where('name', 'Quest 3')->value('id'),
+            'headset_id' => Headset::where('name', 'Quest 3 · 3')->value('id'),
             'pickup_date' => $pickup,
             'due_at' => $pickup->copy()->addWeekday()->setTime(8, 0),
             'status' => 'in_ritardo',

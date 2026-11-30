@@ -89,7 +89,8 @@ new #[Title('Prenota un visore')] class extends Component {
     #[Computed]
     public function headsets(): Collection
     {
-        return Headset::orderBy('name')->get();
+        // Prima i Quest 3, poi il Quest 2.
+        return Headset::orderByDesc('model')->orderBy('name')->get();
     }
 
     #[Computed]

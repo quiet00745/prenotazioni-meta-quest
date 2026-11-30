@@ -21,7 +21,7 @@ class BookingSeeder extends Seeder
         $next = $this->nextSchoolDay(now());          // prossimo giorno di scuola
         $past = $this->previousSchoolDay(now());      // ultimo giorno di scuola passato
 
-        $q = fn (int $n) => Headset::where('name', "Quest {$n}")->first();
+        $q = fn (int $n) => Headset::where('name', "Quest 3 · {$n}")->first();
         $u = fn (string $name) => User::where('email', "{$name}@quest.test")->first();
 
         // Future: visori già occupati alla 2ª pausa del prossimo giorno di scuola.
