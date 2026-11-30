@@ -472,3 +472,9 @@ mette che nella scelta dei due visori sotto che ci si vedono i due modelli, dato
 [immagine: le due schede con il Quest 3 di tre quarti verso destra e il Quest 2 quasi di fronte, leggermente verso sinistra] dovrebbe venire tipo cosi solo che piu grande il quest 2 e piu centrato, l'ho modificato io era per darti un'idea
 
 ---
+
+## 2026-11-30 20:07 — Claude Code
+
+Si, unisci il branch e fai il push
+
+---
