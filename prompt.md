@@ -111,3 +111,9 @@ Installiamo Ubuntu
 Fatto
 
 ---
+
+## 2026-11-30 10:54 — Claude Code
+
+fai te
+
+---
