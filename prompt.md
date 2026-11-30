@@ -303,3 +303,15 @@ Visori: 4 Meta Quest 3 e 1 Meta Quest 2. Come li chiamiamo e quale è il Quest 2
 Sì, unisci
 
 ---
+
+## 2026-11-30 12:36 — Claude Code
+
+Login con Google
+
+---
+
+## 2026-11-30 12:37 — Claude Code
+
+fai in modo che il professore possa gestire gli utenti che acedono, quindi si i ragazzi fanno laccesso con google ma il professore deve acettare o rifiutare chi fa la richiesta
+
+---

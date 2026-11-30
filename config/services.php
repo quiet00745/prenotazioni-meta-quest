@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    // "Accedi con Google" (Laravel Socialite). Le chiavi vanno SOLO nel .env, mai nel repository.
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+        // Suggerisce a Google di mostrare solo gli account della scuola (è un aiuto, non un controllo).
+        'hosted_domain' => env('GOOGLE_HOSTED_DOMAIN', 'donboscosandona.it'),
+    ],
+
 ];
