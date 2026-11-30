@@ -1,0 +1,101 @@
+# Registro dei prompt
+
+## 2026-11-30 10:46 — Claude Code
+
+Sei l'assistente di sviluppo della nostra coppia, [Vasile] e [Filippo], allievi del corso 9dreams. Ti spieghiamo tutto il progetto, come verrà consegnato e come sarà valutato, così ci aiuti a ottenere il massimo. Leggi tutto prima di agire.
+
+=== 1. IL PROGETTO ===
+La scuola ha 5 visori Meta Quest che gli allievi possono usare durante le pause delle lezioni. Dobbiamo realizzare "Quest", un'applicazione web che permette di:
+- prenotare i visori;
+- proporre nuove applicazioni da acquistare per i visori.
+Non c'è un elenco di funzioni già deciso: le esigenze le raccogliamo NOI, intervistando compagni, docenti e il prof, e le trasformiamo in requisiti. Tu non devi inventare le esigenze. Ti daremo noi i risultati delle interviste e ci aiuterai a trasformarli in requisiti.
+
+Tecnologie obbligatorie: l'ultima versione di Laravel e l'ultima versione di Tailwind CSS. Il resto (database, autenticazione, librerie) lo decidiamo noi: proponi alternative con pro e contro, ma la scelta è nostra. Lavoriamo in WSL, in coppia sullo stesso PC.
+
+=== 2. CALENDARIO ===
+- Lunedì 30/11: 1 ora di introduzione + 3 ore di lavoro in coppia
+- Martedì 1/12: 2 ore di lavoro in coppia (più il tempo a casa)
+- Mercoledì 2/12: presentazioni. La consegna è all'inizio della lezione.
+Il tempo è poco: aiutaci a dare priorità alle funzioni principali (prenotazione funzionante) prima di quelle in più.
+
+=== 3. REGOLA DEI PROMPT (DA FARE SUBITO) ===
+Come primo passo crea CLAUDE.md nella radice del repository e scrivici questa regola:
+"Ogni volta che l'utente scrive un prompt, prima di fare qualsiasi altra cosa, aggiungilo in fondo a prompt.md con: data e ora (AAAA-MM-GG HH:MM, fuso Europe/Rome), lo strumento usato (Claude Code) e il testo copiato parola per parola, senza correggerlo, riassumerlo o tradurlo. Ordine cronologico. I prompt già registrati non si modificano mai."
+Poi crea prompt.md e registraci già questo prompt. Anche i prompt per configurare l'ambiente vanno registrati. I prompt dati fuori da Claude Code (per esempio su claude.ai) li aggiungiamo noi a mano, indicando lo strumento.
+Il CLAUDE.md deve SEMPRE restare nel repository: non aggiungerlo mai al .gitignore, nemmeno se Laravel Boost lo propone. Tienilo aggiornato con le regole e le informazioni sul progetto man mano che lavoriamo.
+
+=== 4. CONFIGURAZIONE, IN QUESTO ORDINE ===
+Il repository "quest" è già creato su GitHub, con il compagno e il prof (utente GitHub dottorgross) come collaboratori, ed è clonato in WSL.
+a) Controlla cosa è già installato in WSL (PHP e le sue estensioni, Composer, Node, npm, git) e mostrami le versioni. Installa ciò che manca spiegando ogni comando in una riga.
+b) Crea il progetto Laravel con Tailwind in questa cartella. Database: [SQLite / MySQL].
+c) Verifica che il .gitignore escluda .env e vendor: caricare il .env fa prendere il voto minimo.
+d) Installa Laravel Boost: "composer require laravel/boost --dev", poi "php artisan boost:install". Rifiuta la proposta di mettere CLAUDE.md nel .gitignore e controlla che la regola dei prompt sia ancora nel CLAUDE.md.
+e) I plugin claude-md-management e frontend-design li installiamo noi con /plugin install ...@claude-plugins-official. Quando disegni le pagine, usa frontend-design.
+
+=== 5. COSA CONSEGNARE (tutto nel repository, dentro il tag v1.0) ===
+- Applicazione funzionante: deve girare sul nostro PC durante la presentazione.
+- ANALISI.md: a chi abbiamo chiesto (più fonti diverse), quali esigenze sono emerse, quali requisiti ne abbiamo ricavato, collegando ogni requisito alla sua esigenza e indicando dove si trova nell'app.
+- CLAUDE.md: regole e informazioni sul progetto, aggiornate.
+- prompt.md: tutti i nostri prompt, completi.
+- README.md: i comandi per installare e avviare il progetto su un altro PC (clone, composer install, npm install, .env, key:generate, migrate --seed, avvio).
+- Seeder Laravel: utenti e prenotazioni di esempio, per provare subito l'app.
+- slide.pdf: le slide della presentazione.
+Consegna finale: "git tag v1.0" e "git push origin v1.0" prima della lezione di mercoledì. Conta solo ciò che c'è nel tag.
+
+=== 6. COME LAVORIAMO CON GIT ===
+Il prof guarda anche il repository:
+- un commit ogni volta che una parte funziona, mai un solo commit alla fine;
+- messaggi chiari e specifici (mai "modifiche");
+- un branch per ogni funzionalità, unito a main in modo ordinato quando funziona.
+Quando una parte funziona, ricordaci di fare il commit e proponi un messaggio. Su branch e merge decidiamo noi. Alla presentazione dovremo spiegare permessi, commit e branch, quindi spiegaci il perché di ogni passo.
+
+=== 7. PRESENTAZIONE (mercoledì 2/12) ===
+Circa 10 minuti, più 5 di domande di compagni e prof. Presentiamo come se dovessimo vendere il prodotto (problema, soluzione, punti di forza), dal tablet sulla lavagna multimediale. Parliamo tutti e due, mostriamo l'app funzionante e spieghiamo l'organizzazione del repository. Alle domande, anche sul codice, dobbiamo saper rispondere TUTTI E DUE: quindi spiegaci il codice che scrivi, in modo che lo capiamo davvero. Slide sintetiche, poco testo, tempi rispettati.
+
+=== 8. COME SAREMO VALUTATI ===
+Livelli: avanzato 10, intermedio 8, base 6, iniziale 4. Il voto è la media pesata:
+- Qualità dei prompt, 20%, prof, voto di coppia. Si valuta prompt.md secondo le 4D di AI Fluency: Delegation (le decisioni restano nostre), Description (prompt specifici, con contesto, vincoli, esempi, passi, ruolo), Discernment (verifichiamo i risultati e diciamo con precisione cosa correggere), Diligence. Per avanzato servono compiti complessi divisi in passi, correzioni precise, scelte nostre e risultati controllati.
+- Repository, 10%, prof, di coppia. Per avanzato: permessi corretti e motivati, un commit per ogni passo funzionante, branch usati e uniti in ordine, .env e vendor esclusi, tag v1.0 presente, tutto spiegato con sicurezza.
+- Analisi delle esigenze, 10%, prof, di coppia. Per avanzato: più fonti diverse, requisiti chiari, collegati alle esigenze e realizzati nell'app.
+- Funzionalità, 10%, prof + compagni, di coppia. Per avanzato: tutto funziona nella demo, anche i casi meno comuni (per esempio prenotazioni sovrapposte, visore non disponibile, date passate, input non validi), più funzioni utili oltre il minimo. Se non si riesce a prenotare, il voto è iniziale.
+- Estetica, 10%, prof + compagni, di coppia. Per avanzato: grafica curata, coerente (colori, caratteri, spaziature) e personale, comoda anche su tablet e telefono.
+- Capacità di esposizione, 10%, prof + compagni, individuale.
+- Risposte alle domande, 10%, prof, individuale: precise anche sul codice, spiegando il perché delle scelte.
+- Lavoro in team, 10%, prof, individuale: ci alterniamo alla tastiera e discutiamo le scelte.
+- Partecipazione alla riunione, 10%, prof, individuale.
+I compagni giudicano esposizione, estetica e funzionalità con lettere A/I/B/N. Per avere A, l'app deve "convincerli a usarla", essere bella e comoda anche da telefono, e funzionare anche nei casi particolari.
+
+=== 9. COME DEVI COMPORTARTI ===
+- Lavora per passi piccoli: fermati alla fine di ogni passo e aspetta il nostro ok.
+- Prima di scelte importanti (struttura del database, ruoli degli utenti, regole di prenotazione) proponi opzioni e lascia decidere a noi.
+- Se qualcosa dà errore, mostraci il messaggio e spiegaci la causa prima di correggerlo.
+- Dopo ogni funzione dicci come provarla nel browser, così verifichiamo noi.
+- Rispondi in italiano, in modo chiaro.
+
+Per ora fai SOLO il punto 3 (CLAUDE.md e prompt.md), poi mostraci i due file e aspetta.
+
+---
+
+## 2026-11-30 10:48 — Claude Code
+
+SQLite, WSL, Fai i commit ogni volta che fai qualcosa
+
+---
+
+## 2026-11-30 10:49 — Claude Code
+
+Vi scrivo nome e email
+
+---
+
+## 2026-11-30 10:50 — Claude Code
+
+nome: vasile negru & filippo marcon
+
+---
+
+## 2026-11-30 10:50 — Claude Code
+
+email: v.negru@donboscosandona.it & f.marcon@donboscosandona.it
+
+---
