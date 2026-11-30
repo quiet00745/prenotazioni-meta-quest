@@ -32,13 +32,14 @@
 | E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2 |
 | E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2 |
 | E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2 |
+| E18 | Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
 | Tema | Decisione | Alternative scartate |
 |---|---|---|
 | Login | "Accedi con Google" con l'account @donboscosandona.it | email + password limitata al dominio; Microsoft |
-| Accesso solo 4B e IFTS | elenco di email autorizzate, ognuna con la sua classe, gestito dall'admin | codice classe; approvazione dell'admin |
+| Accesso solo 4B e IFTS | ~~elenco di email autorizzate~~ → sostituito (30/11) da: richiesta di accesso con Google, solo account @donboscosandona.it; l'allievo sceglie la classe, il prof accetta (può correggere la classe) o rifiuta; chi è rifiutato vede "Richiesta rifiutata" | elenco email + richieste; qualsiasi account Google; classe scelta dal prof; rifiutato che può riprovare |
 | Orari | l'admin crea i trimestri e, per ognuno, le pause di 4B e IFTS; si prenota un visore per una pausa | pause uguali per tutti; fasce orarie libere |
 | Limite prenotazioni | un visore per pausa; una sola prenotazione attiva alla volta; dopo la pausa usata si può prenotare di nuovo, ma non la pausa subito successiva dello stesso giorno (es. usata la 1ª → si riprenota dalla 3ª) | max 1 al giorno; nessun limite; max 3 a settimana |
 | Scadenze | prenotare e annullare fino a 30 minuti prima dell'inizio della pausa; pause passate non prenotabili | fino all'inizio della pausa; solo il giorno stesso |
@@ -58,10 +59,10 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 
 | ID | Requisito | Esigenza | Priorità | Dove si trova nell'app |
 |---|---|---|---|---|
-| R1 | La pagina di accesso offre il pulsante "Accedi con Google" | E2 | M | da fare |
-| R2 | Dopo il login Google l'app accetta solo email presenti nell'elenco delle email autorizzate; le altre vedono un messaggio di accesso negato | E3 | M | da fare |
-| R3 | Ogni email autorizzata è associata alla sua classe (4B o IFTS) | E3, E5 | M | da fare |
-| R4 | L'admin può aggiungere, modificare e togliere email autorizzate | E3 | S | da fare |
+| R1 | La pagina di accesso offre il pulsante "Accedi con Google" | E2 | M | pagina di login: pulsante "Accedi con Google" (Laravel Socialite) |
+| R2 | Solo gli account Google della scuola (@donboscosandona.it) possono chiedere l'accesso; gli altri vengono rifiutati subito | E3 | M | GoogleLoginController (controllo del dominio) |
+| R3 | Alla richiesta l'allievo sceglie la sua classe (4B o IFTS); il prof la conferma o la corregge | E3, E5 | M | pagina Richiesta di accesso (/richiesta-accesso) e Amministrazione → Utenti |
+| R4 | Il prof (o un subadmin con permesso) accetta o rifiuta le richieste; finché non è accettato l'utente vede solo la pagina di attesa | E3, E18 | M | Amministrazione → Utenti (/admin/utenti), middleware EnsureUserIsApproved |
 | R5 | L'admin può creare i trimestri (nome, data di inizio, data di fine) | E5 | M | Amministrazione → Trimestri e orari (/admin/trimestri) |
 | R6 | Per ogni trimestre l'admin definisce le pause di ciascuna classe (giorno della settimana, ora di inizio, ora di fine) | E5 | M | Trimestri e orari → Pause: settimana per classe, aggiunta su più giorni insieme |
 | R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | Pause: modifica/eliminazione con un clic, turni numerati da soli, copia orario da un altro trimestre |
@@ -73,8 +74,8 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R13 | Dopo una pausa usata, l'allievo non può prenotare la pausa immediatamente successiva dello stesso giorno | E6 | M | BookingService::usedPreviousTurn |
 | R14 | Non si può prenotare per pause già passate né quando mancano meno di 30 minuti all'inizio della pausa | E7 | M | BookingService::ensureCanBook (pause passate, limite 30 minuti) |
 | R15 | L'allievo può annullare la propria prenotazione fino a 30 minuti prima dell'inizio della pausa | E7 | S | pagina Prenota, pulsante Annulla (BookingService::cancel) |
-| R16 | Ci sono tre ruoli: studente, subadmin, admin (prof) | E8 | M | da fare |
-| R17 | L'admin può promuovere un allievo a subadmin e scegliere i suoi permessi (es. gestire visori, pause, email autorizzate, proposte, prenotazioni) | E8 | S | da fare |
+| R16 | Ci sono tre ruoli: studente, subadmin, admin (prof) | E8 | M | campo users.role (studente, subadmin, admin) |
+| R17 | L'admin può promuovere un allievo a subadmin e scegliere i suoi permessi (es. gestire visori, pause, email autorizzate, proposte, prenotazioni) | E8 | S | Amministrazione → Utenti → "Ruolo e permessi" (solo il prof) |
 | R18 | L'allievo può proporre un'app indicando nome, link, prezzo indicativo e motivo | E9 | S | da fare |
 | R19 | Ogni allievo può votare una proposta una sola volta; l'elenco si ordina per numero di voti | E9 | S | da fare |
 | R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | da fare |
@@ -87,7 +88,7 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R27 | L'admin segna il visore come riconsegnato; se scade l'orario di riconsegna il prestito diventa "in ritardo" | E13 | S | da fare |
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
 | R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | pagina Prenota: il prof sceglie la classe e prenota (BookingService) |
-| R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | da fare |
+| R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | Amministrazione → Utenti → pulsante "Sblocca" (solo il prof) |
 | R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | da fare |
 | R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | da fare |
 | R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | da fare |

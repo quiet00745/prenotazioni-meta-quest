@@ -161,7 +161,7 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Features::registration(),  // disattivata: si entra solo con Google (email autorizzate) o con gli utenti di prova
         Features::resetPasswords(),
         Features::emailVerification(),
         Features::twoFactorAuthentication([

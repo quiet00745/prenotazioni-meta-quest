@@ -303,3 +303,36 @@ Visori: 4 Meta Quest 3 e 1 Meta Quest 2. Come li chiamiamo e quale è il Quest 2
 Sì, unisci
 
 ---
+
+## 2026-11-30 12:36 — Claude Code
+
+Login con Google
+
+---
+
+## 2026-11-30 12:37 — Claude Code
+
+fai in modo che il professore possa gestire gli utenti che acedono, quindi si i ragazzi fanno laccesso con google ma il professore deve acettare o rifiutare chi fa la richiesta
+
+---
+
+## 2026-11-30 12:39 — Claude Code (risposte alle domande di Claude)
+
+Con la richiesta di accesso approvata dal prof, cosa facciamo con l'elenco di email autorizzate già fatto? → Solo richieste al prof (Recommended)
+Chi può fare la richiesta? → Solo account della scuola (Recommended)
+La classe (4B o IFTS) chi la indica? → L'allievo la sceglie, il prof conferma (Recommended)
+Cosa succede a chi viene rifiutato? → Vede 'Richiesta rifiutata' (Recommended)
+
+---
+
+## 2026-11-30 12:44 — Claude Code
+
+la faremo piu avanti
+
+---
+
+## 2026-11-30 12:44 — Claude Code
+
+Sì, unisci e vai
+
+---

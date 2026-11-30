@@ -20,11 +20,19 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
-                @can('gestire_orari')
+                @can('admin')
                     <flux:sidebar.group heading="Amministrazione" class="grid">
-                        <flux:sidebar.item icon="clock" :href="route('admin.terms')" :current="request()->routeIs('admin.terms', 'admin.breaks')" wire:navigate>
-                            Trimestri e orari
-                        </flux:sidebar.item>
+                        @can('gestire_utenti')
+                            @php($pending = \App\Models\User::where('status', 'in_attesa')->count())
+                            <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" :badge="$pending ?: null" wire:navigate>
+                                Utenti
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('gestire_orari')
+                            <flux:sidebar.item icon="clock" :href="route('admin.terms')" :current="request()->routeIs('admin.terms', 'admin.breaks')" wire:navigate>
+                                Trimestri e orari
+                            </flux:sidebar.item>
+                        @endcan
                     </flux:sidebar.group>
                 @endcan
             </flux:sidebar.nav>

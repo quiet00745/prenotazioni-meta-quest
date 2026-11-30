@@ -57,8 +57,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 
 | Tabella | Campi principali | Note |
 |---|---|---|
-| users | name, email, google_id, classe (`4B`/`IFTS`), role (`studente`/`subadmin`/`admin`), permissions (JSON), blocked_at | password solo per gli utenti di prova del seeder |
-| allowed_emails | email, classe, role | solo queste email possono entrare |
+| users | name, email, google_id, classe (`4B`/`IFTS`), role (`studente`/`subadmin`/`admin`), status (`in_attesa`/`approvato`/`rifiutato`), permissions (JSON), blocked_at | password solo per gli utenti di prova del seeder |
 | headsets | name, available, note | i 5 visori |
 | terms | name, starts_on, ends_on | i 3 trimestri |
 | breaks | term_id, classe, weekday, position (n° del turno), starts_at, ends_at | pause che si ripetono ogni settimana |
@@ -69,7 +68,8 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 
 - Permessi dei subadmin: lista JSON in `users.permissions`, scelti dal prof.
 - Classi: colonna di testo (`4B`, `IFTS`), niente tabella a parte.
-- Login: "Accedi con Google" principale; email + password tenuto solo per gli utenti di prova (registrazione libera da togliere).
+- Login: "Accedi con Google" (solo @donboscosandona.it) → richiesta di accesso "in_attesa" che il prof accetta o rifiuta (deciso il 30/11, sostituisce l'elenco di email autorizzate). Le email in `QUEST_ADMIN_EMAILS` (.env) entrano subito come admin. Email + password solo per gli utenti di prova; registrazione libera disattivata.
+- Le chiavi Google (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) vanno SOLO nel `.env`, mai nel repository.
 - Anche il prof (admin) può prenotare e chiedere prestiti; solo il prof può sbloccare un allievo (svuota `blocked_at`).
 - Regole di prenotazione e prestito: vedi ANALISI.md (R11–R15, R23–R30).
 
