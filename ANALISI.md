@@ -76,9 +76,9 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R15 | L'allievo può annullare la propria prenotazione fino a 30 minuti prima dell'inizio della pausa | E7 | S | pagina Prenota, pulsante Annulla (BookingService::cancel) |
 | R16 | Ci sono tre ruoli: studente, subadmin, admin (prof) | E8 | M | campo users.role (studente, subadmin, admin) |
 | R17 | L'admin può promuovere un allievo a subadmin e scegliere i suoi permessi (es. gestire visori, pause, email autorizzate, proposte, prenotazioni) | E8 | S | Amministrazione → Utenti → "Ruolo e permessi" (solo il prof) |
-| R18 | L'allievo può proporre un'app indicando nome, link, prezzo indicativo e motivo | E9 | S | da fare |
-| R19 | Ogni allievo può votare una proposta una sola volta; l'elenco si ordina per numero di voti | E9 | S | da fare |
-| R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | da fare |
+| R18 | L'allievo può proporre un'app indicando nome, link, prezzo indicativo e motivo | E9 | S | pagina Proposte di app (/proposte): modulo con nome, link, prezzo e motivo, con controllo degli input |
+| R19 | Ogni allievo può votare una proposta una sola volta; l'elenco si ordina per numero di voti | E9 | S | Proposte di app: pulsante voto (un voto a testa, unique nel database), elenco ordinato per voti |
+| R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | Proposte di app: pulsanti di stato visibili solo a chi ha "gestire_proposte" |
 | R21 | L'admin può segnare un visore come non disponibile: non è più prenotabile e le sue prenotazioni future vengono annullate con un avviso | E11 | S | da fare |
 | R22 | Messaggi d'errore chiari in italiano per ogni regola violata (visore occupato, limite raggiunto, troppo tardi, input non valido) | E4 | M | messaggi di BookingNotAllowed mostrati come notifica nella pagina Prenota |
 | R23 | L'allievo può chiedere di portare a casa un visore libero: ritiro a fine lezioni, riconsegna entro l'inizio delle lezioni del giorno di scuola successivo | E12 | S | pagina Prestito a casa (/prestito): scelta della sera e del visore (LoanService::request) |

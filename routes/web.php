@@ -36,6 +36,9 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     // Prestiti a casa: richiesta dell'allievo e gestione per chi ha "approvare_prestiti".
     Route::livewire('prestito', 'pages::loans.index')->name('loans.index');
     Route::livewire('admin/prestiti', 'pages::admin.loans')->middleware('can:approvare_prestiti')->name('admin.loans');
+
+    // Proposte di nuove app: tutti propongono e votano; lo stato lo cambia chi ha "gestire_proposte".
+    Route::livewire('proposte', 'pages::proposals.index')->name('proposals.index');
 });
 
 require __DIR__.'/settings.php';
