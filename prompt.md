@@ -454,3 +454,9 @@ Si, fallo passare anche nella sezione dei modelli
 Sopra nella prima parte il visore guarda verso destra al posto che verso sinistra e poi l'animazione scroll non mi sembra smooth
 
 ---
+
+## 2026-11-30 19:50 — Claude Code
+
+Unisci il branch e fai il push
+
+---
