@@ -400,3 +400,33 @@ Si e nel mentre avviami il sito con wsl
 senno ti do la passw
 
 ---
+
+## 2026-11-30 19:15 — Claude Code
+
+La passw è "[password omessa: non va nel repository]"
+
+---
+
+## 2026-11-30 19:17 — Claude Code
+
+Si, intanto vai con la dashboard
+
+---
+
+## 2026-11-30 19:20 — Claude Code
+
+Si, intanto vai con la homepage
+
+---
+
+## 2026-11-30 19:21 — Claude Code
+
+Ok, avvisami quando il sito è acceso
+
+---
+
+## 2026-11-30 19:22 — Claude Code
+
+Ok, aspetto
+
+---
