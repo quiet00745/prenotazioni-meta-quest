@@ -330,3 +330,9 @@ Cosa succede a chi viene rifiutato? → Vede 'Richiesta rifiutata' (Recommended)
 la faremo piu avanti
 
 ---
+
+## 2026-11-30 12:44 — Claude Code
+
+Sì, unisci e vai
+
+---
