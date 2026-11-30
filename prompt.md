@@ -253,3 +253,15 @@ Login di riserva: teniamo anche email+password dello starter kit oltre a 'Accedi
 fai si che anche il prof possa prenotare e fai si che ci sia il pulsante di sblocco come hai detto sopra
 
 ---
+
+## 2026-11-30 12:04 — Claude Code
+
+Sì, procedi
+
+---
+
+## 2026-11-30 12:20 — Claude Code
+
+Sì, unisci
+
+---
