@@ -177,3 +177,9 @@ come lo faccio?
 Fatto
 
 ---
+
+## 2026-11-30 11:25 — Claude Code
+
+non danno risposta, sappiamo noi le esigenze perche noi siamo utilizatori del servizio
+
+---
