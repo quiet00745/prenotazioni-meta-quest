@@ -195,3 +195,11 @@ Ecco le esigenze
 prima cosa, l'app deve avere un aspetto futuristico ma uguale a quello di apple, deve esserci una pagina di accesso da dove fare il login con l'account scolastico ma devono poter acedere solo 2 classi la 4b e l'ifts, quindi solo le mail collegate a queste due classi, l'app deve essere semplice ed intuitiva, con la possibilità di modificare ogli orari facilmente, perche abbiamo 3 trimestri e ogni trimestre cambia l'orario
 
 ---
+
+## 2026-11-30 11:47 — Claude Code (risposte alle domande di Claude)
+
+Login con l'account scolastico (@donboscosandona.it): la scuola usa Google o Microsoft? E come lo realizziamo? → Accedi con Google
+L'email (es. nome.cognome@donboscosandona.it) non dice la classe: come facciamo entrare solo la 4B e l'IFTS? → Elenco email autorizzate (Recommended)
+Orari che cambiano ogni trimestre: cosa si prenota e chi modifica gli orari? → Pause per trimestre, admin (Recommended)
+
+---
