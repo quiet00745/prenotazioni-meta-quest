@@ -1,10 +1,13 @@
-@props(['model' => 'quest3', 'autoRotate' => true])
+@props(['model' => 'quest3', 'autoRotate' => true, 'scrollFrom' => null, 'scrollTo' => null])
 
 {{--
     Visore in 3D (R32).
     Se in public/models/ c'è il file del modello (es. quest3.glb) lo mostra con <model-viewer>:
     si ruota col dito/mouse e sul telefono si può vedere in realtà aumentata (pulsante AR).
     Se il file non c'è ancora, mostra un visore disegnato in CSS che galleggia.
+
+    Con scroll-from e scroll-to (es. "-40deg 80deg" → "320deg 70deg") il visore non si tocca:
+    ruota da solo mentre si scorre la pagina (lo fa resources/js/app.js cambiando camera-orbit).
 --}}
 @php($file = "models/{$model}.glb")
 
@@ -12,14 +15,21 @@
     <model-viewer
         src="{{ asset($file) }}"
         alt="Modello 3D del {{ \App\Models\Headset::MODELS[$model] ?? 'visore' }}"
-        camera-controls
-        disable-zoom {{-- la rotella del mouse deve scorrere la pagina, non ingrandire il visore --}}
-        touch-action="pan-y"
-        @if ($autoRotate) auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" @endif
+        @if ($scrollFrom)
+            camera-orbit="{{ $scrollFrom }} auto"
+            data-scroll-from="{{ $scrollFrom }}"
+            data-scroll-to="{{ $scrollTo ?? $scrollFrom }}"
+            interpolation-decay="80"
+        @else
+            camera-controls
+            disable-zoom {{-- la rotella del mouse deve scorrere la pagina, non ingrandire il visore --}}
+            touch-action="pan-y"
+            ar
+            @if ($autoRotate) auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" @endif
+        @endif
         shadow-intensity="1"
         exposure="1.1"
         environment-image="neutral"
-        ar
         interaction-prompt="none"
         {{ $attributes->merge(['class' => 'block h-full w-full bg-transparent']) }}
         style="--poster-color: transparent;"

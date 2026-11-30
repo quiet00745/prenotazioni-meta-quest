@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 {{--
     Home di Quest: pagina "prodotto" in stile Apple (originale, non copiata) — R32, R33.
-    Sfondo nero, titoli grandi, visore 3D che si ruota col dito, sezioni che compaiono allo scroll.
+    Sfondo nero, titoli grandi, visore 3D che ruota mentre si scorre, sezioni che compaiono allo scroll.
 --}}
 @php
     use App\Models\Headset;
@@ -33,46 +33,63 @@
     </header>
 
     <main>
-        {{-- HERO --}}
-        <section class="relative overflow-hidden px-5 pt-16 text-center sm:pt-24">
-            {{-- Bagliore di sfondo --}}
-            <div class="pointer-events-none absolute inset-x-0 top-24 mx-auto h-[28rem] max-w-3xl rounded-full bg-gradient-to-r from-sky-500/30 via-indigo-500/30 to-fuchsia-500/30 blur-3xl"></div>
+        {{-- HERO: testi a sinistra, visore a destra che ruota mentre si scorre --}}
+        <section class="relative overflow-hidden px-5">
+            {{-- Bagliore di sfondo, dietro al visore --}}
+            <div class="pointer-events-none absolute top-1/4 right-0 h-[28rem] w-full max-w-3xl rounded-full bg-gradient-to-r from-sky-500/25 via-indigo-500/30 to-fuchsia-500/30 blur-3xl lg:right-[-10%]"></div>
 
-            <p data-reveal class="relative text-lg font-semibold text-sky-400">Meta Quest 3 · a scuola</p>
-            <h1 data-reveal data-reveal-delay="1" class="relative mx-auto mt-3 max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl md:text-8xl">
-                La pausa,<br class="sm:hidden"> in un altro mondo.
-            </h1>
-            <p data-reveal data-reveal-delay="2" class="relative mx-auto mt-6 max-w-xl text-lg text-white/60 sm:text-xl">
-                Prenota uno dei {{ $headsets->count() }} visori della scuola in tre tocchi. Niente code, niente discussioni.
-            </p>
-            <div data-reveal data-reveal-delay="3" class="relative mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a href="{{ auth()->check() ? route('bookings.index') : route('login') }}" class="rounded-full bg-sky-500 px-7 py-3 text-base font-medium text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-400">
-                    Prenota ora
-                </a>
-                <a href="#modelli" class="text-base font-medium text-sky-400 hover:underline">Scopri i visori ›</a>
-            </div>
+            <div class="relative mx-auto grid max-w-6xl items-center gap-6 pt-14 pb-10 lg:min-h-[calc(100svh-3rem)] lg:grid-cols-2 lg:gap-10 lg:py-16">
+                <div class="text-center lg:text-left">
+                    <p data-reveal class="text-lg font-semibold text-sky-400">Meta Quest 3 · a scuola</p>
+                    <h1 data-reveal data-reveal-delay="1" class="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl xl:text-8xl">
+                        La pausa,<br>in un altro mondo.
+                    </h1>
+                    <p data-reveal data-reveal-delay="2" class="mx-auto mt-6 max-w-xl text-lg text-white/60 sm:text-xl lg:mx-0">
+                        Prenota uno dei {{ $headsets->count() }} visori della scuola in tre tocchi. Niente code, niente discussioni.
+                    </p>
+                    <div data-reveal data-reveal-delay="3" class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                        <a href="{{ auth()->check() ? route('bookings.index') : route('login') }}" class="rounded-full bg-sky-500 px-7 py-3 text-base font-medium text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-400">
+                            Prenota ora
+                        </a>
+                        <a href="#modelli" class="text-base font-medium text-sky-400 hover:underline">Scopri i visori ›</a>
+                    </div>
+                </div>
 
-            {{-- Visore 3D --}}
-            <div class="relative mx-auto mt-10 h-[22rem] max-w-4xl sm:h-[34rem]">
-                <x-headset-viewer model="quest3" />
+                {{-- Visore 3D: fa un giro completo mentre la sezione scorre via --}}
+                <div class="relative h-[22rem] sm:h-[30rem] lg:h-[38rem]">
+                    <x-headset-viewer model="quest3" scroll-from="-30deg 78deg" scroll-to="330deg 68deg" />
+                </div>
             </div>
-            <p class="relative pb-10 text-xs text-white/40">Trascina per ruotare · Sul telefono tocca l'icona AR per vederlo nella stanza</p>
         </section>
 
-        {{-- NUMERI --}}
-        <section class="border-y border-white/10 bg-zinc-950 px-5 py-16">
-            <div class="mx-auto grid max-w-5xl grid-cols-3 gap-6 text-center">
-                <div data-reveal>
-                    <p class="bg-gradient-to-b from-white to-white/50 bg-clip-text text-5xl font-semibold text-transparent sm:text-7xl">{{ $headsets->count() }}</p>
-                    <p class="mt-2 text-sm text-white/50 sm:text-base">visori</p>
+        {{-- NUMERI: sezione grande, visore a sinistra che guarda verso i dati a destra --}}
+        <section class="relative overflow-hidden border-y border-white/10 bg-zinc-950 px-5 py-20 lg:py-28">
+            <div class="pointer-events-none absolute top-1/2 left-0 h-96 w-full max-w-2xl -translate-y-1/2 rounded-full bg-gradient-to-r from-indigo-500/20 to-sky-500/10 blur-3xl"></div>
+
+            <div class="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2">
+                {{-- Il visore gira piano verso destra mentre si scorre, fino a "guardare" i numeri --}}
+                <div class="relative h-[20rem] sm:h-[28rem] lg:h-[34rem]">
+                    <x-headset-viewer model="quest3" scroll-from="-140deg 82deg" scroll-to="-65deg 76deg" />
                 </div>
-                <div data-reveal data-reveal-delay="1">
-                    <p class="bg-gradient-to-b from-emerald-300 to-emerald-500 bg-clip-text text-5xl font-semibold text-transparent sm:text-7xl">{{ $available }}</p>
-                    <p class="mt-2 text-sm text-white/50 sm:text-base">disponibili ora</p>
-                </div>
-                <div data-reveal data-reveal-delay="2">
-                    <p class="bg-gradient-to-b from-sky-300 to-indigo-500 bg-clip-text text-5xl font-semibold text-transparent sm:text-7xl">3</p>
-                    <p class="mt-2 text-sm text-white/50 sm:text-base">tocchi per prenotare</p>
+
+                <div>
+                    <h2 data-reveal class="text-center text-4xl font-semibold tracking-tight sm:text-5xl lg:text-left">
+                        Pronti per<br class="hidden lg:block"> la prossima pausa.
+                    </h2>
+                    <dl class="mt-10 divide-y divide-white/10">
+                        <div data-reveal class="flex items-baseline justify-between gap-6 py-6">
+                            <dt class="text-lg text-white/60 sm:text-xl">visori a scuola</dt>
+                            <dd class="bg-gradient-to-b from-white to-white/50 bg-clip-text text-6xl font-semibold text-transparent tabular-nums sm:text-8xl">{{ $headsets->count() }}</dd>
+                        </div>
+                        <div data-reveal data-reveal-delay="1" class="flex items-baseline justify-between gap-6 py-6">
+                            <dt class="text-lg text-white/60 sm:text-xl">disponibili ora</dt>
+                            <dd class="bg-gradient-to-b from-emerald-300 to-emerald-500 bg-clip-text text-6xl font-semibold text-transparent tabular-nums sm:text-8xl">{{ $available }}</dd>
+                        </div>
+                        <div data-reveal data-reveal-delay="2" class="flex items-baseline justify-between gap-6 py-6">
+                            <dt class="text-lg text-white/60 sm:text-xl">tocchi per prenotare</dt>
+                            <dd class="bg-gradient-to-b from-sky-300 to-indigo-500 bg-clip-text text-6xl font-semibold text-transparent tabular-nums sm:text-8xl">3</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
         </section>
