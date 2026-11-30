@@ -60,26 +60,26 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R5 | L'admin può creare i trimestri (nome, data di inizio, data di fine) | E5 | M | da fare |
 | R6 | Per ogni trimestre l'admin definisce le pause di ciascuna classe (giorno della settimana, ora di inizio, ora di fine) | E5 | M | da fare |
 | R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | da fare |
-| R8 | L'allievo vede le pause della propria classe nel trimestre in corso e i visori liberi per ciascuna | E4, E5 | M | da fare |
-| R9 | L'allievo prenota un visore per una pausa in pochi tocchi | E4 | M | da fare |
+| R8 | L'allievo vede le pause della propria classe nel trimestre in corso e i visori liberi per ciascuna | E4, E5 | M | pagina Prenota (/prenota): scelta del giorno e griglia pause × visori |
+| R9 | L'allievo prenota un visore per una pausa in pochi tocchi | E4 | M | pagina Prenota: tocco su un visore libero + conferma |
 | R10 | Grafica in stile futuristico/Apple, coerente (colori, caratteri, spaziature) e comoda su telefono e tablet | E1, E4 | M | da fare |
-| R11 | Un visore non può essere prenotato due volte per la stessa pausa nello stesso giorno | E6 | M | da fare |
-| R12 | Un allievo può avere una sola prenotazione attiva (non ancora conclusa) alla volta | E6 | M | da fare |
-| R13 | Dopo una pausa usata, l'allievo non può prenotare la pausa immediatamente successiva dello stesso giorno | E6 | M | da fare |
-| R14 | Non si può prenotare per pause già passate né quando mancano meno di 30 minuti all'inizio della pausa | E7 | M | da fare |
-| R15 | L'allievo può annullare la propria prenotazione fino a 30 minuti prima dell'inizio della pausa | E7 | S | da fare |
+| R11 | Un visore non può essere prenotato due volte per la stessa pausa nello stesso giorno | E6 | M | BookingService::isTaken (confronta gli orari, anche dell'altra classe) |
+| R12 | Un allievo può avere una sola prenotazione attiva (non ancora conclusa) alla volta | E6 | M | BookingService::activeBookingOf + riquadro "La tua prenotazione" |
+| R13 | Dopo una pausa usata, l'allievo non può prenotare la pausa immediatamente successiva dello stesso giorno | E6 | M | BookingService::usedPreviousTurn |
+| R14 | Non si può prenotare per pause già passate né quando mancano meno di 30 minuti all'inizio della pausa | E7 | M | BookingService::ensureCanBook (pause passate, limite 30 minuti) |
+| R15 | L'allievo può annullare la propria prenotazione fino a 30 minuti prima dell'inizio della pausa | E7 | S | pagina Prenota, pulsante Annulla (BookingService::cancel) |
 | R16 | Ci sono tre ruoli: studente, subadmin, admin (prof) | E8 | M | da fare |
 | R17 | L'admin può promuovere un allievo a subadmin e scegliere i suoi permessi (es. gestire visori, pause, email autorizzate, proposte, prenotazioni) | E8 | S | da fare |
 | R18 | L'allievo può proporre un'app indicando nome, link, prezzo indicativo e motivo | E9 | S | da fare |
 | R19 | Ogni allievo può votare una proposta una sola volta; l'elenco si ordina per numero di voti | E9 | S | da fare |
 | R20 | L'admin cambia lo stato di una proposta (in attesa, approvata, acquistata, rifiutata) | E10 | S | da fare |
 | R21 | L'admin può segnare un visore come non disponibile: non è più prenotabile e le sue prenotazioni future vengono annullate con un avviso | E11 | S | da fare |
-| R22 | Messaggi d'errore chiari in italiano per ogni regola violata (visore occupato, limite raggiunto, troppo tardi, input non valido) | E4 | M | da fare |
+| R22 | Messaggi d'errore chiari in italiano per ogni regola violata (visore occupato, limite raggiunto, troppo tardi, input non valido) | E4 | M | messaggi di BookingNotAllowed mostrati come notifica nella pagina Prenota |
 | R23 | L'allievo può chiedere di portare a casa un visore libero: ritiro a fine lezioni, riconsegna entro l'inizio delle lezioni del giorno di scuola successivo | E12 | S | da fare |
 | R24 | La richiesta di prestito resta "in attesa" finché l'admin (o un subadmin con permesso) non la approva o la rifiuta | E12, E8 | S | da fare |
 | R25 | Un allievo può avere al massimo 1 prestito a casa a settimana | E6, E12 | S | da fare |
-| R26 | Durante il prestito (dal ritiro alla riconsegna) il visore non è prenotabile per le pause | E12 | S | da fare |
+| R26 | Durante il prestito (dal ritiro alla riconsegna) il visore non è prenotabile per le pause | E12 | S | BookingService::isOnLoan (visore "In prestito" nella griglia) |
 | R27 | L'admin segna il visore come riconsegnato; se scade l'orario di riconsegna il prestito diventa "in ritardo" | E13 | S | da fare |
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
-| R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | da fare |
+| R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | pagina Prenota: il prof sceglie la classe e prenota (BookingService) |
 | R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | da fare |
