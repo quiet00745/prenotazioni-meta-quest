@@ -175,7 +175,7 @@ class LoanService
      * Il visore è già fuori (o promesso) quella sera? Due prestiti si sovrappongono
      * se uno inizia prima che l'altro finisca. Un prestito in ritardo blocca sempre il visore.
      */
-    private function isTakenThatNight(Headset $headset, CarbonInterface $pickupDate, ?Loan $except = null): bool
+    public function isTakenThatNight(Headset $headset, CarbonInterface $pickupDate, ?Loan $except = null): bool
     {
         $start = $this->pickupAt($pickupDate);
         $end = $this->dueAt($pickupDate);

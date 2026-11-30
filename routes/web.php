@@ -37,6 +37,9 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     Route::livewire('prestito', 'pages::loans.index')->name('loans.index');
     Route::livewire('admin/prestiti', 'pages::admin.loans')->middleware('can:approvare_prestiti')->name('admin.loans');
 
+    // Visori: segnare guasti/scarichi o aggiungerne (permesso "gestire_visori").
+    Route::livewire('admin/visori', 'pages::admin.headsets')->middleware('can:gestire_visori')->name('admin.headsets');
+
     // Proposte di nuove app: tutti propongono e votano; lo stato lo cambia chi ha "gestire_proposte".
     Route::livewire('proposte', 'pages::proposals.index')->name('proposals.index');
 });

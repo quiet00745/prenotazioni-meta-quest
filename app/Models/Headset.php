@@ -54,4 +54,33 @@ class Headset extends Model
     {
         $query->where('available', true);
     }
+
+    /**
+     * R21: il visore diventa non disponibile (guasto, scarico...) e le sue prenotazioni
+     * future vengono annullate. Chi aveva prenotato lo vede come "Annullata: visore non disponibile".
+     *
+     * @return int quante prenotazioni sono state annullate
+     */
+    public function markUnavailable(?string $note = null): int
+    {
+        $this->update(['available' => false, 'note' => $note]);
+
+        $future = $this->bookings()
+            ->notCancelled()
+            ->whereDate('date', '>=', today()->toDateString())
+            ->with('schoolBreak')
+            ->get()
+            ->filter(fn (Booking $booking) => $booking->startsAt()->isFuture());
+
+        foreach ($future as $booking) {
+            $booking->update(['cancelled_at' => now(), 'cancel_reason' => 'Visore non disponibile'.($note ? ": {$note}" : '')]);
+        }
+
+        return $future->count();
+    }
+
+    public function markAvailable(): void
+    {
+        $this->update(['available' => true, 'note' => null]);
+    }
 }
