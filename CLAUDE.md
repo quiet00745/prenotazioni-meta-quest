@@ -22,9 +22,11 @@ Le esigenze NON vanno inventate: le raccolgono gli autori con interviste (compag
 
 - Obbligatorie: ultima versione di Laravel e ultima versione di Tailwind CSS.
 - Database: **SQLite** (deciso dagli autori il 30/11).
-- Ambiente di sviluppo: **WSL** (deciso dagli autori il 30/11). Ubuntu 26.04 su WSL 2 con PHP 8.5.4, Composer 2.9.5, Node 22.22.1, npm 9.2.0, SQLite 3.46.1, git 2.53.0 (installati con apt il 30/11).
+- Ambiente di sviluppo: **WSL** (deciso dagli autori il 30/11). Ubuntu 26.04 su WSL 2 con PHP 8.5.4, Composer 2.9.5, Node 24.22.3 LTS (da NodeSource), npm 11.19.1, SQLite 3.46.1, git 2.53.0.
 - Repository di lavoro: `~/prenotazioni-meta-quest` dentro Ubuntu (la vecchia copia in Windows non si usa più). Il push da WSL usa il Git Credential Manager di Windows (`credential.helper` globale in Ubuntu).
-- Autenticazione, librerie: da decidere (Claude propone alternative con pro e contro, la scelta è degli autori).
+- Base del progetto: **starter kit Livewire** (deciso dagli autori il 30/11): Laravel 13.44.1, Livewire 4, Flux UI 2 (componenti grafici), Tailwind CSS 4.3.5, Vite+ per compilare gli asset. Login, registrazione e profilo sono già forniti dallo starter kit.
+- Altre librerie: da decidere (Claude propone alternative con pro e contro, la scelta è degli autori).
+- Dopo il clone servono: `composer install`, `cp .env.example .env`, `php artisan key:generate`, `touch database/database.sqlite`, `php artisan migrate`, `npm install`, `npm run build` (oppure `composer setup`).
 
 ## Calendario
 
