@@ -89,6 +89,6 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R28 | Un allievo con un prestito in ritardo viene bloccato e non può più prenotare nessun visore | E13 | S | da fare |
 | R29 | Anche l'admin (prof) può prenotare un visore per una pausa e chiedere un prestito a casa | E14 | M | pagina Prenota: il prof sceglie la classe e prenota (BookingService) |
 | R30 | Solo l'admin (prof) ha un pulsante "Sblocca" per togliere il blocco a un allievo | E15 | S | Amministrazione → Utenti → pulsante "Sblocca" (solo il prof) |
-| R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | da fare |
-| R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | da fare |
+| R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | campo headsets.model (quest3 / quest2); nomi "Quest 3 · 1-4" e "Quest 2" |
+| R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | home (/): pagina prodotto con modelli 3D CC-BY (componente headset-viewer, model-viewer) |
 | R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | da fare |
