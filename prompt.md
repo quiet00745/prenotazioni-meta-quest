@@ -388,3 +388,15 @@ Sì, unisci e vai
 [20:05, 30/11/2026] Fil: Homepage prima sezione mettere i testi a sinistra e a destra il visore che si muove in 3d in base a quanto scorri la pagina e la sezione quella piccola con 5 4 3 metterla in una grande dove il visore è a sinistra che guarda verso destra e a destra ci sono sti dati
 
 ---
+
+## 2026-11-30 19:13 — Claude Code
+
+Si e nel mentre avviami il sito con wsl
+
+---
+
+## 2026-11-30 19:14 — Claude Code
+
+senno ti do la passw
+
+---
