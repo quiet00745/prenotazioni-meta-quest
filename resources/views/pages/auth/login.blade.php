@@ -15,7 +15,7 @@
         {{-- Accesso principale: account Google della scuola --}}
         <a
             href="{{ route('google.redirect') }}"
-            class="flex w-full items-center justify-center gap-3 rounded-full bg-zinc-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+            class="flex w-full items-center justify-center gap-3 rounded-full bg-lime px-5 py-3.5 text-base font-bold text-black shadow-[0_0_40px_-10px] shadow-lime/60 transition hover:-translate-y-0.5"
             data-test="google-login-button"
         >
             <svg class="size-5" viewBox="0 0 48 48" aria-hidden="true">
