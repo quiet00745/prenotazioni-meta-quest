@@ -534,3 +534,9 @@ hai aggiornato la cartella con le modifiche di ieri sera?
 del visore 3d che ruota scorrendo la pagina?
 
 ---
+
+## 2026-12-01 09:41 — Claude Code
+
+ok, cosa si puo mettere nella dashboard
+
+---
