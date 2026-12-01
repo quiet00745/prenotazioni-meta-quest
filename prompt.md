@@ -744,3 +744,9 @@ Fatto
 scarica i due pdf sul pc
 
 ---
+
+## 2026-12-01 14:11 — Claude Code
+
+Sì, unisci
+
+---
