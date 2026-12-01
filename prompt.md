@@ -576,3 +576,21 @@ Sì, unisci tutto
 No non creare il tag 1.0, solo quando te lo dico io devi farlo, crea ora il bottone registrati con la selezione della classe (4b e ifts) e aggiungi un nuovo profilo admin dicendoci le credenziali e migliora il design della dashboard
 
 ---
+
+## 2026-12-01 10:20 — Claude Code
+
+quali sono le credenziali per il nuovo admin
+
+---
+
+## 2026-12-01 10:24 — Claude Code
+
+aggiungi che quando premi acedi con google prima accede con google e poi sceglie la classe, solo se lutente non e mai stato registrato sul app
+
+---
+
+## 2026-12-01 10:26 — Claude Code
+
+sulla sezione utenti aggiungi per l'admin la possibilità di eliminare i profili degli allunni e subamin
+
+---
