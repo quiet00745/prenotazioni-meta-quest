@@ -13,7 +13,8 @@ use Livewire\Component;
  *  - Richieste di accesso: accetta (eventualmente correggendo la classe) o rifiuta.
  *    Può farlo il prof o un subadmin con il permesso "gestire_utenti".
  *  - Solo il prof: rendere un allievo subadmin e scegliere i suoi permessi (R17),
- *    sbloccare chi è stato bloccato per un prestito in ritardo (R30).
+ *    sbloccare chi è stato bloccato per un prestito in ritardo (R30),
+ *    eliminare il profilo di un allievo o di un subadmin (R40).
  */
 new #[Title('Utenti')] class extends Component {
     /** Classe scelta per ogni richiesta, modificabile prima di accettare: [user_id => classe]. */
@@ -117,6 +118,36 @@ new #[Title('Utenti')] class extends Component {
         Flux::toast(variant: 'success', text: "{$user->name} è stato sbloccato.");
     }
 
+    /**
+     * Elimina il profilo di un allievo o di un subadmin (solo il prof).
+     * Con il profilo il database cancella anche prenotazioni, prestiti, proposte e voti (cascadeOnDelete).
+     */
+    public function deleteUser(int $id): void
+    {
+        $this->authorizeProf();
+        $user = User::findOrFail($id);
+
+        if ($user->isAdmin() || $user->is($this->me())) {
+            Flux::toast(variant: 'danger', text: 'Gli amministratori non si possono eliminare da qui.');
+
+            return;
+        }
+
+        // Chi ha ancora un visore a casa non si elimina: si perderebbe traccia di chi lo ha.
+        $visoreFuori = $user->loans()->whereIn('status', ['approvato', 'in_ritardo'])->whereNull('returned_at')->exists();
+        if ($visoreFuori) {
+            Flux::toast(variant: 'danger', heading: 'Non si può eliminare', text: "{$user->name} ha ancora un visore a casa: segna prima la riconsegna in Prestiti.");
+
+            return;
+        }
+
+        $name = $user->name;
+        $user->delete();
+        unset($this->classi[$id]);
+        $this->reset('editingId');
+        Flux::toast(variant: 'success', text: "Profilo di {$name} eliminato.");
+    }
+
     private function authorizeProf(): void
     {
         abort_unless($this->me()->isAdmin(), 403, 'Solo il prof può farlo.');
@@ -191,6 +222,11 @@ new #[Title('Utenti')] class extends Component {
                                     <flux:button size="sm" variant="primary" wire:click="unblock({{ $user->id }})" wire:confirm="Sbloccare {{ $user->name }}?">Sblocca</flux:button>
                                 @endif
                                 <flux:button size="sm" wire:click="edit({{ $user->id }})">Ruolo e permessi</flux:button>
+                                <flux:button size="sm" variant="danger" icon="trash"
+                                    wire:click="deleteUser({{ $user->id }})"
+                                    wire:confirm="Eliminare il profilo di {{ $user->name }}? Verranno cancellate anche le sue prenotazioni, i prestiti e le proposte. Non si può annullare.">
+                                    Elimina
+                                </flux:button>
                             </div>
                         @endif
                     </div>
@@ -229,7 +265,16 @@ new #[Title('Utenti')] class extends Component {
             @foreach ($this->rejected as $user)
                 <div wire:key="rej-{{ $user->id }}" class="flex items-center justify-between rounded-[1.75rem] bg-white px-5 py-3 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                     <p class="text-zinc-700 dark:text-zinc-300">{{ $user->name }} <span class="text-sm text-zinc-500">{{ $user->email }}</span></p>
-                    <flux:button size="sm" wire:click="accept({{ $user->id }})">Accetta comunque</flux:button>
+                    <div class="flex gap-2">
+                        <flux:button size="sm" wire:click="accept({{ $user->id }})">Accetta comunque</flux:button>
+                        @if (auth()->user()->isAdmin())
+                            <flux:button size="sm" variant="danger" icon="trash"
+                                wire:click="deleteUser({{ $user->id }})"
+                                wire:confirm="Eliminare il profilo di {{ $user->name }}? Non si può annullare.">
+                                Elimina
+                            </flux:button>
+                        @endif
+                    </div>
                 </div>
             @endforeach
         </section>
