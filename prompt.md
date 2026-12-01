@@ -594,3 +594,35 @@ aggiungi che quando premi acedi con google prima accede con google e poi sceglie
 sulla sezione utenti aggiungi per l'admin la possibilità di eliminare i profili degli allunni e subamin
 
 ---
+
+## 2026-12-01 10:32 — Claude Code (con testo incollato)
+
+Sì, unisci
+
+
+<pasted_content>
+7. Scheda con storico: chi l'ha usato, quando, e le segnalazioni di problemi.
+8. Segnala un problema: un pulsante in cui l'allievo scrive "il controller è scarico" e il prof lo vede in dashboard.
+9. Promemoria ricarica e pulizia: una lista per il prof dei visori da caricare e igienizzare dopo l'uso.
+10. Stato in tempo reale: una pagina "adesso" da proiettare in aula, con i visori liberi e occupati.
+
+Contenuti e app
+11. Catalogo delle app installate: per ogni app una descrizione, la durata e se è adatta a uno studio guidato.
+12. Proposte con commenti: oltre al voto, una discussione breve e un budget totale che si riempie.
+13. Valutazione dopo l'uso: 1–5 stelle sull'esperienza, per capire quali app valgono davvero.
+14. Diario d'uso: "cosa ho fatto col visore", utile per progetti e relazioni.
+
+Gestione del prof
+15. Statistiche: i visori più usati, le fasce orarie piene, i ritardi per classe, con grafici.
+16. Messaggio a tutti: un avviso in home, per esempio "mercoledì i visori sono fuori uso".
+17. Giorni di chiusura: gite, verifiche e vacanze in cui le pause non si prenotano.
+18. Esporta in CSV o PDF: l'elenco dei prestiti e delle prenotazioni, per la scuola.
+
+Qualità e accessibilità
+19. Installabile come app (PWA): l'icona sul telefono, con tema scuro e navigazione comoda da tablet.
+20. Registro delle azioni: chi ha approvato, annullato o sbloccato cosa, utile in caso di contestazioni.
+</pasted_content>
+
+                                                                                                                                                                                                                                                                                                di queste opzioni aggiungi solo le opzioni 7,8,9,10,15,16,17,18,19
+
+---

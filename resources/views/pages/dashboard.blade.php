@@ -316,16 +316,16 @@ new #[Title('Dashboard')] class extends Component {
 
 <div class="relative mx-auto w-full max-w-6xl space-y-6">
     {{-- Macchia viola in alto a destra, come nella home --}}
-    <div class="pointer-events-none absolute -top-28 -right-16 -z-10 size-80 rounded-full bg-grape/40 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-28 right-0 -z-10 size-80 rounded-full bg-grape/40 blur-3xl" aria-hidden="true"></div>
 
-    <div class="grid gap-6 lg:grid-cols-3">
+    <div class="grid gap-6 xl:grid-cols-3">
         {{-- 1. HERO: pannello lime con saluto a pennarello, nome da poster, prossima prenotazione e visore 3D --}}
-        <section class="relative overflow-hidden rounded-[2.5rem] bg-lime p-7 text-black lg:col-span-2">
+        <section class="relative overflow-hidden rounded-[2.5rem] bg-lime p-7 text-black xl:col-span-2">
             <p class="pointer-events-none absolute -right-4 -bottom-10 font-display text-[9rem] leading-none font-black text-black/[0.06] select-none" aria-hidden="true">VR</p>
             <x-doodle type="star" class="absolute top-6 right-[38%] size-7 text-black" />
 
-            <div class="relative grid items-center gap-4 sm:grid-cols-5">
-                <div class="sm:col-span-3">
+            <div class="relative grid items-center gap-4 md:grid-cols-[1.1fr_1fr]">
+                <div>
                     <span class="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
                         <flux:icon.calendar class="size-3.5" />
                         {{ ucfirst(now()->locale('it')->isoFormat('dddd D MMMM')) }}
@@ -380,18 +380,24 @@ new #[Title('Dashboard')] class extends Component {
                     @endif
                 </div>
 
-                {{-- Visore 3D che gira da solo (solo su schermi medi e grandi) --}}
-                <div class="relative hidden h-72 sm:col-span-2 sm:block" wire:ignore>
+                {{-- Visore 3D che gira da solo (da tablet in su), con fumetto ed etichette a pallino --}}
+                <div class="relative hidden h-80 md:block lg:h-96" wire:ignore>
                     <x-headset-viewer model="quest3" />
-                    <div class="pointer-events-none absolute -top-2 right-0 rotate-6 rounded-[1.3rem] rounded-bl-md bg-grape px-3 py-1.5 font-marker text-sm text-white shadow-lg">
+                    <div class="pointer-events-none absolute top-0 right-2 rotate-6 rounded-[1.3rem] rounded-bl-md bg-grape px-4 py-2 font-marker text-base text-white shadow-lg">
                         Pronto a giocare?
                     </div>
+                    <span class="pointer-events-none absolute top-[42%] -left-2 flex items-center gap-2 rounded-xl bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                        <span class="size-2 rounded-full bg-lime"></span> {{ sprintf('%02d', $freeCount) }} liberi
+                    </span>
+                    <span class="pointer-events-none absolute right-4 bottom-6 flex items-center gap-2 rounded-xl bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                        <span class="size-2 rounded-full bg-grape"></span> Classe {{ $user->classe ?? 'tutte' }}
+                    </span>
                 </div>
             </div>
         </section>
 
         {{-- Indicatori --}}
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+        <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-1">
             <section class="{{ $card }} flex items-center gap-5">
                 {{-- Anello: quanta parte dei visori è libera nella prossima pausa --}}
                 <svg viewBox="0 0 100 100" class="size-24 shrink-0 -rotate-90" aria-hidden="true">
@@ -416,6 +422,20 @@ new #[Title('Dashboard')] class extends Component {
             </section>
         </div>
     </div>
+
+    {{-- Azioni rapide: le pagine più usate a portata di pollice --}}
+    <nav class="flex gap-3 overflow-x-auto pb-1" aria-label="Azioni rapide">
+        @foreach (array_filter([
+            ['Prenota un visore', 'bookings.index', 'calendar-days', 'bg-lime text-black hover:bg-white'],
+            ['Prestito a casa', 'loans.index', 'home', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-lime/50'],
+            ['Proponi un\'app', 'proposals.index', 'light-bulb', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-lime/50'],
+            $user->isAdmin() ? ['Utenti', 'admin.users', 'users', 'bg-grape text-white hover:bg-grape/80'] : null,
+        ]) as [$actionLabel, $actionRoute, $actionIcon, $actionStyle])
+            <a href="{{ route($actionRoute) }}" wire:navigate class="flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5 {{ $actionStyle }}">
+                <flux:icon :icon="$actionIcon" class="size-4" /> {{ $actionLabel }}
+            </a>
+        @endforeach
+    </nav>
 
     @if ($user->isBlocked())
         <div class="flex items-start gap-4 rounded-[2rem] bg-gradient-to-r from-rose-500/20 to-red-500/10 p-5 ring-1 ring-rose-400/40">
@@ -486,13 +506,12 @@ new #[Title('Dashboard')] class extends Component {
                     @class([
                         'relative overflow-hidden rounded-2xl bg-gradient-to-b p-4 ring-1 transition hover:-translate-y-0.5',
                         $style,
-                        'cursor-pointer hover:ring-emerald-300/70 focus-visible:outline-2 focus-visible:outline-emerald-300' => $quick,
+                        'cursor-pointer hover:ring-lime focus-visible:outline-2 focus-visible:outline-lime' => $quick,
                     ])>
-                    {{-- Numero grande "in filigrana" --}}
-                    <span class="pointer-events-none absolute -right-1 -bottom-7 text-8xl font-black text-white/[0.06] tabular-nums">{{ $headset->number }}</span>
-                    <div class="relative flex items-center justify-between gap-2">
-                        <x-headset-number :headset="$headset" />
-                        <span class="flex items-center gap-1.5 text-xs font-medium {{ $text }}">
+                    <div class="relative flex flex-col items-start gap-3">
+                        {{-- Il numero scritto sull'etichetta del visore, grande come in un poster --}}
+                        <span @class(['font-display text-4xl leading-none font-black tabular-nums', 'text-white' => $status !== 'unavailable', 'text-white/30' => $status === 'unavailable'])>{{ sprintf('%02d', $headset->number) }}</span>
+                        <span class="flex items-center gap-1.5 rounded-full bg-black/40 px-2 py-1 text-xs font-medium {{ $text }}">
                             <span class="relative flex size-2">
                                 @if ($status === 'free')
                                     <span class="absolute inline-flex size-full animate-ping rounded-full {{ $dot }} opacity-60"></span>
@@ -502,8 +521,8 @@ new #[Title('Dashboard')] class extends Component {
                             {{ $label }}
                         </span>
                     </div>
-                    <p class="relative mt-4 text-lg font-semibold text-white">{{ $headset->label() }}</p>
-                    <p class="relative text-xs text-white/50">{{ $quick ? 'Tocca per prenotarlo' : $headset->modelName() }}</p>
+                    <p class="relative mt-5 font-semibold text-white">{{ $headset->label() }}</p>
+                    <p @class(['relative text-xs', 'font-semibold text-lime' => $quick, 'text-white/50' => ! $quick])>{{ $quick ? 'Tocca per prenotarlo' : $headset->modelName() }}</p>
                 </div>
             @endforeach
         </div>
