@@ -74,4 +74,21 @@ class AdminHeadsetsTest extends TestCase
         Livewire::actingAs(User::factory()->create(['classe' => '4B']))->test('pages::loans.index')
             ->assertSee('Già in prestito');
     }
+
+    public function test_ogni_visore_ha_un_numero_unico_e_si_chiama_con_quello(): void
+    {
+        Headset::create(['number' => 1, 'name' => 'Quest 3 · 1']);
+        Headset::create(['number' => 2, 'name' => 'Quest 3 · 2']);
+        $prof = User::factory()->create(['role' => 'admin', 'classe' => null]);
+
+        // Si propone il primo numero libero; uno già usato viene rifiutato.
+        Livewire::actingAs($prof)->test('pages::admin.headsets')
+            ->assertSet('newNumber', 3)
+            ->assertSee('Visore 2')
+            ->set('newNumber', 2)->set('newName', 'Quest 3 · 3')->call('add')->assertHasErrors(['newNumber' => 'unique'])
+            ->set('newNumber', 3)->call('add')->assertHasNoErrors()
+            ->assertSet('newNumber', 4);
+
+        $this->assertSame('Visore 3', Headset::where('number', 3)->first()->label());
+    }
 }

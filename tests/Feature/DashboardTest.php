@@ -2,10 +2,19 @@
 
 namespace Tests\Feature;
 
+use App\Models\Booking;
+use App\Models\Headset;
+use App\Models\Loan;
+use App\Models\SchoolBreak;
+use App\Models\Term;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * Prova la dashboard: il riassunto che si vede dopo il login.
+ */
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
@@ -16,13 +25,43 @@ class DashboardTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    public function test_la_dashboard_porta_alla_pagina_prenota(): void
+    public function test_lo_studente_vede_la_sua_prenotazione_e_lo_stato_dei_visori(): void
     {
-        $user = User::factory()->create();
-        $this->actingAs($user);
+        $this->travelTo(CarbonImmutable::parse('2026-11-30 08:00'));   // lunedì
+        $term = Term::create(['name' => '1° trimestre', 'starts_on' => '2026-09-14', 'ends_on' => '2026-12-23']);
+        $break = SchoolBreak::create([
+            'term_id' => $term->id, 'classe' => '4B', 'weekday' => 1,
+            'position' => 1, 'starts_at' => '10:55', 'ends_at' => '11:05',
+        ]);
+        $mine = Headset::create(['name' => 'Quest 1']);
+        Headset::create(['name' => 'Quest 2', 'available' => false]);
+        $student = User::factory()->create(['classe' => '4B']);
+        Booking::create(['user_id' => $student->id, 'headset_id' => $mine->id, 'break_id' => $break->id, 'date' => '2026-11-30']);
 
-        // In Quest la pagina principale dopo il login è "Prenota".
-        $response = $this->get(route('dashboard'));
-        $response->assertRedirect(route('bookings.index'));
+        $this->actingAs($student)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('La tua prossima prenotazione')
+            ->assertSee('10:55–11:05')
+            ->assertSee('Tuo')                 // Quest 1 è prenotato da lui
+            ->assertSee('Non disponibile')     // Quest 2 è guasto
+            ->assertDontSee('Da fare');        // il riquadro del prof non c'è
+    }
+
+    public function test_il_prof_vede_le_cose_da_fare(): void
+    {
+        $prof = User::factory()->create(['role' => 'admin', 'classe' => null]);
+        User::factory()->create(['status' => 'in_attesa']);
+        $headset = Headset::create(['name' => 'Quest 1']);
+        $student = User::factory()->create(['classe' => '4B']);
+        Loan::create([
+            'user_id' => $student->id, 'headset_id' => $headset->id,
+            'pickup_date' => today(), 'due_at' => now()->addDay(), 'status' => 'in_attesa',
+        ]);
+
+        $this->actingAs($prof)->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('Da fare')
+            ->assertSee('Richieste di accesso')
+            ->assertSee('Prestiti da approvare');
     }
 }

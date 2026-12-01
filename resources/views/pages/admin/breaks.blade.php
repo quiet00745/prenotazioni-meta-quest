@@ -52,6 +52,52 @@ new #[Title('Pause del trimestre')] class extends Component {
             ->groupBy('weekday');
     }
 
+    /**
+     * Dati per il calendario della "settimana tipo": tutte le pause del trimestre
+     * (4B e IFTS insieme) e l'intervallo di ore da disegnare.
+     * La settimana è una sola perché si ripete uguale per tutto il trimestre.
+     *
+     * @return array{days: array<int, string>, from: int, to: int, breaks: Collection}
+     */
+    #[Computed]
+    public function weekCalendar(): array
+    {
+        $breaks = $this->term->breaks()->orderBy('starts_at')->get();
+
+        // Minuti dalla mezzanotte, es. "10:50:00" → 650.
+        $minutes = fn (string $time): int => (int) substr($time, 0, 2) * 60 + (int) substr($time, 3, 2);
+
+        // Si parte dall'ora piena prima della prima pausa e si arriva a quella dopo l'ultima (di base 8–13).
+        $from = $breaks->isEmpty() ? 8 * 60 : intdiv($breaks->min(fn ($b) => $minutes($b->starts_at)), 60) * 60;
+        $to = $breaks->isEmpty() ? 13 * 60 : (int) ceil($breaks->max(fn ($b) => $minutes($b->ends_at)) / 60) * 60;
+
+        // Il sabato compare solo se c'è almeno una pausa.
+        $days = array_slice(SchoolBreak::WEEKDAYS, 0, $breaks->contains('weekday', 6) ? 6 : 5, true);
+
+        return [
+            'days' => $days,
+            'from' => $from,
+            'to' => max($to, $from + 60),
+            'breaks' => $breaks->map(fn (SchoolBreak $b) => [
+                'model' => $b,
+                'start' => $minutes($b->starts_at),
+                'end' => $minutes($b->ends_at),
+            ])->groupBy(fn ($item) => $item['model']->weekday),
+        ];
+    }
+
+    /**
+     * Clic su un blocco del calendario: passa alla sua classe e lo apre in modifica.
+     */
+    public function editFromCalendar(int $id): void
+    {
+        $break = $this->term->breaks()->findOrFail($id);
+        if ($break->classe !== $this->classe) {
+            $this->selectClasse($break->classe);
+        }
+        $this->edit($break->id);
+    }
+
     #[Computed]
     public function otherTerms(): Collection
     {
@@ -226,7 +272,89 @@ new #[Title('Pause del trimestre')] class extends Component {
         @endforeach
     </div>
 
-    {{-- Settimana --}}
+    {{-- Calendario della settimana tipo: ore in verticale, giorni in orizzontale.
+         Ogni giorno ha due corsie (4B a sinistra, IFTS a destra), così le pause che si
+         sovrappongono tra le due classi si vedono affiancate. --}}
+    @php
+        $cal = $this->weekCalendar;
+        $pxPerMinute = 2;
+        $gridHeight = ($cal['to'] - $cal['from']) * $pxPerMinute;
+        $lanes = array_flip(\App\Models\User::CLASSI);   // ['4B' => 0, 'IFTS' => 1]
+    @endphp
+    <section class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Settimana tipo</h2>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla.</p>
+            </div>
+            <div class="flex items-center gap-4 text-sm">
+                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-sky-500"></span> 4B</span>
+                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-violet-500"></span> IFTS</span>
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <div class="min-w-[36rem]">
+                {{-- Intestazione dei giorni --}}
+                <div class="ml-12 grid" style="grid-template-columns: repeat({{ count($cal['days']) }}, minmax(0, 1fr))">
+                    @foreach ($cal['days'] as $label)
+                        <p class="pb-2 text-center text-sm font-semibold text-zinc-900 dark:text-white">
+                            <span class="sm:hidden">{{ mb_substr($label, 0, 3) }}</span><span class="hidden sm:inline">{{ $label }}</span>
+                        </p>
+                    @endforeach
+                </div>
+
+                <div class="relative flex" style="height: {{ $gridHeight }}px">
+                    {{-- Colonna delle ore --}}
+                    <div class="relative w-12 shrink-0">
+                        @for ($m = $cal['from']; $m <= $cal['to']; $m += 60)
+                            <span class="absolute -translate-y-1/2 text-xs text-zinc-400 tabular-nums" style="top: {{ ($m - $cal['from']) * $pxPerMinute }}px">{{ sprintf('%02d:00', intdiv($m, 60)) }}</span>
+                        @endfor
+                    </div>
+
+                    {{-- Righe orizzontali ogni ora (e tratteggiate ogni mezz'ora) --}}
+                    <div class="pointer-events-none absolute inset-y-0 right-0 left-12">
+                        @for ($m = $cal['from']; $m <= $cal['to']; $m += 30)
+                            <div @class([
+                                'absolute inset-x-0 border-t',
+                                'border-zinc-200 dark:border-zinc-700/70' => $m % 60 === 0,
+                                'border-dashed border-zinc-100 dark:border-zinc-800' => $m % 60 !== 0,
+                            ]) style="top: {{ ($m - $cal['from']) * $pxPerMinute }}px"></div>
+                        @endfor
+                    </div>
+
+                    {{-- Colonne dei giorni --}}
+                    <div class="grid flex-1" style="grid-template-columns: repeat({{ count($cal['days']) }}, minmax(0, 1fr))">
+                        @foreach ($cal['days'] as $wd => $label)
+                            <div wire:key="col-{{ $wd }}" class="relative border-l border-zinc-200 dark:border-zinc-700/70">
+                                @foreach ($cal['breaks']->get($wd, collect()) as $item)
+                                    @php
+                                        $b = $item['model'];
+                                        $lane = $lanes[$b->classe] ?? 0;
+                                        $isSelectedClasse = $b->classe === $classe;
+                                    @endphp
+                                    <button type="button" wire:key="cal-{{ $b->id }}" wire:click="editFromCalendar({{ $b->id }})"
+                                        title="{{ $b->classe }} · {{ $label }} · {{ $b->position }}ª pausa · {{ $b->timeRange() }}"
+                                        style="top: {{ ($item['start'] - $cal['from']) * $pxPerMinute }}px; height: {{ max(($item['end'] - $item['start']) * $pxPerMinute, 22) }}px; left: calc({{ $lane * 50 }}% + 3px); width: calc(50% - 6px)"
+                                        @class([
+                                            'absolute overflow-hidden rounded-lg px-1.5 text-left text-[11px] leading-tight font-medium text-white shadow-sm transition hover:z-10 hover:scale-[1.03]',
+                                            'bg-sky-500' => $b->classe === '4B',
+                                            'bg-violet-500' => $b->classe !== '4B',
+                                            'opacity-40' => ! $isSelectedClasse,
+                                            'ring-2 ring-offset-1 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900' => $editingId === $b->id,
+                                        ])>
+                                        <span class="block truncate tabular-nums">{{ substr($b->starts_at, 0, 5) }}</span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Elenco delle pause della classe scelta, giorno per giorno --}}
     <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         @foreach (array_slice(\App\Models\SchoolBreak::WEEKDAYS, 0, 5, true) as $wd => $label)
             <div wire:key="day-{{ $wd }}" class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">

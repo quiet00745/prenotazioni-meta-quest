@@ -66,9 +66,9 @@ new #[Title('Prestito a casa')] class extends Component {
         $service = app(LoanService::class);
         $date = $this->date ? CarbonImmutable::parse($this->date) : null;
 
-        return Headset::orderByDesc('model')->orderBy('name')->get()->each(function (Headset $headset) use ($service, $date) {
+        return Headset::orderBy('number')->orderBy('name')->get()->each(function (Headset $headset) use ($service, $date) {
             $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date);
-            $headset->label = match (true) {
+            $headset->statusLabel = match (true) {
                 ! $headset->available => 'Non disponibile',
                 ! $headset->free => 'Già in prestito',
                 default => $headset->modelName(),
@@ -153,9 +153,12 @@ new #[Title('Prestito a casa')] class extends Component {
                     @foreach ($this->headsets as $headset)
                         <label wire:key="h-{{ $headset->id }}" @class(['cursor-pointer' => $headset->free, 'cursor-not-allowed opacity-50' => ! $headset->free])>
                             <input type="radio" wire:model="headsetId" value="{{ $headset->id }}" class="peer sr-only" @disabled(! $headset->free)>
-                            <span class="flex flex-col rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10 transition peer-checked:bg-sky-500 peer-checked:ring-sky-400">
-                                <span class="text-sm font-semibold text-white">{{ $headset->name }}</span>
-                                <span class="text-xs text-white/60">{{ $headset->label }}</span>
+                            <span class="flex items-center gap-2.5 rounded-2xl bg-white/5 px-3 py-2.5 ring-1 ring-white/10 transition peer-checked:bg-sky-500 peer-checked:ring-sky-400">
+                                <x-headset-number :headset="$headset" size="sm" />
+                                <span class="flex min-w-0 flex-col">
+                                    <span class="text-sm font-semibold text-white">{{ $headset->label() }}</span>
+                                    <span class="text-xs text-white/60">{{ $headset->statusLabel }}</span>
+                                </span>
                             </span>
                         </label>
                     @endforeach
@@ -173,7 +176,7 @@ new #[Title('Prestito a casa')] class extends Component {
             @forelse ($this->myLoans as $loan)
                 <div wire:key="l-{{ $loan->id }}" class="flex items-center justify-between gap-3 px-5 py-3.5">
                     <div>
-                        <p class="font-medium text-white">{{ $loan->headset->name }}</p>
+                        <p class="font-medium text-white">{{ $loan->headset->label() }}</p>
                         <p class="text-sm text-zinc-400">
                             {{ ucfirst($loan->pickup_date->locale('it')->isoFormat('ddd D MMM')) }} →
                             {{ $loan->due_at->locale('it')->isoFormat('ddd D MMM HH:mm') }}

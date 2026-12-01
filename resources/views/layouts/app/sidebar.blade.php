@@ -9,12 +9,15 @@
 
         <flux:sidebar sticky collapsible="mobile" class="border-e border-white/10 bg-zinc-950/70 backdrop-blur-xl">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('bookings.index') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
                 <flux:sidebar.group heading="Quest" class="grid">
+                    <flux:sidebar.item icon="squares-2x2" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                        Dashboard
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="calendar-days" :href="route('bookings.index')" :current="request()->routeIs('bookings.index')" wire:navigate>
                         Prenota
                     </flux:sidebar.item>

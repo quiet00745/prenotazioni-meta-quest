@@ -92,8 +92,59 @@ select:focus[data-flux-control] {
     transform-style: preserve-3d;
 }
 
+/* Aurora: macchie di colore sfocate che si spostano e cambiano forma lentamente (home e dashboard). */
+@keyframes aurora-drift {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(6%, -8%) scale(1.15); }
+    66% { transform: translate(-8%, 6%) scale(0.9); }
+}
+.aurora-blob {
+    animation: aurora-drift 18s ease-in-out infinite;
+    will-change: transform;
+}
+.aurora-delay-1 { animation-delay: -6s; animation-duration: 22s; }
+.aurora-delay-2 { animation-delay: -12s; animation-duration: 26s; }
+
+/* Testo con un gradiente che scorre piano (titoli della home). */
+@keyframes gradient-pan {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+.text-aurora {
+    background-image: linear-gradient(90deg, #7dd3fc, #a5b4fc, #f0abfc, #5eead4, #7dd3fc);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-pan 10s ease-in-out infinite;
+}
+
+/* Bordo luminoso che gira attorno a una scheda: si mette .glow-border sul contenitore (position: relative). */
+@property --glow-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+@keyframes glow-spin {
+    to { --glow-angle: 360deg; }
+}
+.glow-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--glow-angle), transparent 0deg, #38bdf8 60deg, #a78bfa 120deg, #f472b6 180deg, transparent 240deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: glow-spin 6s linear infinite;
+    pointer-events: none;
+}
+
 /* Chi ha chiesto meno animazioni nelle impostazioni del telefono non le vede. */
 @media (prefers-reduced-motion: reduce) {
     [data-reveal] { opacity: 1; transform: none; transition: none; }
     .quest-float { animation: none; }
+    .aurora-blob, .text-aurora, .glow-border::before { animation: none; }
 }

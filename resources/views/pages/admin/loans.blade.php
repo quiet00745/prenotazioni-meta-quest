@@ -100,7 +100,7 @@ new #[Title('Prestiti')] class extends Component {
                     <div>
                         <p class="font-semibold text-white">{{ $loan->user->name }} <span class="text-sm font-normal text-zinc-400">{{ $loan->user->classe }}</span></p>
                         <p class="text-sm text-zinc-400">
-                            {{ $loan->headset->name }} ·
+                            {{ $loan->headset->label() }} ·
                             {{ ucfirst($loan->pickup_date->locale('it')->isoFormat('ddd D MMM')) }} → {{ $loan->due_at->locale('it')->isoFormat('ddd D MMM HH:mm') }}
                         </p>
                         @if ($loan->status === 'in_ritardo')
@@ -112,7 +112,7 @@ new #[Title('Prestiti')] class extends Component {
                             <flux:button size="sm" variant="primary" wire:click="approve({{ $loan->id }})">Approva</flux:button>
                             <flux:button size="sm" variant="danger" wire:click="reject({{ $loan->id }})" wire:confirm="Rifiutare la richiesta di {{ $loan->user->name }}?">Rifiuta</flux:button>
                         @else
-                            <flux:button size="sm" variant="primary" wire:click="returned({{ $loan->id }})" wire:confirm="{{ $loan->headset->name }} è tornato?">Riconsegnato</flux:button>
+                            <flux:button size="sm" variant="primary" wire:click="returned({{ $loan->id }})" wire:confirm="{{ $loan->headset->label() }} è tornato?">Riconsegnato</flux:button>
                         @endif
                     </div>
                 </div>
@@ -127,7 +127,7 @@ new #[Title('Prestiti')] class extends Component {
         <div class="divide-y divide-white/10 overflow-hidden rounded-[1.75rem] bg-zinc-900/60 ring-1 ring-white/10">
             @forelse ($this->history as $loan)
                 <div wire:key="hist-{{ $loan->id }}" class="flex items-center justify-between px-5 py-3 text-sm">
-                    <span class="text-zinc-300">{{ $loan->user->name }} · {{ $loan->headset->name }} · {{ $loan->pickup_date->locale('it')->isoFormat('D MMM') }}</span>
+                    <span class="text-zinc-300">{{ $loan->user->name }} · {{ $loan->headset->label() }} · {{ $loan->pickup_date->locale('it')->isoFormat('D MMM') }}</span>
                     <span class="text-zinc-500">{{ \App\Models\Loan::STATUSES[$loan->status] }}{{ $loan->returned_at ? ' · tornato '.$loan->returned_at->locale('it')->isoFormat('D MMM HH:mm') : '' }}</span>
                 </div>
             @empty
