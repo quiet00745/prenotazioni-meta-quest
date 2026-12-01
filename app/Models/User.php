@@ -34,7 +34,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property string $role 'studente', 'subadmin' o 'admin'
  * @property array|null $permissions permessi del subadmin scelti dal prof
  * @property Carbon|null $blocked_at pieno = bloccato per prestito in ritardo
- * @property string $status 'in_attesa', 'approvato' o 'rifiutato' (richiesta di accesso)
+ * @property string $status 'approvato' per tutti (dal 01/12 non c'è più l'approvazione del prof; prima anche 'in_attesa' e 'rifiutato')
  */
 #[Fillable(['name', 'email', 'password', 'google_id', 'classe', 'role', 'status', 'permissions', 'blocked_at'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
@@ -80,6 +80,15 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    /**
+     * Un allievo entrato con Google la prima volta non ha ancora la classe:
+     * prima di usare l'app deve sceglierla (il prof non ha classe e non deve sceglierla).
+     */
+    public function needsClasse(): bool
+    {
+        return ! $this->isAdmin() && $this->classe === null;
     }
 
     public function isBlocked(): bool

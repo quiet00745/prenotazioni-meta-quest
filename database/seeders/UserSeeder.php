@@ -38,9 +38,5 @@ class UserSeeder extends Seeder
                 'permissions' => $permissions,
             ]);
         }
-
-        // Richieste di accesso in attesa del prof, per provare la pagina "Utenti".
-        User::factory()->pending()->create(['name' => 'Nuovo Allievo', 'email' => 'nuovo@quest.test', 'classe' => '4B']);
-        User::factory()->pending()->create(['name' => 'Altra Richiesta', 'email' => 'richiesta@quest.test', 'classe' => 'IFTS']);
     }
 }

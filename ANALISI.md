@@ -32,7 +32,7 @@
 | E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2 |
 | E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2 |
 | E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2 |
-| E18 | Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta | F1, F2 |
+| E18 | ~~Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta~~ → rivista dagli autori il 01/12: chi si registra con l'email della scuola entra subito, senza aspettare il prof | F1, F2 |
 | E19 | Le classi sono a scuola in giorni diversi (l'IFTS da lunedì a mercoledì, la 4B giovedì e venerdì) e il calendario delle pause di ogni trimestre deve rispecchiarlo ed essere facile da modificare | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
@@ -40,7 +40,7 @@
 | Tema | Decisione | Alternative scartate |
 |---|---|---|
 | Login | "Accedi con Google" con l'account @donboscosandona.it | email + password limitata al dominio; Microsoft |
-| Accesso solo 4B e IFTS | ~~elenco di email autorizzate~~ → sostituito (30/11) da: richiesta di accesso con Google, solo account @donboscosandona.it; l'allievo sceglie la classe, il prof accetta (può correggere la classe) o rifiuta; chi è rifiutato vede "Richiesta rifiutata" | elenco email + richieste; qualsiasi account Google; classe scelta dal prof; rifiutato che può riprovare |
+| Accesso solo 4B e IFTS | ~~elenco di email autorizzate~~ → (30/11) richiesta di accesso accettata dal prof → **(01/12) accesso immediato**: si entra con Google o ci si registra con l'email @donboscosandona.it scegliendo la classe (4B o IFTS) e si usa subito l'app; il prof può eliminare i profili | elenco email; approvazione del prof per ogni richiesta (tolta il 01/12: rallentava l'inizio); qualsiasi account |
 | Orari | l'admin crea i trimestri e, per ognuno, le pause di 4B e IFTS; si prenota un visore per una pausa | pause uguali per tutti; fasce orarie libere |
 | Limite prenotazioni | un visore per pausa; una sola prenotazione attiva alla volta; dopo la pausa usata si può prenotare di nuovo, ma non la pausa subito successiva dello stesso giorno (es. usata la 1ª → si riprenota dalla 3ª) | max 1 al giorno; nessun limite; max 3 a settimana |
 | Scadenze | prenotare e annullare fino a 30 minuti prima dell'inizio della pausa; pause passate non prenotabili | fino all'inizio della pausa; solo il giorno stesso |
@@ -64,7 +64,7 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R1 | La pagina di accesso offre il pulsante "Accedi con Google" | E2 | M | pagina di login: pulsante "Accedi con Google" (Laravel Socialite) |
 | R2 | Solo gli account Google della scuola (@donboscosandona.it) possono chiedere l'accesso; gli altri vengono rifiutati subito | E3 | M | GoogleLoginController (controllo del dominio) |
 | R3 | Alla richiesta l'allievo sceglie la sua classe (4B o IFTS); il prof la conferma o la corregge | E3, E5 | M | pagina Richiesta di accesso (/richiesta-accesso) e Amministrazione → Utenti |
-| R4 | Il prof (o un subadmin con permesso) accetta o rifiuta le richieste; finché non è accettato l'utente vede solo la pagina di attesa | E3, E18 | M | Amministrazione → Utenti (/admin/utenti), middleware EnsureUserIsApproved |
+| R4 | Chi si registra (email della scuola + classe) o entra con Google la prima volta (sceglie la classe) usa subito l'app, senza approvazione del prof | E3, E18 | M | Registrati (/register), scelta della classe (/richiesta-accesso), middleware EnsureUserIsApproved |
 | R5 | L'admin può creare i trimestri (nome, data di inizio, data di fine) | E5 | M | Amministrazione → Trimestri e orari (/admin/trimestri) |
 | R6 | Per ogni trimestre l'admin definisce le pause di ciascuna classe (giorno della settimana, ora di inizio, ora di fine) | E5 | M | Trimestri e orari → Pause: settimana per classe, aggiunta su più giorni insieme |
 | R7 | L'admin può modificare le pause da una pagina semplice, senza toccare il codice | E5, E4 | M | Pause: modifica/eliminazione con un clic, turni numerati da soli, copia orario da un altro trimestre |

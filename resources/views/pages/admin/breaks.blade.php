@@ -273,14 +273,8 @@ new #[Title('Pause del trimestre')] class extends Component {
 }; ?>
 
 <div class="mx-auto w-full max-w-5xl space-y-8">
-    <header class="space-y-1">
-        <a href="{{ route('admin.terms') }}" wire:navigate class="text-sm font-medium text-sky-600 hover:underline dark:text-sky-400">← Trimestri</a>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Pause · {{ $term->name }}</h1>
-        <p class="text-zinc-500 dark:text-zinc-400">
-            {{ $term->starts_on->locale('it')->isoFormat('D MMM') }} → {{ $term->ends_on->locale('it')->isoFormat('D MMM YYYY') }}.
-            Il numero del turno si calcola da solo in base all'orario.
-        </p>
-    </header>
+    <x-page-header :back="route('admin.terms')" back-label="Trimestri" :title="'Pause · '.$term->name"
+        :description="$term->starts_on->locale('it')->isoFormat('D MMM').' → '.$term->ends_on->locale('it')->isoFormat('D MMM YYYY').'. Il numero del turno si calcola da solo in base all\'orario.'" />
 
     {{-- Classe --}}
     <div class="inline-flex rounded-full bg-zinc-100 p-1 dark:bg-zinc-800">
@@ -305,12 +299,12 @@ new #[Title('Pause del trimestre')] class extends Component {
     <section class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Settimana tipo</h2>
+                <h2 class="font-display text-lg font-extrabold text-white uppercase">Settimana tipo</h2>
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla, oppure uno spazio vuoto per aggiungerne una alla {{ $classe }} in quel giorno e a quell'ora.</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
-                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-sky-500"></span> 4B</span>
-                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-violet-500"></span> IFTS</span>
+                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-chart-4b"></span> 4B</span>
+                <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-chart-ifts"></span> IFTS</span>
             </div>
         </div>
 
@@ -363,8 +357,8 @@ new #[Title('Pause del trimestre')] class extends Component {
                                         style="top: {{ ($item['start'] - $cal['from']) * $pxPerMinute }}px; height: {{ max(($item['end'] - $item['start']) * $pxPerMinute, 22) }}px; left: calc({{ $lane * 50 }}% + 3px); width: calc(50% - 6px)"
                                         @class([
                                             'absolute overflow-hidden rounded-lg px-1.5 text-left text-[11px] leading-tight font-medium text-white shadow-sm transition hover:z-10 hover:scale-[1.03]',
-                                            'bg-sky-500' => $b->classe === '4B',
-                                            'bg-violet-500' => $b->classe !== '4B',
+                                            'bg-chart-4b' => $b->classe === '4B',
+                                            'bg-chart-ifts' => $b->classe !== '4B',
                                             'opacity-40' => ! $isSelectedClasse,
                                             'ring-2 ring-offset-1 ring-zinc-900 dark:ring-white dark:ring-offset-zinc-900' => $editingId === $b->id,
                                         ])>
@@ -388,13 +382,13 @@ new #[Title('Pause del trimestre')] class extends Component {
                     @forelse ($this->breaksByDay->get($wd, collect()) as $break)
                         <div wire:key="b-{{ $break->id }}" @class([
                             'group rounded-2xl px-3 py-2 ring-1 transition',
-                            'bg-sky-50 ring-sky-300 dark:bg-sky-500/10 dark:ring-sky-500/40' => $editingId === $break->id,
+                            'bg-lime/10 ring-lime/40' => $editingId === $break->id,
                             'bg-zinc-50 ring-zinc-200 dark:bg-zinc-800/60 dark:ring-zinc-700' => $editingId !== $break->id,
                         ])>
                             <p class="text-xs text-zinc-500 dark:text-zinc-400">{{ $break->position }}ª pausa</p>
                             <p class="font-mono text-sm font-medium whitespace-nowrap text-zinc-900 dark:text-white">{{ $break->timeRange() }}</p>
                             <div class="mt-1 flex gap-3 text-xs">
-                                <button type="button" wire:click="edit({{ $break->id }})" class="text-sky-600 hover:underline dark:text-sky-400">Modifica</button>
+                                <button type="button" wire:click="edit({{ $break->id }})" class="text-lime hover:underline text-lime">Modifica</button>
                                 <button type="button" wire:click="delete({{ $break->id }})" wire:confirm="Eliminare la pausa {{ $break->timeRange() }} di {{ $label }}?" class="text-red-600 hover:underline dark:text-red-400">Elimina</button>
                             </div>
                         </div>
@@ -409,7 +403,7 @@ new #[Title('Pause del trimestre')] class extends Component {
     <div class="grid gap-4 lg:grid-cols-3">
         {{-- Aggiungi / modifica --}}
         <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-            <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
+            <h2 class="mb-4 font-display text-lg font-extrabold text-white uppercase">
                 {{ $editingId ? 'Modifica pausa' : 'Aggiungi una pausa ('.$classe.')' }}
             </h2>
             <form id="form-pausa" wire:submit="save" class="space-y-4">
@@ -442,7 +436,7 @@ new #[Title('Pause del trimestre')] class extends Component {
 
         {{-- Copia da un altro trimestre --}}
         <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-            <h2 class="mb-1 text-lg font-semibold text-zinc-900 dark:text-white">Copia orario</h2>
+            <h2 class="mb-1 font-display text-lg font-extrabold text-white uppercase">Copia orario</h2>
             <p class="mb-4 text-sm text-zinc-500 dark:text-zinc-400">Parti dall'orario di un altro trimestre e poi cambia solo quello che serve.</p>
             <form wire:submit="copyFrom" class="space-y-3">
                 <flux:select wire:model="copyFromTermId" placeholder="Scegli il trimestre">

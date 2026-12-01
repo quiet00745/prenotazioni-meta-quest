@@ -23,7 +23,7 @@ Le esigenze NON vanno inventate: le raccolgono gli autori con interviste (compag
 - Obbligatorie: ultima versione di Laravel e ultima versione di Tailwind CSS.
 - Database: **SQLite** (deciso dagli autori il 30/11).
 - Ambiente di sviluppo: **WSL** (deciso dagli autori il 30/11). Ubuntu 26.04 su WSL 2 con PHP 8.5.4, Composer 2.9.5, Node 24.22.3 LTS (da NodeSource), npm 11.19.1, SQLite 3.46.1, git 2.53.0.
-- Repository di lavoro: `~/prenotazioni-meta-quest` dentro Ubuntu (la vecchia copia in Windows non si usa più). Il push da WSL usa il Git Credential Manager di Windows (`credential.helper` globale in Ubuntu).
+- Repository GitHub: `quiet00745/quest` (rinominato da prenotazioni-meta-quest il 01/12, come chiede la consegna). Cartella di lavoro: `~/prenotazioni-meta-quest` dentro Ubuntu (la vecchia copia in Windows non si usa più). Il push da WSL usa il Git Credential Manager di Windows (`credential.helper` globale in Ubuntu).
 - Base del progetto: **starter kit Livewire** (deciso dagli autori il 30/11): Laravel 13.44.1, Livewire 4, Flux UI 2 (componenti grafici), Tailwind CSS 4.3.5, Vite+ per compilare gli asset. Login, registrazione e profilo sono già forniti dallo starter kit.
 - Laravel Boost 2.10 (dev): linee guida Laravel in fondo a questo file (blocco laravel-boost-guidelines), skill in .claude/ e server MCP in .mcp.json (questi due restano locali, esclusi dal .gitignore dello starter kit). CLAUDE.md invece NON va mai nel .gitignore: la riga /CLAUDE.md dello starter kit è stata tolta il 30/11.
 - Altre librerie scelte dagli autori: Laravel Socialite ("Accedi con Google"), @google/model-viewer (modelli 3D dei visori, caricato solo nelle pagine che lo usano). Per nuove librerie Claude propone alternative con pro e contro, la scelta è degli autori.
@@ -60,7 +60,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 
 | Tabella | Campi principali | Note |
 |---|---|---|
-| users | name, email, google_id, classe (`4B`/`IFTS`), role (`studente`/`subadmin`/`admin`), status (`in_attesa`/`approvato`/`rifiutato`), permissions (JSON), blocked_at | password solo per gli utenti di prova del seeder |
+| users | name, email, google_id, classe (`4B`/`IFTS`), role (`studente`/`subadmin`/`admin`), status (`approvato` per tutti dal 01/12), permissions (JSON), blocked_at | password solo per gli utenti di prova del seeder |
 | headsets | name, available, note | i 5 visori |
 | terms | name, starts_on, ends_on | i 3 trimestri |
 | breaks | term_id, classe, weekday, position (n° del turno), starts_at, ends_at | pause che si ripetono ogni settimana |
@@ -71,7 +71,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 
 - Permessi dei subadmin: lista JSON in `users.permissions`, scelti dal prof.
 - Classi: colonna di testo (`4B`, `IFTS`), niente tabella a parte.
-- Login: "Accedi con Google" (solo @donboscosandona.it) → richiesta di accesso "in_attesa" che il prof accetta o rifiuta (deciso il 30/11, sostituisce l'elenco di email autorizzate). Le email in `QUEST_ADMIN_EMAILS` (.env) entrano subito come admin. Email + password solo per gli utenti di prova; registrazione libera disattivata.
+- Login: "Accedi con Google" (solo @donboscosandona.it, compare solo se nel .env ci sono le chiavi Google) oppure Registrati con email della scuola + classe. **Nessuna approvazione del prof** (decisa il 30/11, tolta dagli autori il 01/12): si entra subito; chi entra con Google la prima volta sceglie solo la classe. Le email in `QUEST_ADMIN_EMAILS` (.env) entrano come admin.
 - Le chiavi Google (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) vanno SOLO nel `.env`, mai nel repository.
 - Anche il prof (admin) può prenotare e chiedere prestiti; solo il prof può sbloccare un allievo (svuota `blocked_at`).
 - Regole di prenotazione e prestito: vedi ANALISI.md (R11–R15, R23–R30).

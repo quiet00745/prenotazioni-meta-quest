@@ -110,11 +110,7 @@ new #[Title('Visori')] class extends Component {
 }; ?>
 
 <div class="mx-auto w-full max-w-4xl space-y-8">
-    <header class="space-y-1">
-        <p class="text-sm font-medium tracking-wide text-sky-400 uppercase">Amministrazione</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Visori</h1>
-        <p class="text-zinc-400">Se un visore è guasto o scarico segnalo qui: non sarà più prenotabile e chi l'aveva prenotato riceve un avviso.</p>
-    </header>
+    <x-page-header eyebrow="Amministrazione" title="Visori" description="Se un visore è guasto o scarico segnalalo qui: non sarà più prenotabile e chi l'aveva prenotato riceve un avviso." />
 
     <div class="grid gap-4 md:grid-cols-2">
         {{-- Funzione 9: da caricare e igienizzare dopo l'uso --}}
@@ -173,7 +169,7 @@ new #[Title('Visori')] class extends Component {
                         </p>
                         <p class="text-sm text-zinc-400">{{ $headset->modelName() }} · {{ $headset->name }}</p>
                         @if ($headset->available)
-                            <p class="mt-1 text-sm text-emerald-300">Disponibile · {{ $headset->future_bookings_count }} prenotazioni in programma</p>
+                            <p class="mt-1 text-sm text-lime">Disponibile · {{ $headset->future_bookings_count }} prenotazioni in programma</p>
                         @else
                             <p class="mt-1 text-sm font-medium text-red-300">Non disponibile{{ $headset->note ? ': '.$headset->note : '' }}</p>
                         @endif
@@ -182,7 +178,7 @@ new #[Title('Visori')] class extends Component {
 
                 @if ($headset->available)
                     <div class="flex flex-col gap-2 sm:flex-row">
-                        <input type="text" wire:model="notes.{{ $headset->id }}" placeholder="Motivo (es. batteria scarica)" class="min-w-0 flex-1 rounded-full border-0 bg-white/5 px-4 py-2 text-sm text-white ring-1 ring-white/10 placeholder:text-zinc-500 focus:ring-sky-500">
+                        <input type="text" wire:model="notes.{{ $headset->id }}" placeholder="Motivo (es. batteria scarica)" class="min-w-0 flex-1 rounded-full border-0 bg-white/5 px-4 py-2 text-sm text-white ring-1 ring-white/10 placeholder:text-zinc-500 focus:ring-lime">
                         <flux:button size="sm" variant="danger" wire:click="markUnavailable({{ $headset->id }})"
                             wire:confirm="Segnare {{ $headset->label() }} come non disponibile? Le sue prenotazioni future saranno annullate.">
                             Non disponibile

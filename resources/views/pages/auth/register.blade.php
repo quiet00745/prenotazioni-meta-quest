@@ -1,8 +1,8 @@
 <x-layouts::auth title="Registrati">
     {{-- Registrazione con email della scuola, password e classe.
-         Dopo la registrazione l'account è "in attesa": il prof lo deve accettare (vedi CreateNewUser). --}}
+         Dopo la registrazione si entra subito nell'app, senza approvazione del prof (vedi CreateNewUser). --}}
     <div class="flex flex-col gap-6">
-        <x-auth-header title="Registrati" description="Usa la tua email della scuola e scegli la tua classe. Il prof accetterà la richiesta." />
+        <x-auth-header title="Registrati" description="Usa la tua email della scuola e scegli la tua classe: poi prenoti subito." />
 
         <x-auth-session-status class="text-center" :status="session('status')" />
 

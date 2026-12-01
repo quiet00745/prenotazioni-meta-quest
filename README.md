@@ -8,8 +8,8 @@ Progetto di **Vasile Negru** e **Filippo Marcon**, corso 9dreams, Don Bosco San 
 
 | Chi | Cosa |
 |---|---|
-| Allievi (4B e IFTS) | Entrano con Google o si registrano con l'email della scuola scegliendo la classe, poi il prof li accetta · prenotano un visore per una pausa (anche al volo dalla dashboard) · chiedono un prestito a casa per una sera · propongono e votano nuove app · segnalano un problema su un visore |
-| Prof (admin) | Accetta, rifiuta o elimina gli utenti · nomina dei subadmin scegliendo i loro permessi · gestisce trimestri, orari delle pause e giorni di chiusura · pubblica un avviso per tutti · approva i prestiti, segna le riconsegne e sblocca chi è in ritardo · segna i visori guasti e quelli caricati e puliti · vede statistiche ed esporta prenotazioni e prestiti |
+| Allievi (4B e IFTS) | Entrano con Google o si registrano con l'email della scuola scegliendo la classe ed entrano subito · prenotano un visore per una pausa (anche al volo dalla dashboard) · chiedono un prestito a casa per una sera · propongono e votano nuove app · segnalano un problema su un visore |
+| Prof (admin) | Elimina i profili degli utenti · nomina dei subadmin scegliendo i loro permessi · gestisce trimestri, orari delle pause e giorni di chiusura · pubblica un avviso per tutti · approva i prestiti, segna le riconsegne e sblocca chi è in ritardo · segna i visori guasti e quelli caricati e puliti · vede statistiche ed esporta prenotazioni e prestiti |
 | In aula | La pagina pubblica **/adesso** (senza login e senza nomi) mostra in tempo reale i visori liberi e occupati, da proiettare sulla lavagna |
 
 Le regole di prenotazione (visore già occupato anche da una pausa sovrapposta dell'altra classe, una prenotazione attiva alla volta, turno successivo saltato, limite di 30 minuti, prestito max 1 a settimana, blocco per ritardo…) sono spiegate in [ANALISI.md](ANALISI.md), dove ogni requisito è collegato alla sua esigenza.
@@ -43,8 +43,8 @@ sudo apt install -y nodejs
 
 ```bash
 # 1. Scaricare il progetto
-git clone https://github.com/quiet00745/prenotazioni-meta-quest.git
-cd prenotazioni-meta-quest
+git clone https://github.com/quiet00745/quest.git
+cd quest
 
 # 2. Librerie PHP e JavaScript
 composer install
@@ -80,12 +80,13 @@ Per ripartire da dati di prova puliti: `php artisan migrate:fresh --seed`.
 |---|---|---|
 | `/` | Home con i visori 3D | tutti |
 | `/adesso` | Stato dei visori in tempo reale, da proiettare | tutti, senza login |
-| `/dashboard` | Riepilogo, prenota al volo, avvisi, conto alla rovescia | utenti accettati |
-| `/prenota`, `/prestito`, `/proposte`, `/segnala` | Prenotazioni, prestito a casa, proposte di app, segnalazioni | utenti accettati |
+| `/dashboard` | Riepilogo, prenota al volo, avvisi, conto alla rovescia | utenti registrati |
+| `/prenota`, `/prestito`, `/proposte`, `/segnala` | Prenotazioni, prestito a casa, proposte di app, segnalazioni | utenti registrati |
 | `/admin/utenti`, `/admin/visori`, `/admin/prestiti` | Gestione di utenti, visori (con scheda e storico) e prestiti | prof e subadmin con permesso |
 | `/admin/trimestri`, `/admin/avvisi` | Orari delle pause per trimestre, avvisi e giorni di chiusura | prof e subadmin con permesso |
 | `/admin/statistiche` | Statistiche ed esportazione CSV / stampa | prof e subadmin con permesso |
 | `/slide` | Le slide della presentazione | tutti |
+| `/copione` | Il testo della presentazione diviso tra Vasile e Filippo (anche in copione.pdf) | tutti |
 
 ### Installarla come app
 
@@ -105,7 +106,6 @@ Nella pagina di accesso aprire **"Accesso con account di prova"**. La password d
 | `andrea@quest.test` | Studente IFTS | Vede solo i giorni dell'IFTS (lunedì–mercoledì) |
 | `chiara@quest.test` | Studente IFTS | Ha un prestito a casa in attesa di approvazione |
 | `davide@quest.test` | Studente IFTS | Bloccato: non ha riportato un visore (il prof lo può sbloccare) |
-| `nuovo@quest.test` | Richiesta in attesa | Vede la pagina "Richiesta inviata" finché il prof non lo accetta |
 
 ## Accedi con Google (facoltativo)
 
@@ -122,7 +122,7 @@ Senza queste chiavi l'app funziona con gli utenti di prova; il pulsante "Accedi 
    QUEST_ADMIN_EMAILS=email-del-prof@donboscosandona.it
    ```
 
-Solo gli account `@donboscosandona.it` possono chiedere l'accesso. Le email in `QUEST_ADMIN_EMAILS` entrano subito come admin, così il prof può accettare le prime richieste.
+Solo gli account `@donboscosandona.it` possono entrare: al primo accesso l'allievo sceglie la classe e usa subito l'app. Le email in `QUEST_ADMIN_EMAILS` entrano subito come admin.
 
 ## Test
 

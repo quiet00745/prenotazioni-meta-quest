@@ -33,28 +33,6 @@ class AdminUsersTest extends TestCase
         $this->actingAs($this->prof())->get(route('admin.users'))->assertOk();
     }
 
-    public function test_il_prof_accetta_una_richiesta_correggendo_la_classe(): void
-    {
-        $request = User::factory()->pending()->create(['classe' => '4B']);
-
-        Livewire::actingAs($this->prof())->test('pages::admin.users')
-            ->set("classi.{$request->id}", 'IFTS')
-            ->call('accept', $request->id);
-
-        $request->refresh();
-        $this->assertSame('approvato', $request->status);
-        $this->assertSame('IFTS', $request->classe);
-    }
-
-    public function test_il_prof_rifiuta_una_richiesta(): void
-    {
-        $request = User::factory()->pending()->create(['classe' => '4B']);
-
-        Livewire::actingAs($this->prof())->test('pages::admin.users')->call('reject', $request->id);
-
-        $this->assertSame('rifiutato', $request->fresh()->status);
-    }
-
     public function test_il_prof_rende_subadmin_un_allievo_con_i_permessi_scelti(): void
     {
         $student = User::factory()->create(['classe' => '4B']);
