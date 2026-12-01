@@ -304,7 +304,7 @@ new #[Title('Prenota un visore')] class extends Component {
                                 <x-headset-number :headset="$headset" />
                                 <span class="flex min-w-0 flex-col">
                                     <span class="text-sm font-semibold text-zinc-900 dark:text-white">{{ $headset->label() }}</span>
-                                    <span class="truncate text-[11px] text-zinc-500 dark:text-zinc-400">{{ $headset->modelName() }}</span>
+                                    <span class="truncate text-[11px] text-zinc-500 dark:text-zinc-400">{{ str_replace('Meta ', '', $headset->modelName()) }}</span>
                                     <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Libero · Prenota</span>
                                 </span>
                             </button>
@@ -317,7 +317,7 @@ new #[Title('Prenota un visore')] class extends Component {
                                 <x-headset-number :headset="$headset" :class="$status !== 'mine' ? 'opacity-50' : ''" />
                                 <span class="flex min-w-0 flex-col">
                                     <span @class(['text-sm font-semibold', 'text-zinc-500 dark:text-zinc-400' => $status !== 'mine'])>{{ $headset->label() }}</span>
-                                    <span @class(['truncate text-[11px]', 'text-white/80' => $status === 'mine'])>{{ $headset->modelName() }}</span>
+                                    <span @class(['truncate text-[11px]', 'text-white/80' => $status === 'mine'])>{{ str_replace('Meta ', '', $headset->modelName()) }}</span>
                                     <span class="text-xs font-medium">
                                         {{ match ($status) {
                                             'mine' => 'Tuo',
