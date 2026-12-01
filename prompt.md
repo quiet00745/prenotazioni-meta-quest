@@ -653,3 +653,34 @@ Sì, aggiorna
 Sì, unisci
 
 ---
+
+## 2026-12-01 12:36 — Claude Code
+
+nella sezione adesso (da proiettare) per ciascun visore fai apparire il modello in 3d in base al modello
+
+---
+
+## 2026-12-01 12:41 — Claude Code
+
+Riprova
+I hit my usage limit while you were working, but it has reset now. Please continue from where you left off.
+
+---
+
+## 2026-12-01 12:45 — Claude Code
+
+ingrandiscili
+
+---
+
+## 2026-12-01 12:48 — Claude Code
+
+il modello 3d viene ritagliato però, non voglio che sia ritagliato, voglio che se lo muovo si veda tutto non tagliato
+
+---
+
+## 2026-12-01 12:50 — Claude Code
+
+Sì, unisci
+
+---
