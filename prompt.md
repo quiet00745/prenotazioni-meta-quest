@@ -647,3 +647,9 @@ Sì, unisci
 Sì, aggiorna
 
 ---
+
+## 2026-12-01 11:27 — Claude Code
+
+Sì, unisci
+
+---
