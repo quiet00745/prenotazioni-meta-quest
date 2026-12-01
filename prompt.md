@@ -515,6 +515,38 @@ Sì, unisci e vai
 
 ---
 
+## 2026-12-01 09:32 — Claude Code (risposte alle domande di Claude)
+
+Con cosa facciamo le slide? Alla fine serve slide.pdf nel repository. → Pagina HTML nel progetto (Recommended)
+Quale scaletta (circa 10 minuti, stile 'vendita')? → 8 slide: problema → demo (Recommended)
+Come vi dividete la parola? (lo scrivo nelle note di ogni slide) → Alternati a metà (Recommended)
+
+---
+
+## 2026-12-01 09:32 — Claude Code
+
+hai aggiornato la cartella con le modifiche di ieri sera?
+
+---
+
+## 2026-12-01 09:32 — Claude Code
+
+del visore 3d che ruota scorrendo la pagina?
+
+---
+
+## 2026-12-01 09:41 — Claude Code
+
+ok, cosa si puo mettere nella dashboard
+
+---
+
+## 2026-12-01 09:42 — Claude Code (risposte alle domande di Claude)
+
+Cosa aggiungiamo alla dashboard? (la dashboard ha già: prossima prenotazione, anello visori liberi, visori nella prossima pausa, prestito, proposte top, cose da fare per il prof) → Prenota al volo (Recommended),Avvisi per te (Recommended),Conto alla rovescia,Statistiche per il prof
+
+---
+
 ## 2026-12-01 09:47 — Claude Code
 
 aggiungi il callendario modificabile per ogni trimestre, esempio: il primo trimestre deve esserci il callendario per settimana in modo da poter modificare gli orari, perche tipo noi ifts siamo a scuola solo i primi 3 giorni mentre la 4b e qu il giovedi ed il venerdi

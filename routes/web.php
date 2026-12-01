@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
+// Slide della presentazione (pubbliche: si aprono dal tablet senza login).
+Route::view('slide', 'slide')->name('slide');
+
 // Accedi con Google (solo per chi non ha già fatto il login).
 Route::middleware('guest')->group(function () {
     Route::get('auth/google', [GoogleLoginController::class, 'redirect'])->name('google.redirect');
