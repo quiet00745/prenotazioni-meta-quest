@@ -5,7 +5,7 @@
     </head>
     <body class="min-h-screen bg-black text-white antialiased">
         {{-- Bagliore colorato fisso in alto, come nella home --}}
-        <div class="pointer-events-none fixed inset-x-0 -top-40 -z-0 mx-auto h-96 max-w-4xl rounded-full bg-gradient-to-r from-sky-500/15 via-indigo-500/15 to-fuchsia-500/15 blur-3xl"></div>
+        <div class="pointer-events-none fixed inset-x-0 -top-40 -z-0 mx-auto h-96 max-w-4xl rounded-full bg-gradient-to-r from-grape/20 via-grape/10 to-lime/10 blur-3xl"></div>
 
         <flux:sidebar sticky collapsible="mobile" class="border-e border-white/10 bg-zinc-950/70 backdrop-blur-xl">
             <flux:sidebar.header>

@@ -41,9 +41,9 @@
 
 @layer theme {
     .dark {
-        --color-accent: var(--color-sky-500);
-        --color-accent-content: var(--color-sky-400);
-        --color-accent-foreground: var(--color-white);
+        --color-accent: var(--color-lime);
+        --color-accent-content: var(--color-lime);
+        --color-accent-foreground: var(--color-black);
     }
 }
 
