@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Headset;
+use App\Models\HeadsetReport;
 use Flux\Flux;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
@@ -75,6 +76,37 @@ new #[Title('Visori')] class extends Component {
         $this->newNumber = Headset::nextNumber();
         Flux::toast(variant: 'success', text: 'Visore aggiunto.');
     }
+
+    /**
+     * Funzione 9: visori usati dopo l'ultima pulizia, da caricare e igienizzare.
+     */
+    #[Computed]
+    public function toCare(): Collection
+    {
+        return Headset::orderBy('number')->get()->filter(fn (Headset $h) => $h->needsCare())->values();
+    }
+
+    /**
+     * Funzione 8: segnalazioni ancora aperte.
+     */
+    #[Computed]
+    public function openReports(): Collection
+    {
+        return HeadsetReport::open()->with('headset', 'user')->latest()->get();
+    }
+
+    public function cared(int $id): void
+    {
+        $headset = Headset::findOrFail($id);
+        $headset->markCared();
+        Flux::toast(variant: 'success', text: "{$headset->label()} caricato e igienizzato.");
+    }
+
+    public function resolve(int $id): void
+    {
+        HeadsetReport::findOrFail($id)->update(['resolved_at' => now(), 'resolved_by' => auth()->id()]);
+        Flux::toast(variant: 'success', text: 'Segnalazione risolta.');
+    }
 }; ?>
 
 <div class="mx-auto w-full max-w-4xl space-y-8">
@@ -83,6 +115,47 @@ new #[Title('Visori')] class extends Component {
         <h1 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Visori</h1>
         <p class="text-zinc-400">Se un visore è guasto o scarico segnalo qui: non sarà più prenotabile e chi l'aveva prenotato riceve un avviso.</p>
     </header>
+
+    <div class="grid gap-4 md:grid-cols-2">
+        {{-- Funzione 9: da caricare e igienizzare dopo l'uso --}}
+        <section class="rounded-[1.75rem] bg-panel p-5 ring-1 ring-white/5">
+            <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
+                <flux:icon.bolt class="size-5 text-lime" /> Da caricare e pulire
+            </h2>
+            <div class="mt-3 space-y-2">
+                @forelse ($this->toCare as $headset)
+                    <div wire:key="care-{{ $headset->id }}" class="flex items-center justify-between gap-3 rounded-2xl bg-amber-500/10 px-4 py-2.5 ring-1 ring-amber-400/30">
+                        <span class="font-semibold text-white">{{ $headset->label() }}
+                            <span class="text-xs font-normal text-bone/60">usato {{ $headset->lastUsedAt()?->locale('it')->diffForHumans() }}</span>
+                        </span>
+                        <flux:button size="xs" variant="primary" wire:click="cared({{ $headset->id }})">Fatto</flux:button>
+                    </div>
+                @empty
+                    <p class="text-sm text-bone/50">Tutti carichi e puliti.</p>
+                @endforelse
+            </div>
+        </section>
+
+        {{-- Funzione 8: segnalazioni degli allievi --}}
+        <section class="rounded-[1.75rem] bg-panel p-5 ring-1 ring-white/5">
+            <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
+                <flux:icon.exclamation-triangle class="size-5 text-amber-300" /> Segnalazioni aperte
+            </h2>
+            <div class="mt-3 space-y-2">
+                @forelse ($this->openReports as $report)
+                    <div wire:key="rep-{{ $report->id }}" class="rounded-2xl bg-black/30 px-4 py-2.5 ring-1 ring-white/5">
+                        <p class="text-sm text-white"><span class="font-semibold">{{ $report->headset->label() }}:</span> "{{ $report->message }}"</p>
+                        <div class="mt-1 flex items-center justify-between text-xs text-bone/60">
+                            <span>{{ $report->user->name }} · {{ $report->created_at->locale('it')->diffForHumans() }}</span>
+                            <flux:button size="xs" variant="primary" wire:click="resolve({{ $report->id }})">Risolto</flux:button>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-sm text-bone/50">Nessuna segnalazione aperta.</p>
+                @endforelse
+            </div>
+        </section>
+    </div>
 
     <section class="grid gap-4 sm:grid-cols-2">
         @foreach ($this->headsets as $headset)
@@ -94,7 +167,10 @@ new #[Title('Visori')] class extends Component {
                 <div class="flex items-start gap-4">
                     <x-headset-number :headset="$headset" size="lg" />
                     <div class="min-w-0">
-                        <p class="text-lg font-semibold text-white">{{ $headset->label() }}</p>
+                        <p class="text-lg font-semibold text-white">
+                            {{ $headset->label() }}
+                            <a href="{{ route('admin.headsets.show', $headset) }}" wire:navigate class="ml-2 text-sm font-semibold text-lime hover:underline">Scheda e storico →</a>
+                        </p>
                         <p class="text-sm text-zinc-400">{{ $headset->modelName() }} · {{ $headset->name }}</p>
                         @if ($headset->available)
                             <p class="mt-1 text-sm text-emerald-300">Disponibile · {{ $headset->future_bookings_count }} prenotazioni in programma</p>

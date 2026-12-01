@@ -3,6 +3,7 @@
 use App\Models\AppProposal;
 use App\Models\Booking;
 use App\Models\Headset;
+use App\Models\HeadsetReport;
 use App\Models\Loan;
 use App\Models\SchoolBreak;
 use App\Models\Term;
@@ -152,6 +153,8 @@ new #[Title('Dashboard')] class extends Component {
         }
         if ($user->hasPermission('gestire_visori')) {
             $items[] = ['label' => 'Visori non disponibili', 'count' => Headset::where('available', false)->count(), 'route' => 'admin.headsets', 'tone' => 'zinc', 'icon' => 'wrench-screwdriver'];
+            $items[] = ['label' => 'Segnalazioni aperte', 'count' => HeadsetReport::open()->count(), 'route' => 'admin.headsets', 'tone' => 'amber', 'icon' => 'exclamation-triangle'];
+            $items[] = ['label' => 'Da caricare e pulire', 'count' => Headset::all()->filter(fn (Headset $h) => $h->needsCare())->count(), 'route' => 'admin.headsets', 'tone' => 'sky', 'icon' => 'bolt'];
         }
 
         return $items;
@@ -429,6 +432,7 @@ new #[Title('Dashboard')] class extends Component {
             ['Prenota un visore', 'bookings.index', 'calendar-days', 'bg-lime text-black hover:bg-white'],
             ['Prestito a casa', 'loans.index', 'home', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-lime/50'],
             ['Proponi un\'app', 'proposals.index', 'light-bulb', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-lime/50'],
+            ['Segnala un problema', 'reports.create', 'exclamation-triangle', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-amber-400/60'],
             $user->isAdmin() ? ['Utenti', 'admin.users', 'users', 'bg-grape text-white hover:bg-grape/80'] : null,
         ]) as [$actionLabel, $actionRoute, $actionIcon, $actionStyle])
             <a href="{{ route($actionRoute) }}" wire:navigate class="flex shrink-0 items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition hover:-translate-y-0.5 {{ $actionStyle }}">
