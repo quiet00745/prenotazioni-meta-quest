@@ -431,8 +431,9 @@ new #[Title('Dashboard')] class extends Component {
         </div>
     </div>
 
-    {{-- Azioni rapide: le pagine più usate a portata di pollice --}}
-    <nav class="flex gap-3 overflow-x-auto pb-1" aria-label="Azioni rapide">
+    {{-- Azioni rapide: le pagine più usate a portata di pollice.
+         Sul telefono scorrono di lato (senza barra visibile); da tablet in su vanno a capo, così si vedono tutte. --}}
+    <nav class="-mx-1 flex gap-3 overflow-x-auto px-1 pt-1 pb-1 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible" aria-label="Azioni rapide">
         @foreach (array_filter([
             ['Prenota un visore', 'bookings.index', 'calendar-days', 'bg-lime text-black hover:bg-white'],
             ['Prestito a casa', 'loans.index', 'home', 'bg-panel text-bone ring-1 ring-white/10 hover:ring-lime/50'],
