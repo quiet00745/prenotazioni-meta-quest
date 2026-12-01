@@ -678,3 +678,9 @@ ingrandiscili
 il modello 3d viene ritagliato però, non voglio che sia ritagliato, voglio che se lo muovo si veda tutto non tagliato
 
 ---
+
+## 2026-12-01 12:50 — Claude Code
+
+Sì, unisci
+
+---
