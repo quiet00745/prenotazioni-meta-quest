@@ -379,6 +379,12 @@ Sì, unisci e vai
 
 ---
 
+## 2026-11-30 13:10 — Claude Code
+
+tieni tutto salvato a casa continuiamo
+
+---
+
 ## 2026-11-30 19:07 — Claude Code
 
 [20:05, 30/11/2026] Fil: Aggiungere il calendario nei trimestri
@@ -494,5 +500,17 @@ lancia tutti i test migliora di molto il design della dashboard e anche aggiungi
 ## 2026-11-30 21:39 — Claude Code
 
 Si, unisci il branch e fai il push
+
+---
+
+## 2026-12-01 09:27 — Claude Code
+
+riprendiamo da dove ci siamo fermati ieri
+
+---
+
+## 2026-12-01 09:30 — Claude Code
+
+Sì, unisci e vai
 
 ---
