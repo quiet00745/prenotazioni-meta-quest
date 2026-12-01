@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GoogleLoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,14 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
 
     // Avvisi a tutti e giorni di chiusura (funzioni 16 e 17): chi gestisce gli orari.
     Route::livewire('admin/avvisi', 'pages::admin.notices')->middleware('can:gestire_orari')->name('admin.notices');
+
+    // Statistiche ed esportazione (funzioni 15 e 18): chi può vedere le prenotazioni di tutti.
+    Route::middleware('can:gestire_prenotazioni')->prefix('admin')->name('admin.')->group(function () {
+        Route::livewire('statistiche', 'pages::admin.stats')->name('stats');
+        Route::get('esporta/prenotazioni.csv', [ExportController::class, 'bookingsCsv'])->name('export.bookings');
+        Route::get('esporta/prestiti.csv', [ExportController::class, 'loansCsv'])->name('export.loans');
+        Route::get('esporta/stampa', [ExportController::class, 'print'])->name('export.print');
+    });
 
     // Segnala un problema su un visore: tutti gli utenti accettati.
     Route::livewire('segnala', 'pages::reports.create')->name('reports.create');

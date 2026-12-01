@@ -21,6 +21,9 @@
     --color-grape: #7c4dff;      /* secondo accento: fumetti, bordi, pannelli */
     --color-bone: #ececec;       /* testo chiaro, un po' caldo */
     --color-panel: #141418;      /* pannelli scuri arrotondati */
+    /* Grafici che confrontano le classi: colori verificati con il validatore (contrasto, daltonismo) sullo sfondo scuro. */
+    --color-chart-4b: #7a9a12;
+    --color-chart-ifts: #7c4dff;
 
     --color-zinc-50: #fafafa;
     --color-zinc-100: #f5f5f5;

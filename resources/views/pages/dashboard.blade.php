@@ -660,7 +660,7 @@ new #[Title('Dashboard')] class extends Component {
         @php
             $stats = $this->stats;
             $maxDay = max(1, collect($stats['days'])->max(fn ($d) => array_sum($d['counts'])));
-            $classColors = ['4B' => 'bg-lime', 'IFTS' => 'bg-grape'];
+            $classColors = ['4B' => 'bg-chart-4b', 'IFTS' => 'bg-chart-ifts'];
         @endphp
         <section class="{{ $card }}">
             <div class="flex flex-wrap items-end justify-between gap-2">
