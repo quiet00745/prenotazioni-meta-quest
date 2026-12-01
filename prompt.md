@@ -708,3 +708,9 @@ confronta i 3 file pdf che ti ho mandato a inizio proggetto e proponi altre idee
 confronta con il nostro sito/app e dicci se dobbiamo sistemare qualcosa
 
 ---
+
+## 2026-12-01 13:07 — Claude Code
+
+sistema il punto 2 ed il punto 3, nel punto 2 fa si che le chiavi si creino quando fanno la registrazione, nel punto 4 sistema il nome e basta, perche il prof ha gia la condivisione
+
+---
