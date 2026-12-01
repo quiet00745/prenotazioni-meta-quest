@@ -33,6 +33,7 @@
 | E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2 |
 | E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2 |
 | E18 | Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta | F1, F2 |
+| E19 | Le classi sono a scuola in giorni diversi (l'IFTS da lunedì a mercoledì, la 4B giovedì e venerdì) e il calendario delle pause di ogni trimestre deve rispecchiarlo ed essere facile da modificare | F1, F2 |
 
 ## 3. Decisioni prese dagli autori
 
@@ -92,3 +93,9 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R31 | Ogni visore ha un modello (Meta Quest 3 o Meta Quest 2), visibile nella griglia di prenotazione | E17 | S | campo headsets.model (quest3 / quest2); nomi "Quest 3 · 1-4" e "Quest 2" |
 | R32 | Home in stile pagina prodotto con il modello 3D del visore che si ruota col dito | E1, E16 | S | home (/): pagina prodotto con modelli 3D CC-BY (componente headset-viewer, model-viewer) |
 | R33 | Stesso stile (colori, caratteri, spaziature) in tutte le pagine dell'app | E1, E16 | M | tutte le pagine: sfondo nero, vetro, logo Quest, accento azzurro, font di sistema; login, app e admin con lo stesso stile; testi in italiano (lang/it.json) |
+| R34 | Ogni classe vede e prenota solo nei suoi giorni di scuola, ricavati dal calendario delle pause; il prestito si ritira solo in un giorno di scuola della propria classe | E19 | M | SchoolBreak::classHasSchool, pagina Prenota (giorni della classe), LoanService::request |
+| R35 | Nel calendario della settimana tipo di un trimestre si aggiunge una pausa toccando uno spazio vuoto: giorno e ora si compilano da soli | E5, E19 | S | Trimestri e orari → Pause, calendario "Settimana tipo" (prefillAt) |
+| R36 | Dalla dashboard si prenota con un tocco un visore libero della prossima pausa prenotabile | E4 | C | Dashboard → Visori nella prossima pausa prenotabile (quickBook) |
+| R37 | La dashboard mostra gli avvisi che riguardano l'utente: prenotazione annullata, prestito approvato o rifiutato, promemoria di riconsegna | E4, E11, E13 | C | Dashboard → Avvisi |
+| R38 | Sulla propria prenotazione c'è il conto alla rovescia all'inizio della pausa | E4 | C | Dashboard → La tua prossima prenotazione |
+| R39 | Il prof vede le statistiche della settimana: prenotazioni per giorno e classe, posti occupati, visore più usato | E8 | C | Dashboard → Questa settimana (solo admin) |

@@ -82,8 +82,8 @@ Nella pagina di accesso aprire **"Accesso con account di prova"**. La password d
 | `prof@quest.test` | Admin (prof) | Amministrazione: utenti, prestiti, visori, trimestri e orari |
 | `sara@quest.test` | Subadmin (4B) | Vede solo le pagine admin per cui ha il permesso |
 | `luca@quest.test` | Studente 4B | Ha già una prenotazione attiva: non può prenotarne un'altra |
-| `marco@quest.test` | Studente 4B | Può prenotare subito |
-| `andrea@quest.test` | Studente IFTS | Pause dell'IFTS, in parte sovrapposte a quelle della 4B |
+| `marco@quest.test` | Studente 4B | Può prenotare subito, nei giorni della 4B (giovedì e venerdì) |
+| `andrea@quest.test` | Studente IFTS | Vede solo i giorni dell'IFTS (lunedì–mercoledì) |
 | `chiara@quest.test` | Studente IFTS | Ha un prestito a casa in attesa di approvazione |
 | `davide@quest.test` | Studente IFTS | Bloccato: non ha riportato un visore (il prof lo può sbloccare) |
 | `nuovo@quest.test` | Richiesta in attesa | Vede la pagina "Richiesta inviata" finché il prof non lo accetta |

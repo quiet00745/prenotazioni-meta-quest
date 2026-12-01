@@ -39,7 +39,8 @@ new #[Title('Prenota un visore')] class extends Component {
     }
 
     /**
-     * I prossimi 6 giorni di scuola (da lunedì a venerdì, dentro un trimestre), a partire da oggi.
+     * I prossimi 6 giorni di scuola DELLA CLASSE scelta (es. IFTS lun–mer, 4B gio–ven), a partire da oggi.
+     * Un giorno è "di scuola" se nel calendario del trimestre la classe ha almeno una pausa.
      */
     #[Computed]
     public function days(): Collection
@@ -47,8 +48,8 @@ new #[Title('Prenota un visore')] class extends Component {
         $days = collect();
         $day = CarbonImmutable::today();
 
-        for ($i = 0; $i < 21 && $days->count() < 6; $i++, $day = $day->addDay()) {
-            if ($day->isWeekend() || ! Term::forDate($day)) {
+        for ($i = 0; $i < 28 && $days->count() < 6; $i++, $day = $day->addDay()) {
+            if (! SchoolBreak::classHasSchool($this->classe, $day)) {
                 continue;
             }
             $days->push([
@@ -139,6 +140,9 @@ new #[Title('Prenota un visore')] class extends Component {
         // Solo chi non ha una classe (il prof) può guardare le pause dell'altra classe.
         if ($this->user()->classe === null && in_array($classe, User::CLASSI, true)) {
             $this->classe = $classe;
+            // L'altra classe ha altri giorni di scuola: si riparte dal suo primo giorno.
+            unset($this->days);
+            $this->date = $this->days->first()['date'] ?? $this->date;
         }
     }
 

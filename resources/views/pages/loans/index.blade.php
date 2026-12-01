@@ -43,8 +43,14 @@ new #[Title('Prestito a casa')] class extends Component {
         $days = collect();
         $day = CarbonImmutable::today();
 
-        for ($i = 0; $i < 14 && $days->count() < 5; $i++, $day = $day->addDay()) {
+        $classe = $this->user()->classe;   // il prof non ha classe: per lui vanno bene tutti i giorni feriali
+
+        for ($i = 0; $i < 21 && $days->count() < 5; $i++, $day = $day->addDay()) {
             if ($day->isWeekend() || $service->pickupAt($day)->isPast()) {
+                continue;
+            }
+            // Si ritira a fine lezioni: solo nei giorni in cui la propria classe è a scuola.
+            if ($classe !== null && ! \App\Models\SchoolBreak::classHasSchool($classe, $day)) {
                 continue;
             }
             $days->push([

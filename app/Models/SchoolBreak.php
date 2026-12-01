@@ -49,6 +49,25 @@ class SchoolBreak extends Model
     }
 
     /**
+     * La classe è a scuola quel giorno? Sì se, nel trimestre di quella data, ha almeno una pausa
+     * in quel giorno della settimana (es. IFTS lunedì–mercoledì, 4B giovedì–venerdì).
+     * I giorni di scuola quindi si decidono dal calendario delle pause, senza un'impostazione a parte.
+     */
+    public static function classHasSchool(string $classe, CarbonInterface $date): bool
+    {
+        if ($date->isWeekend()) {
+            return false;
+        }
+
+        $term = Term::forDate($date);
+
+        return $term !== null && static::where('term_id', $term->id)
+            ->where('classe', $classe)
+            ->where('weekday', $date->dayOfWeekIso)
+            ->exists();
+    }
+
+    /**
      * Data e ora di inizio di questa pausa in un giorno preciso.
      */
     public function startsOn(CarbonInterface|string $date): CarbonInterface
