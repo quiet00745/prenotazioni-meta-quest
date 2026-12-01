@@ -641,3 +641,9 @@ Qualità e accessibilità
 Sì, unisci
 
 ---
+
+## 2026-12-01 10:56 — Claude Code
+
+Sì, aggiorna
+
+---
