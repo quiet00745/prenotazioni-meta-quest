@@ -56,9 +56,9 @@
     {{-- 1 · Titolo — Vasile --}}
     <section class="slide">
         <div class="pointer-events-none absolute inset-0">
-            <div class="aurora-blob absolute -left-[10%] top-[10%] h-[70%] w-[55%] rounded-full bg-sky-500/25 blur-[120px]"></div>
-            <div class="aurora-blob aurora-delay-1 absolute right-[-5%] top-[-10%] h-[70%] w-[50%] rounded-full bg-fuchsia-500/20 blur-[120px]"></div>
-            <div class="aurora-blob aurora-delay-2 absolute bottom-[-20%] left-[30%] h-[60%] w-[50%] rounded-full bg-indigo-500/25 blur-[120px]"></div>
+            <div class="aurora-blob absolute -left-[10%] top-[10%] h-[70%] w-[55%] rounded-full bg-grape/50 blur-[120px]"></div>
+            <div class="aurora-blob aurora-delay-1 absolute right-[-5%] top-[-10%] h-[70%] w-[50%] rounded-full bg-orange-500/20 blur-[120px]"></div>
+            <div class="aurora-blob aurora-delay-2 absolute bottom-[-20%] left-[30%] h-[60%] w-[50%] rounded-full bg-sky-500/20 blur-[120px]"></div>
         </div>
         <div class="relative grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
             <div>
@@ -66,8 +66,9 @@
                     <x-app-logo-icon class="size-14" />
                     <img src="{{ asset('images/logo-donbosco-sandona.png') }}" alt="Don Bosco San Donà" class="h-12 w-auto opacity-90">
                 </div>
-                <h1 class="text-[clamp(3rem,7.5vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.035em]">
-                    Quest<br><span class="text-aurora">La pausa, in un altro mondo.</span>
+                <h1 class="font-display text-[clamp(3.4rem,9vw,9rem)] leading-[0.9] font-black tracking-tight uppercase">
+                    <span class="block font-marker text-[clamp(1.6rem,2.8vw,2.8rem)] font-normal text-lime normal-case">la pausa, in un altro mondo</span>
+                    Quest
                 </h1>
                 <p class="mt-8 text-[clamp(1.1rem,1.6vw,1.6rem)] text-[#8E8E93]">Vasile Negru e Filippo Marcon<br>Corso 9dreams, Don Bosco San Donà</p>
             </div>
@@ -82,8 +83,8 @@
 
     {{-- 2 · Il problema — Vasile --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-red-300">Il problema</p>
-        <h2 class="max-w-[16ch] text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[1] tracking-[-0.03em]">
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Il problema</p>
+        <h2 class="max-w-[16ch] font-display text-[clamp(2.4rem,5.4vw,5.4rem)] leading-[1] font-extrabold tracking-tight">
             {{ $headsets }} visori. 2 classi. Pochi minuti di pausa.
         </h2>
         <ul class="mt-12 grid max-w-5xl gap-x-12 gap-y-5 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#C7C7CC] md:grid-cols-2">
@@ -97,16 +98,16 @@
 
     {{-- 3 · Chi abbiamo ascoltato — Vasile --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-sky-300">Le esigenze</p>
-        <h2 class="max-w-[18ch] text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Siamo partiti da chi i visori li usa.</h2>
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Le esigenze</p>
+        <h2 class="max-w-[18ch] text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Siamo partiti da chi i visori li usa.</h2>
         <div class="mt-12 grid max-w-6xl gap-10 md:grid-cols-[1fr_1.3fr]">
             <div class="space-y-4 text-[clamp(1.05rem,1.5vw,1.5rem)] text-[#C7C7CC]">
                 <p><span class="text-[#F5F5F7]">Noi due</span>, utilizzatori dei visori: esigenze raccolte e scritte.</p>
                 <p><span class="text-[#F5F5F7]">Compagni e docenti</span>: contattati, non hanno risposto. Lo abbiamo scritto in ANALISI.md.</p>
             </div>
             <div class="flex items-end gap-10">
-                <div><p class="text-[clamp(3rem,7vw,7rem)] font-semibold leading-none tracking-tight">18</p><p class="mt-2 text-[#8E8E93]">esigenze</p></div>
-                <div><p class="text-[clamp(3rem,7vw,7rem)] font-semibold leading-none tracking-tight">33</p><p class="mt-2 text-[#8E8E93]">requisiti</p></div>
+                <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-lime">19</p><p class="mt-2 text-[#8E8E93]">esigenze</p></div>
+                <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-white">39</p><p class="mt-2 text-[#8E8E93]">requisiti</p></div>
                 <p class="max-w-[22ch] pb-3 text-[clamp(1rem,1.3vw,1.3rem)] text-[#C7C7CC]">Ogni requisito è collegato alla sua esigenza e a dove si trova nell'app. Tutti realizzati.</p>
             </div>
         </div>
@@ -115,8 +116,8 @@
 
     {{-- 4 · La soluzione — Vasile --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-sky-300">La soluzione</p>
-        <h2 class="max-w-[18ch] text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Quest: tutto quello che serve, dal telefono.</h2>
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">La soluzione</p>
+        <h2 class="max-w-[18ch] text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Quest: tutto quello che serve, dal telefono.</h2>
         <dl class="mt-12 grid max-w-6xl gap-x-14 gap-y-9 text-[clamp(1.05rem,1.5vw,1.5rem)] md:grid-cols-2">
             <div><dt class="font-semibold text-[#F5F5F7]">Prenota una pausa</dt><dd class="mt-1 text-[#8E8E93]">Giorno, pausa, visore libero: tre tocchi.</dd></div>
             <div><dt class="font-semibold text-[#F5F5F7]">Portalo a casa</dt><dd class="mt-1 text-[#8E8E93]">Una sera a settimana, con l'ok del prof.</dd></div>
@@ -128,34 +129,34 @@
 
     {{-- 5 · Punti di forza — Filippo --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-fuchsia-300">Perché funziona</p>
-        <h2 class="max-w-[20ch] text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Le regole le controlla l'app, non le discussioni.</h2>
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Perché funziona</p>
+        <h2 class="max-w-[20ch] text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Le regole le controlla l'app, non le discussioni.</h2>
         <div class="mt-12 grid max-w-6xl gap-x-14 gap-y-6 text-[clamp(1rem,1.45vw,1.45rem)] text-[#C7C7CC] md:grid-cols-2">
-            <p>Un visore non va a due persone, nemmeno se le pause di 4B e IFTS si sovrappongono.</p>
+            <p>Ogni classe vede solo i suoi giorni di scuola: l'IFTS da lunedì a mercoledì, la 4B giovedì e venerdì.</p>
             <p>Una prenotazione attiva alla volta, e dopo la pausa si salta un turno: tocca a tutti.</p>
             <p>Si prenota e si annulla fino a 30 minuti prima. Le pause passate sono chiuse.</p>
             <p>Chi non riporta il visore viene bloccato in automatico; solo il prof lo sblocca.</p>
             <p>Si entra solo con l'account della scuola, e il prof accetta ogni richiesta.</p>
-            <p><span class="text-[#F5F5F7]">95 test automatici</span> provano ogni regola e ogni caso limite.</p>
+            <p><span class="text-lime">106 test automatici</span> provano ogni regola e ogni caso limite.</p>
         </div>
         <aside class="notes"><b>Filippo.</b> Insistete sui casi limite: il prof li valuta. Se chiedono dove sono le regole: app/Services/BookingService.php e LoanService.php, ogni regola è un controllo con il suo messaggio in italiano.</aside>
     </section>
 
     {{-- 6 · Demo — Filippo --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-emerald-300">Demo</p>
-        <h2 class="text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Proviamola.</h2>
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Demo</p>
+        <h2 class="text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Proviamola.</h2>
         <ol class="mt-10 max-w-5xl space-y-4 text-[clamp(1.05rem,1.55vw,1.55rem)] text-[#C7C7CC]">
             @foreach ([
                 "La home: il visore 3D che gira scorrendo, {$available} visori su {$headsets} disponibili ora.",
                 'Il prof accetta una richiesta di accesso e sceglie la classe.',
                 'Luca prova a prenotare un secondo visore: l\'app glielo impedisce.',
-                'Marco prenota in tre tocchi, anche dal telefono.',
+                'Marco prenota al volo dalla dashboard, anche dal telefono.',
                 'Il prof segna un visore guasto: chi l\'aveva prenotato vede l\'avviso.',
                 'Davide è bloccato per un prestito in ritardo: il prof lo sblocca.',
             ] as $i => $step)
                 <li class="flex gap-5">
-                    <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-sky-400 to-indigo-500 text-base font-bold text-white">{{ $i + 1 }}</span>
+                    <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lime font-display text-base font-black text-black">{{ $i + 1 }}</span>
                     <span class="pt-1">{{ $step }}</span>
                 </li>
             @endforeach
@@ -165,8 +166,8 @@
 
     {{-- 7 · Come l'abbiamo costruita — insieme --}}
     <section class="slide">
-        <p class="mb-6 text-[clamp(1rem,1.4vw,1.4rem)] text-sky-300">Come l'abbiamo costruita</p>
-        <h2 class="max-w-[20ch] text-[clamp(2.4rem,5vw,5rem)] font-semibold leading-[1.02] tracking-[-0.03em]">Un branch per ogni funzione, un commit per ogni passo.</h2>
+        <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Come l'abbiamo costruita</p>
+        <h2 class="max-w-[20ch] text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Un branch per ogni funzione, un commit per ogni passo.</h2>
         <div class="mt-12 grid max-w-6xl gap-10 text-[clamp(1rem,1.45vw,1.45rem)] md:grid-cols-3">
             <div>
                 <p class="font-semibold text-[#F5F5F7]">Tecnologie</p>
@@ -174,7 +175,7 @@
             </div>
             <div>
                 <p class="font-semibold text-[#F5F5F7]">Git</p>
-                <p class="mt-2 text-[#8E8E93]">Oltre 75 commit, un branch per funzione unito a main quando i test passano. Consegna: tag v1.0. .env e vendor esclusi.</p>
+                <p class="mt-2 text-[#8E8E93]">Oltre 85 commit, un branch per funzione unito a main quando i test passano. Consegna: tag v1.0. .env e vendor esclusi.</p>
             </div>
             <div>
                 <p class="font-semibold text-[#F5F5F7]">Claude Code</p>
@@ -187,10 +188,10 @@
     {{-- 8 · Grazie — insieme --}}
     <section class="slide">
         <div class="pointer-events-none absolute inset-0">
-            <div class="aurora-blob absolute left-[20%] top-[20%] h-[60%] w-[60%] rounded-full bg-indigo-500/20 blur-[140px]"></div>
+            <div class="aurora-blob absolute left-[20%] top-[20%] h-[60%] w-[60%] rounded-full bg-grape/40 blur-[140px]"></div>
         </div>
         <div class="relative">
-            <h2 class="text-[clamp(3rem,8vw,8rem)] font-semibold leading-[0.95] tracking-[-0.04em]">Domande?</h2>
+            <h2 class="font-display text-[clamp(3rem,8vw,8rem)] leading-[0.95] font-black tracking-tight uppercase">Domande?</h2>
             <p class="mt-8 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#8E8E93]">github.com/quiet00745/prenotazioni-meta-quest</p>
             <p class="mt-2 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#8E8E93]">Grazie da Vasile e Filippo.</p>
         </div>
