@@ -738,3 +738,9 @@ no dammi il collegamento a github che ti do l'accesso
 Fatto
 
 ---
+
+## 2026-12-01 14:04 — Claude Code
+
+scarica i due pdf sul pc
+
+---
