@@ -635,3 +635,9 @@ Qualità e accessibilità
 18. Esportazione per la scuola: in che formato? → CSV + pagina stampabile in PDF (Recommended)
 
 ---
+
+## 2026-12-01 10:55 — Claude Code
+
+Sì, unisci
+
+---
