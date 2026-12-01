@@ -30,6 +30,9 @@
                     <flux:sidebar.item icon="exclamation-triangle" :href="route('reports.create')" :current="request()->routeIs('reports.create')" wire:navigate>
                         Segnala un problema
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="tv" :href="route('now')" target="_blank">
+                        Adesso (da proiettare)
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="sparkles" :href="route('home')">
                         Scopri i visori
                     </flux:sidebar.item>
