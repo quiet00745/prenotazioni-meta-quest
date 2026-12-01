@@ -70,7 +70,7 @@ new #[Layout('layouts::auth')] #[Title('Richiesta di accesso')] class extends Co
         </form>
     @else
         <x-auth-header title="Richiesta inviata" description="Classe {{ $user->classe }}. Il prof deve accettare la tua richiesta: riprova più tardi." />
-        <div class="mx-auto size-12 animate-pulse rounded-full bg-sky-500/20 ring-4 ring-sky-500/30"></div>
+        <div class="mx-auto size-12 animate-pulse rounded-full bg-lime/20 ring-4 ring-lime/40"></div>
         <flux:button wire:click="$refresh" variant="ghost">Controlla di nuovo</flux:button>
     @endif
 

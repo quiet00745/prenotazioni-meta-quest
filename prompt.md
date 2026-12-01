@@ -570,3 +570,9 @@ fai un mix tra queste home page per la nostra home page, dashboard e login, sost
 Sì, unisci tutto
 
 ---
+
+## 2026-12-01 10:15 — Claude Code
+
+No non creare il tag 1.0, solo quando te lo dico io devi farlo, crea ora il bottone registrati con la selezione della classe (4b e ifts) e aggiungi un nuovo profilo admin dicendoci le credenziali e migliora il design della dashboard
+
+---

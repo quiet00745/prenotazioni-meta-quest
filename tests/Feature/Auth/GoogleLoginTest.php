@@ -4,7 +4,6 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as GoogleUser;
@@ -105,11 +104,5 @@ class GoogleLoginTest extends TestCase
 
         $this->actingAs($user)->get(route('bookings.index'))->assertRedirect(route('access.pending'));
         $this->actingAs($user)->get(route('access.pending'))->assertSee('Richiesta rifiutata');
-    }
-
-    public function test_la_registrazione_libera_non_esiste_piu(): void
-    {
-        $this->assertFalse(Route::has('register'));
-        $this->get('/register')->assertNotFound();
     }
 }

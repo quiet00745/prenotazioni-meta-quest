@@ -27,6 +27,12 @@
             Accedi con Google
         </a>
 
+        {{-- Registrazione con email e password: si sceglie la classe, poi il prof accetta --}}
+        <a href="{{ route('register') }}" wire:navigate data-test="register-button"
+            class="flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-base font-semibold text-bone ring-2 ring-grape transition hover:bg-grape hover:text-white">
+            Non hai Google? <span class="font-bold">Registrati</span>
+        </a>
+
         {{-- Accesso di riserva per gli utenti di prova (demo senza internet) --}}
         <details class="group rounded-2xl ring-1 ring-zinc-200 dark:ring-zinc-700" @if ($errors->has('email')) open @endif>
             <summary class="cursor-pointer list-none px-4 py-3 text-center text-sm text-zinc-500 select-none dark:text-zinc-400">

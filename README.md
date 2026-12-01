@@ -80,6 +80,7 @@ Nella pagina di accesso aprire **"Accesso con account di prova"**. La password d
 | Email | Ruolo | Da provare |
 |---|---|---|
 | `prof@quest.test` | Admin (prof) | Amministrazione: utenti, prestiti, visori, trimestri e orari |
+| `admin@quest.test` | Admin | Secondo amministratore, con gli stessi poteri del prof |
 | `sara@quest.test` | Subadmin (4B) | Vede solo le pagine admin per cui ha il permesso |
 | `luca@quest.test` | Studente 4B | Ha già una prenotazione attiva: non può prenotarne un'altra |
 | `marco@quest.test` | Studente 4B | Può prenotare subito, nei giorni della 4B (giovedì e venerdì) |
