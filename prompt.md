@@ -532,3 +532,9 @@ Cosa vi serve nel calendario della settimana di ogni trimestre? (esiste già la 
 fai un mix tra queste home page per la nostra home page, dashboard e login, sostituendo le immagini delle foto con i visori 3d, quindi copi solo il design
 
 ---
+
+## 2026-12-01 10:09 — Claude Code
+
+Sì, unisci tutto
+
+---
