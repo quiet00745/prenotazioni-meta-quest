@@ -93,11 +93,7 @@ new #[Title('Trimestri')] class extends Component {
 }; ?>
 
 <div class="mx-auto w-full max-w-4xl space-y-8">
-    <header class="space-y-1">
-        <p class="text-sm font-medium tracking-wide text-sky-600 uppercase dark:text-sky-400">Amministrazione</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Trimestri e orari</h1>
-        <p class="text-zinc-500 dark:text-zinc-400">Ogni trimestre ha il suo orario delle pause. Scegli un trimestre per modificarne le pause.</p>
-    </header>
+    <x-page-header eyebrow="Amministrazione" title="Trimestri e orari" description="Ogni trimestre ha il suo orario delle pause. Scegli un trimestre per modificarne le pause." />
 
     {{-- Elenco --}}
     <section class="space-y-3">
@@ -106,9 +102,9 @@ new #[Title('Trimestri')] class extends Component {
             <div wire:key="term-{{ $term->id }}" class="flex flex-col gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <div>
                     <div class="flex items-center gap-2">
-                        <p class="text-lg font-semibold text-zinc-900 dark:text-white">{{ $term->name }}</p>
+                        <p class="font-display text-lg font-extrabold text-white uppercase">{{ $term->name }}</p>
                         @if ($current)
-                            <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">In corso</span>
+                            <span class="rounded-full bg-lime/15 px-2 py-0.5 text-xs font-semibold text-lime">In corso</span>
                         @endif
                     </div>
                     <p class="text-sm text-zinc-500 dark:text-zinc-400">
@@ -129,7 +125,7 @@ new #[Title('Trimestri')] class extends Component {
 
     {{-- Form crea / modifica --}}
     <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-        <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
+        <h2 class="mb-4 font-display text-lg font-extrabold text-white uppercase">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
         <form wire:submit="save" class="grid gap-4 sm:grid-cols-3">
             <flux:input wire:model="name" label="Nome" placeholder="es. 2° trimestre" />
             <flux:input wire:model="starts_on" type="date" label="Inizio" />

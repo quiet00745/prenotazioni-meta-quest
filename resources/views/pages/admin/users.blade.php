@@ -155,18 +155,14 @@ new #[Title('Utenti')] class extends Component {
 }; ?>
 
 <div class="mx-auto w-full max-w-4xl space-y-8">
-    <header class="space-y-1">
-        <p class="text-sm font-medium tracking-wide text-sky-600 uppercase dark:text-sky-400">Amministrazione</p>
-        <h1 class="text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">Utenti</h1>
-        <p class="text-zinc-500 dark:text-zinc-400">Accetta o rifiuta chi chiede di usare Quest.</p>
-    </header>
+    <x-page-header eyebrow="Amministrazione" title="Utenti" description="Accetta o rifiuta chi chiede di usare Quest." />
 
     {{-- Richieste in attesa --}}
     <section class="space-y-3">
-        <h2 class="flex items-center gap-2 text-lg font-semibold text-zinc-900 dark:text-white">
+        <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
             Richieste di accesso
             @if ($this->requests->isNotEmpty())
-                <span class="rounded-full bg-sky-500 px-2 py-0.5 text-xs font-semibold text-white">{{ $this->requests->count() }}</span>
+                <span class="rounded-full bg-lime px-2 py-0.5 text-xs font-bold text-black">{{ $this->requests->count() }}</span>
             @endif
         </h2>
 
@@ -193,7 +189,7 @@ new #[Title('Utenti')] class extends Component {
 
     {{-- Utenti attivi --}}
     <section class="space-y-3">
-        <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Utenti attivi</h2>
+        <h2 class="font-display text-lg font-extrabold text-white uppercase">Utenti attivi</h2>
         <div class="divide-y divide-zinc-200 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             @foreach ($this->approved as $user)
                 <div wire:key="u-{{ $user->id }}" class="px-5 py-4">
@@ -207,7 +203,7 @@ new #[Title('Utenti')] class extends Component {
                                 <span @class([
                                     'rounded-full px-2 py-0.5 text-xs font-medium',
                                     'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300' => $user->role === 'admin',
-                                    'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300' => $user->role === 'subadmin',
+                                    'bg-grape/20 text-violet-200' => $user->role === 'subadmin',
                                     'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400' => $user->role === 'studente',
                                 ])>{{ \App\Models\User::ROLES[$user->role] ?? $user->role }}</span>
                                 @if ($user->isBlocked())
@@ -261,7 +257,7 @@ new #[Title('Utenti')] class extends Component {
     {{-- Rifiutati --}}
     @if ($this->rejected->isNotEmpty())
         <section class="space-y-3">
-            <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Richieste rifiutate</h2>
+            <h2 class="font-display text-lg font-extrabold text-white uppercase">Richieste rifiutate</h2>
             @foreach ($this->rejected as $user)
                 <div wire:key="rej-{{ $user->id }}" class="flex items-center justify-between rounded-[1.75rem] bg-white px-5 py-3 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                     <p class="text-zinc-700 dark:text-zinc-300">{{ $user->name }} <span class="text-sm text-zinc-500">{{ $user->email }}</span></p>

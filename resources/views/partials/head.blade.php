@@ -21,4 +21,10 @@
 @fonts
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
+{{-- Quest è disegnata solo in tema scuro: Flux altrimenti segue il tema del dispositivo
+     e su un tablet o telefono in tema chiaro le scritte diventavano illeggibili. --}}
+<script>
+    try { localStorage.setItem('flux.appearance', 'dark') } catch (e) {}
+    document.documentElement.classList.add('dark')
+</script>
 @fluxAppearance
