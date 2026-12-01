@@ -714,3 +714,9 @@ confronta con il nostro sito/app e dicci se dobbiamo sistemare qualcosa
 sistema il punto 2 ed il punto 3, nel punto 2 fa si che le chiavi si creino quando fanno la registrazione, nel punto 4 sistema il nome e basta, perche il prof ha gia la condivisione
 
 ---
+
+## 2026-12-01 13:08 — Claude Code
+
+poi crea delle slide di prenotazione e un pdf con il testo da esporre ai compagni e professore per convincerli che la nostra app e la migliore, nel pdf dividi il testo in 2 in modo da poter esporre sia io che filippo
+
+---
