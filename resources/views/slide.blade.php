@@ -195,7 +195,7 @@
         </div>
         <div class="relative">
             <h2 class="font-display text-[clamp(3rem,8vw,8rem)] leading-[0.95] font-black tracking-tight uppercase">Domande?</h2>
-            <p class="mt-8 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#8E8E93]">github.com/quiet00745/prenotazioni-meta-quest</p>
+            <p class="mt-8 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#8E8E93]">github.com/quiet00745/quest</p>
             <p class="mt-2 text-[clamp(1.1rem,1.7vw,1.7rem)] text-[#8E8E93]">Grazie da Vasile e Filippo.</p>
         </div>
         <aside class="notes"><b>Insieme.</b> Rispondete tutti e due. Domande probabili: perché SQLite, come funziona il blocco per ritardo, cos'è un middleware, perché SchoolBreak e non Break, come si cambiano gli orari a ogni trimestre.</aside>

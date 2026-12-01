@@ -23,7 +23,7 @@ Le esigenze NON vanno inventate: le raccolgono gli autori con interviste (compag
 - Obbligatorie: ultima versione di Laravel e ultima versione di Tailwind CSS.
 - Database: **SQLite** (deciso dagli autori il 30/11).
 - Ambiente di sviluppo: **WSL** (deciso dagli autori il 30/11). Ubuntu 26.04 su WSL 2 con PHP 8.5.4, Composer 2.9.5, Node 24.22.3 LTS (da NodeSource), npm 11.19.1, SQLite 3.46.1, git 2.53.0.
-- Repository di lavoro: `~/prenotazioni-meta-quest` dentro Ubuntu (la vecchia copia in Windows non si usa più). Il push da WSL usa il Git Credential Manager di Windows (`credential.helper` globale in Ubuntu).
+- Repository GitHub: `quiet00745/quest` (rinominato da prenotazioni-meta-quest il 01/12, come chiede la consegna). Cartella di lavoro: `~/prenotazioni-meta-quest` dentro Ubuntu (la vecchia copia in Windows non si usa più). Il push da WSL usa il Git Credential Manager di Windows (`credential.helper` globale in Ubuntu).
 - Base del progetto: **starter kit Livewire** (deciso dagli autori il 30/11): Laravel 13.44.1, Livewire 4, Flux UI 2 (componenti grafici), Tailwind CSS 4.3.5, Vite+ per compilare gli asset. Login, registrazione e profilo sono già forniti dallo starter kit.
 - Laravel Boost 2.10 (dev): linee guida Laravel in fondo a questo file (blocco laravel-boost-guidelines), skill in .claude/ e server MCP in .mcp.json (questi due restano locali, esclusi dal .gitignore dello starter kit). CLAUDE.md invece NON va mai nel .gitignore: la riga /CLAUDE.md dello starter kit è stata tolta il 30/11.
 - Altre librerie scelte dagli autori: Laravel Socialite ("Accedi con Google"), @google/model-viewer (modelli 3D dei visori, caricato solo nelle pagine che lo usano). Per nuove librerie Claude propone alternative con pro e contro, la scelta è degli autori.

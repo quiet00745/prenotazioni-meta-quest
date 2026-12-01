@@ -726,3 +726,15 @@ poi crea delle slide di prenotazione e un pdf con il testo da esporre ai compagn
 togli l'approvazione all'accesso da parte del prof, esempio: se un allunno fa registrati e si registra, fallo accedere subito all'app senza passare oer l'approvazione del profù
 
 ---
+
+## 2026-12-01 13:15 — Claude Code
+
+no dammi il collegamento a github che ti do l'accesso
+
+---
+
+## 2026-12-01 13:16 — Claude Code
+
+Fatto
+
+---

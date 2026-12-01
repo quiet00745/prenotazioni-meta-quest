@@ -43,8 +43,8 @@ sudo apt install -y nodejs
 
 ```bash
 # 1. Scaricare il progetto
-git clone https://github.com/quiet00745/prenotazioni-meta-quest.git
-cd prenotazioni-meta-quest
+git clone https://github.com/quiet00745/quest.git
+cd quest
 
 # 2. Librerie PHP e JavaScript
 composer install
