@@ -91,6 +91,8 @@ new #[Layout('layouts::screen')] #[Title('Adesso')] class extends Component {
         </div>
     </header>
 
+    <x-announcement class="relative text-xl" />
+
     {{-- Pausa in corso o prossima, per classe --}}
     <section class="relative grid gap-4 sm:grid-cols-2">
         @foreach ($this->pauses as $classe => $p)

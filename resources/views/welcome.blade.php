@@ -39,6 +39,9 @@
     </header>
 
     <main>
+        {{-- Funzione 16: avviso del prof per tutti --}}
+        <x-announcement class="mx-5 mt-4 sm:mx-auto sm:max-w-6xl" />
+
         {{-- SCENA 3D (schermi grandi): un solo visore "incollato" allo schermo che, scorrendo,
              parte a destra del titolo, gira, si ferma accanto ai numeri e atterra nella scheda del Quest 3. --}}
         <div class="relative" data-scene

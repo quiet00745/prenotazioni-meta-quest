@@ -58,6 +58,11 @@
                             </flux:sidebar.item>
                         @endcan
                         @can('gestire_orari')
+                            <flux:sidebar.item icon="megaphone" :href="route('admin.notices')" :current="request()->routeIs('admin.notices')" wire:navigate>
+                                Avvisi e chiusure
+                            </flux:sidebar.item>
+                        @endcan
+                        @can('gestire_orari')
                             <flux:sidebar.item icon="clock" :href="route('admin.terms')" :current="request()->routeIs('admin.terms', 'admin.breaks')" wire:navigate>
                                 Trimestri e orari
                             </flux:sidebar.item>

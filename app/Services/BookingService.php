@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Booking;
+use App\Models\ClosureDay;
 use App\Models\Headset;
 use App\Models\Loan;
 use App\Models\SchoolBreak;
@@ -63,6 +64,11 @@ class BookingService
         // Ogni allievo vede e prenota solo le pause della sua classe; il prof (senza classe) tutte (R29).
         if ($user->classe !== null && $break->classe !== $user->classe) {
             $this->deny('Puoi prenotare solo le pause della tua classe.');
+        }
+
+        // Funzione 17: giorno di chiusura (gita, verifica, vacanze) per tutti o per la classe della pausa.
+        if ($closure = ClosureDay::forDay($break->classe, $date)) {
+            $this->deny("Giorno di chiusura: {$closure->reason}. In questo giorno non si prenota.");
         }
 
         // La pausa deve esistere davvero in quel giorno: giorno della settimana giusto e dentro il suo trimestre.
