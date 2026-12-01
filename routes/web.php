@@ -8,6 +8,7 @@ Route::view('/', 'welcome')->name('home');
 
 // Slide della presentazione (pubbliche: si aprono dal tablet senza login).
 Route::view('slide', 'slide')->name('slide');
+Route::view('copione', 'copione')->name('copione');
 
 // "Adesso": stato dei visori in tempo reale da proiettare in aula (pubblica, senza nomi).
 Route::livewire('adesso', 'pages::now')->name('now');

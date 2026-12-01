@@ -86,6 +86,7 @@ Per ripartire da dati di prova puliti: `php artisan migrate:fresh --seed`.
 | `/admin/trimestri`, `/admin/avvisi` | Orari delle pause per trimestre, avvisi e giorni di chiusura | prof e subadmin con permesso |
 | `/admin/statistiche` | Statistiche ed esportazione CSV / stampa | prof e subadmin con permesso |
 | `/slide` | Le slide della presentazione | tutti |
+| `/copione` | Il testo della presentazione diviso tra Vasile e Filippo (anche in copione.pdf) | tutti |
 
 ### Installarla come app
 

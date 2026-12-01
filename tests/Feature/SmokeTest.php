@@ -41,7 +41,7 @@ class SmokeTest extends TestCase
         $term = Term::first();
         $headset = Headset::first();
 
-        $public = ['/', '/adesso', '/slide', '/up'];
+        $public = ['/', '/adesso', '/slide', '/copione', '/up'];
         $guestOnly = ['/login', '/register', '/forgot-password'];
         $student = ['/dashboard', '/prenota', '/prestito', '/proposte', '/segnala', '/settings/profile', '/settings/appearance'];
         $admin = [
