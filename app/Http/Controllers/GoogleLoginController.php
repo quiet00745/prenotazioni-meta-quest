@@ -24,8 +24,23 @@ use Throwable;
  */
 class GoogleLoginController extends Controller
 {
+    /**
+     * Le chiavi di Google (Client ID e Client Secret) sono dell'APP, non dei singoli utenti:
+     * si creano una volta sola su Google Cloud Console e si scrivono nel file .env (vedi README).
+     * Finché non ci sono, "Accedi con Google" non compare e si entra con email e password.
+     */
+    public static function enabled(): bool
+    {
+        return filled(config('services.google.client_id')) && filled(config('services.google.client_secret'));
+    }
+
     public function redirect(): RedirectResponse
     {
+        if (! self::enabled()) {
+            return redirect()->route('login')
+                ->withErrors(['google' => "L'accesso con Google non è ancora attivo: entra con email e password oppure registrati."]);
+        }
+
         return Socialite::driver('google')
             ->with(['hd' => config('quest.school_domain'), 'prompt' => 'select_account'])
             ->redirect();

@@ -35,6 +35,29 @@ class GoogleLoginTest extends TestCase
         $this->get(route('google.redirect'))->assertRedirectContains('accounts.google.com');
     }
 
+    public function test_senza_chiavi_google_il_pulsante_non_compare_e_si_entra_con_email(): void
+    {
+        config(['services.google.client_id' => null, 'services.google.client_secret' => null]);
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertDontSee('data-test="google-login-button"', false)
+            ->assertSee('Hai già un account? Accedi')
+            ->assertSee('data-test="login-button"', false);
+
+        // Anche aprendo l'indirizzo a mano non si finisce su una pagina di errore.
+        $this->get(route('google.redirect'))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('google');
+    }
+
+    public function test_con_le_chiavi_google_il_pulsante_compare(): void
+    {
+        config(['services.google.client_id' => 'test', 'services.google.client_secret' => 'test']);
+
+        $this->get(route('login'))->assertSee('data-test="google-login-button"', false);
+    }
+
     public function test_un_account_della_scuola_entra_come_richiesta_in_attesa(): void
     {
         $this->fakeGoogle('Mario.Rossi@donboscosandona.it');
