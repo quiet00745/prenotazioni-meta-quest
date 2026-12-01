@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Booking;
+use App\Models\ClosureDay;
 use App\Models\Headset;
 use App\Models\SchoolBreak;
 use App\Models\Term;
@@ -117,8 +118,21 @@ new #[Title('Prenota un visore')] class extends Component {
     /**
      * Stato di un visore in una pausa: free, mine, taken, unavailable, loan, closed.
      */
+    /**
+     * Funzione 17: la chiusura (gita, verifica, vacanze) del giorno scelto per questa classe, se c'è.
+     */
+    #[Computed]
+    public function closure(): ?ClosureDay
+    {
+        return ClosureDay::forDay($this->classe, $this->selectedDay);
+    }
+
     public function status(Headset $headset, SchoolBreak $break): string
     {
+        if ($this->closure) {
+            return 'closed';
+        }
+
         $start = $break->startsOn($this->selectedDay);
         if (now()->addMinutes(BookingService::CUTOFF_MINUTES)->greaterThan($start)) {
             // Pausa passata o a meno di 30 minuti: si mostra solo chi l'ha presa.
@@ -257,6 +271,15 @@ new #[Title('Prenota un visore')] class extends Component {
     </section>
 
     {{-- Pause e visori --}}
+    @if ($this->closure)
+        <div class="flex items-start gap-4 rounded-[1.75rem] bg-amber-500/10 p-5 ring-1 ring-amber-400/40">
+            <flux:icon.no-symbol class="mt-0.5 size-6 shrink-0 text-amber-300" />
+            <div>
+                <p class="font-semibold text-white">Giorno di chiusura: {{ $this->closure->reason }}</p>
+                <p class="text-sm text-bone/70">In questo giorno i visori non si prenotano. Scegli un altro giorno.</p>
+            </div>
+        </div>
+    @endif
     <section class="space-y-3">
         <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Pause</h2>
 

@@ -2,6 +2,7 @@
 
 use App\Models\AppProposal;
 use App\Models\Booking;
+use App\Models\ClosureDay;
 use App\Models\Headset;
 use App\Models\HeadsetReport;
 use App\Models\Loan;
@@ -52,7 +53,8 @@ new #[Title('Dashboard')] class extends Component {
 
         for ($i = 0; $i < 14; $i++, $day = $day->addDay()) {
             $term = $day->isWeekend() ? null : Term::forDate($day);
-            if (! $term) {
+            // Niente trimestre, oppure giorno di chiusura per la classe: si passa al giorno dopo.
+            if (! $term || ClosureDay::forDay($classe, $day)) {
                 continue;
             }
 
@@ -320,6 +322,9 @@ new #[Title('Dashboard')] class extends Component {
 <div class="relative mx-auto w-full max-w-6xl space-y-6">
     {{-- Macchia viola in alto a destra, come nella home --}}
     <div class="pointer-events-none absolute -top-28 right-0 -z-10 size-80 rounded-full bg-grape/40 blur-3xl" aria-hidden="true"></div>
+
+    {{-- Funzione 16: avviso del prof per tutti --}}
+    <x-announcement />
 
     <div class="grid gap-6 xl:grid-cols-3">
         {{-- 1. HERO: pannello lime con saluto a pennarello, nome da poster, prossima prenotazione e visore 3D --}}

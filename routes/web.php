@@ -48,6 +48,9 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
     // Scheda di un visore con lo storico (contiene i nomi: solo per chi gestisce i visori).
     Route::livewire('admin/visori/{headset}', 'pages::admin.headset-show')->middleware('can:gestire_visori')->name('admin.headsets.show');
 
+    // Avvisi a tutti e giorni di chiusura (funzioni 16 e 17): chi gestisce gli orari.
+    Route::livewire('admin/avvisi', 'pages::admin.notices')->middleware('can:gestire_orari')->name('admin.notices');
+
     // Segnala un problema su un visore: tutti gli utenti accettati.
     Route::livewire('segnala', 'pages::reports.create')->name('reports.create');
 

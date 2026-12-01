@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\ClosureDay;
 use App\Models\Headset;
 use App\Models\Loan;
 use App\Models\SchoolBreak;
@@ -44,6 +45,10 @@ class LoanService
             // Il visore si ritira a fine lezioni: l'allievo deve essere a scuola quel giorno (il prof non ha classe).
             if ($user->classe !== null && ! SchoolBreak::classHasSchool($user->classe, $pickupDate)) {
                 $this->deny("La {$user->classe} non è a scuola quel giorno: scegli uno dei tuoi giorni di lezione.");
+            }
+            // Funzione 17: nei giorni di chiusura non si ritira nessun visore.
+            if ($closure = ClosureDay::forDay($user->classe, $pickupDate)) {
+                $this->deny("Giorno di chiusura: {$closure->reason}. Scegli un altro giorno.");
             }
             if ($this->pickupAt($pickupDate)->isPast()) {
                 $this->deny('Le lezioni di quel giorno sono già finite: scegli un altro giorno.');
