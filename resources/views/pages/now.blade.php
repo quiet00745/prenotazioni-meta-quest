@@ -123,13 +123,17 @@ new #[Layout('layouts::screen')] #[Title('Adesso')] class extends Component {
     <section class="relative grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         @foreach ($this->headsets as ['headset' => $headset, 'status' => $status, 'detail' => $detail])
             @php([$label, $style] = $styles[$status])
-            <div wire:key="now-{{ $headset->id }}" class="flex flex-col justify-between rounded-[2rem] p-6 ring-2 {{ $style }}">
-                <span class="font-display text-7xl leading-none font-black text-white tabular-nums sm:text-8xl">{{ sprintf('%02d', $headset->number) }}</span>
+            <div wire:key="now-{{ $headset->id }}" class="flex flex-col justify-between overflow-hidden rounded-[2rem] p-5 ring-2 {{ $style }}">
+                <span class="font-display text-6xl leading-none font-black text-white tabular-nums sm:text-7xl">{{ sprintf('%02d', $headset->number) }}</span>
 
-                {{-- Il modello 3D del visore (Quest 3 o Quest 2) che gira da solo.
+                {{-- Il modello 3D del visore (Quest 3 o Quest 2) che gira da solo, grande:
+                     la telecamera si avvicina (distanza 55–60% di quella normale) e l'area esce dai margini della scheda.
                      wire:ignore: l'aggiornamento ogni 30 secondi non lo ricarica da capo. --}}
-                <div wire:ignore wire:key="now-3d-{{ $headset->id }}" @class(['relative -mx-4 my-1 h-48 sm:h-56', 'opacity-40 grayscale' => $status === 'unavailable'])>
-                    <x-headset-viewer :model="$headset->model" />
+                <div wire:ignore wire:key="now-3d-{{ $headset->id }}" @class(['relative -mx-5 h-60 sm:h-72 lg:h-80', 'opacity-40 grayscale' => $status === 'unavailable'])>
+                    <x-headset-viewer :model="$headset->model"
+                        camera-orbit="0deg 78deg {{ $headset->model === 'quest2' ? '60%' : '55%' }}"
+                        min-camera-orbit="auto auto 0%"
+                        field-of-view="28deg" />
                 </div>
 
                 <div>
