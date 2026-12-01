@@ -520,3 +520,9 @@ Sì, unisci e vai
 aggiungi il callendario modificabile per ogni trimestre, esempio: il primo trimestre deve esserci il callendario per settimana in modo da poter modificare gli orari, perche tipo noi ifts siamo a scuola solo i primi 3 giorni mentre la 4b e qu il giovedi ed il venerdi
 
 ---
+
+## 2026-12-01 09:49 — Claude Code (risposte alle domande di Claude)
+
+Cosa vi serve nel calendario della settimana di ogni trimestre? (esiste già la 'Settimana tipo' nella pagina Pause, con le pause modificabili toccandole) → Giorni giusti per classe (Recommended),Aggiungi toccando il calendario (Recommended)
+
+---

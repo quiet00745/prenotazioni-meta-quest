@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Headset;
 use App\Models\Loan;
+use App\Models\SchoolBreak;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
@@ -39,6 +40,10 @@ class LoanService
             }
             if ($pickupDate->isWeekend()) {
                 $this->deny('Il ritiro si fa in un giorno di scuola (da lunedì a venerdì).');
+            }
+            // Il visore si ritira a fine lezioni: l'allievo deve essere a scuola quel giorno (il prof non ha classe).
+            if ($user->classe !== null && ! SchoolBreak::classHasSchool($user->classe, $pickupDate)) {
+                $this->deny("La {$user->classe} non è a scuola quel giorno: scegli uno dei tuoi giorni di lezione.");
             }
             if ($this->pickupAt($pickupDate)->isPast()) {
                 $this->deny('Le lezioni di quel giorno sono già finite: scegli un altro giorno.');

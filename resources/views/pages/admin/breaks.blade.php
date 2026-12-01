@@ -121,6 +121,27 @@ new #[Title('Pause del trimestre')] class extends Component {
         $this->ends_at = substr($break->ends_at, 0, 5);
     }
 
+    /**
+     * Tocco su un punto vuoto del calendario: prepara una nuova pausa per la classe scelta,
+     * in quel giorno e a quell'ora (arrotondata a 5 minuti), lunga 10 minuti. Poi si salva dal modulo.
+     */
+    public function prefillAt(int $weekday, int $minutes): void
+    {
+        if ($weekday < 1 || $weekday > 6) {
+            return;
+        }
+
+        $minutes = max(0, min(23 * 60 + 45, intdiv($minutes, 5) * 5));
+        $this->resetValidation();
+        $this->editingId = null;
+        $this->weekdays = [$weekday];
+        $this->starts_at = sprintf('%02d:%02d', intdiv($minutes, 60), $minutes % 60);
+        $this->ends_at = sprintf('%02d:%02d', intdiv($minutes + 10, 60), ($minutes + 10) % 60);
+
+        // Porta in vista il modulo già compilato.
+        $this->js("document.getElementById('form-pausa')?.scrollIntoView({ behavior: 'smooth', block: 'center' })");
+    }
+
     public function resetForm(): void
     {
         $this->reset('editingId', 'starts_at', 'ends_at');
@@ -285,7 +306,7 @@ new #[Title('Pause del trimestre')] class extends Component {
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-lg font-semibold text-zinc-900 dark:text-white">Settimana tipo</h2>
-                <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla.</p>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla, oppure uno spazio vuoto per aggiungerne una alla {{ $classe }} in quel giorno e a quell'ora.</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
                 <span class="flex items-center gap-1.5 text-zinc-600 dark:text-zinc-300"><span class="size-3 rounded bg-sky-500"></span> 4B</span>
@@ -326,7 +347,11 @@ new #[Title('Pause del trimestre')] class extends Component {
                     {{-- Colonne dei giorni --}}
                     <div class="grid flex-1" style="grid-template-columns: repeat({{ count($cal['days']) }}, minmax(0, 1fr))">
                         @foreach ($cal['days'] as $wd => $label)
-                            <div wire:key="col-{{ $wd }}" class="relative border-l border-zinc-200 dark:border-zinc-700/70">
+                            {{-- Tocco sullo spazio vuoto (non su una pausa): l'altezza del punto toccato diventa l'ora --}}
+                            <div wire:key="col-{{ $wd }}"
+                                class="relative cursor-copy border-l border-zinc-200 transition hover:bg-white/[0.03] dark:border-zinc-700/70"
+                                title="Aggiungi una pausa della {{ $classe }} di {{ $label }}"
+                                x-on:click.self="$wire.prefillAt({{ $wd }}, {{ $cal['from'] }} + Math.round($event.offsetY / {{ $pxPerMinute }}))">
                                 @foreach ($cal['breaks']->get($wd, collect()) as $item)
                                     @php
                                         $b = $item['model'];
@@ -387,7 +412,7 @@ new #[Title('Pause del trimestre')] class extends Component {
             <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-white">
                 {{ $editingId ? 'Modifica pausa' : 'Aggiungi una pausa ('.$classe.')' }}
             </h2>
-            <form wire:submit="save" class="space-y-4">
+            <form id="form-pausa" wire:submit="save" class="space-y-4">
                 @unless ($editingId)
                     <div>
                         <p class="mb-2 text-sm font-medium text-zinc-700 dark:text-zinc-300">Giorni</p>
