@@ -52,6 +52,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 - Spiegare il codice scritto, in modo che entrambi gli autori sappiano rispondere alle domande.
 - Git: Claude fa un commit ogni volta che completa un passo (deciso dagli autori il 30/11), con messaggi chiari e specifici in italiano (mai "modifiche"), e spiega il perché del commit. Autore dei commit: Vasile Negru (config locale del repository); in fondo a ogni messaggio aggiungere `Co-authored-by: Filippo Marcon <f.marcon@donboscosandona.it>`. Un branch per funzionalità (branch e merge li decidono gli autori). Mai caricare `.env` o `vendor`.
 - Dopo aver creato o cambiato una vista con classi Tailwind nuove: `npm run build` (oppure tenere acceso `npm run dev`), altrimenti le classi non esistono nel CSS.
+- Design (deciso dagli autori il 01/12, mix di tre home di esempio): nero con accento lime (`lime`) e viola (`grape`), pannelli scuri `bg-panel`, titoli da poster con `font-display` (Unbounded), note a mano con `font-marker` (Permanent Marker), scarabocchi con il componente `<x-doodle>`, pulsanti a pillola, etichette con il pallino sul visore 3D. Non usare immagini/loghi/personaggi degli esempi: al posto delle foto ci sono i visori 3D.
 - Plugin attivi (installati dagli autori il 30/11): frontend-design e claude-md-management. Per disegnare le pagine usare il plugin frontend-design. Grafica curata, coerente e comoda anche su tablet e telefono.
 
 ## Database (struttura decisa dagli autori il 30/11)

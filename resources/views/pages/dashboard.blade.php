@@ -289,17 +289,17 @@ new #[Title('Dashboard')] class extends Component {
     $greeting = $hour < 13 ? 'Buongiorno' : ($hour < 18 ? 'Buon pomeriggio' : 'Buonasera');
     $firstName = \Illuminate\Support\Str::before($user->name, ' ');
 
-    // Stato del visore → [testo, colori della scheda, colore del pallino, colore del testo]
+    // Stato del visore → [testo, colori della scheda, colore del pallino, colore del testo] (nuovo design: lime = libero)
     $statusStyle = [
-        'free' => ['Libero', 'from-emerald-500/20 to-emerald-500/5 ring-emerald-400/30', 'bg-emerald-400', 'text-emerald-300'],
-        'mine' => ['Tuo', 'from-sky-500/40 to-indigo-500/20 ring-sky-400/60', 'bg-sky-300', 'text-sky-200'],
+        'free' => ['Libero', 'from-lime/20 to-lime/5 ring-lime/40', 'bg-lime', 'text-lime'],
+        'mine' => ['Tuo', 'from-grape/60 to-grape/25 ring-grape', 'bg-white', 'text-white'],
         'taken' => ['Prenotato', 'from-white/[0.06] to-white/[0.02] ring-white/10', 'bg-zinc-500', 'text-zinc-400'],
         'loan' => ['In prestito', 'from-amber-500/20 to-amber-500/5 ring-amber-400/30', 'bg-amber-400', 'text-amber-300'],
         'unavailable' => ['Non disponibile', 'from-rose-500/20 to-rose-500/5 ring-rose-400/30', 'bg-rose-400', 'text-rose-300'],
     ];
-    // Colore delle voci "Da fare" → [gradiente del numero, icona, bordo al passaggio del mouse]
+    // Colore delle voci "Da fare" → [colore del numero, icona, bordo al passaggio del mouse]
     $tones = [
-        'sky' => ['from-sky-300 to-indigo-500', 'bg-sky-500/15 text-sky-300', 'hover:ring-sky-400/40'],
+        'sky' => ['from-lime to-lime-dark', 'bg-lime/15 text-lime', 'hover:ring-lime/50'],
         'amber' => ['from-amber-200 to-orange-500', 'bg-amber-500/15 text-amber-300', 'hover:ring-amber-400/40'],
         'red' => ['from-rose-300 to-red-500', 'bg-rose-500/15 text-rose-300', 'hover:ring-rose-400/40'],
         'zinc' => ['from-zinc-100 to-zinc-500', 'bg-white/10 text-zinc-300', 'hover:ring-white/30'],
@@ -311,49 +311,44 @@ new #[Title('Dashboard')] class extends Component {
     $ringLength = 2 * M_PI * 42;   // circonferenza dell'anello (raggio 42)
     $ringFilled = $totalCount ? $ringLength * $freeCount / $totalCount : 0;
 
-    $card = 'rounded-[2rem] bg-zinc-900/70 p-6 ring-1 ring-white/10 backdrop-blur-xl';
+    $card = 'rounded-[2rem] bg-panel p-6 ring-1 ring-white/5';
 @endphp
 
 <div class="relative mx-auto w-full max-w-6xl space-y-6">
-    {{-- Aurora di sfondo: macchie di colore sfocate che si muovono piano (animazione in app.css) --}}
-    <div class="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[30rem] w-full max-w-5xl -translate-x-1/2 opacity-60" aria-hidden="true">
-        <div class="aurora-blob absolute top-0 left-10 size-80 rounded-full bg-sky-500/30 blur-3xl"></div>
-        <div class="aurora-blob aurora-delay-1 absolute top-10 right-20 size-96 rounded-full bg-fuchsia-500/25 blur-3xl"></div>
-        <div class="aurora-blob aurora-delay-2 absolute top-32 left-1/3 size-72 rounded-full bg-indigo-500/30 blur-3xl"></div>
-    </div>
+    {{-- Macchia viola in alto a destra, come nella home --}}
+    <div class="pointer-events-none absolute -top-28 -right-16 -z-10 size-80 rounded-full bg-grape/40 blur-3xl" aria-hidden="true"></div>
 
     <div class="grid gap-6 lg:grid-cols-3">
-        {{-- 1. HERO: saluto + prossima prenotazione, con il visore 3D che gira --}}
-        <section class="glow-border relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-sky-500/25 via-indigo-600/25 to-fuchsia-600/25 p-7 ring-1 ring-white/15 lg:col-span-2">
-            <div class="pointer-events-none absolute -top-20 -right-20 size-72 rounded-full bg-fuchsia-500/30 blur-3xl"></div>
-            <div class="pointer-events-none absolute -bottom-24 left-10 size-72 rounded-full bg-sky-400/25 blur-3xl"></div>
+        {{-- 1. HERO: pannello lime con saluto a pennarello, nome da poster, prossima prenotazione e visore 3D --}}
+        <section class="relative overflow-hidden rounded-[2.5rem] bg-lime p-7 text-black lg:col-span-2">
+            <p class="pointer-events-none absolute -right-4 -bottom-10 font-display text-[9rem] leading-none font-black text-black/[0.06] select-none" aria-hidden="true">VR</p>
+            <x-doodle type="star" class="absolute top-6 right-[38%] size-7 text-black" />
 
             <div class="relative grid items-center gap-4 sm:grid-cols-5">
                 <div class="sm:col-span-3">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/80 ring-1 ring-white/15">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
                         <flux:icon.calendar class="size-3.5" />
                         {{ ucfirst(now()->locale('it')->isoFormat('dddd D MMMM')) }}
                     </span>
-                    <h1 class="mt-4 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-                        {{ $greeting }},<br>
-                        <span class="bg-gradient-to-r from-sky-300 via-indigo-300 to-fuchsia-300 bg-clip-text text-transparent">{{ $firstName }}.</span>
-                    </h1>
+                    <p class="mt-4 font-marker text-2xl">{{ $greeting }},</p>
+                    <h1 class="font-display text-5xl leading-[0.9] font-black uppercase sm:text-6xl">{{ $firstName }}</h1>
+                    <x-doodle type="underline" class="h-5 w-40 text-grape" />
 
                     @if ($booking = $this->activeBooking)
                         @php
                             $start = $booking->startsAt();
                             $day = $booking->date->isToday() ? 'Oggi' : ($booking->date->isTomorrow() ? 'Domani' : ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM')));
                         @endphp
-                        <div class="mt-6 flex items-center gap-4 rounded-2xl bg-black/30 p-4 ring-1 ring-white/10 backdrop-blur">
+                        <div class="mt-5 flex items-center gap-4 rounded-2xl bg-black p-4 text-white">
                             <x-headset-number :headset="$booking->headset" size="lg" />
                             <div class="min-w-0">
-                                <p class="text-xs font-medium tracking-wide text-white/50 uppercase">La tua prossima prenotazione</p>
+                                <p class="text-xs font-medium text-white/50">La tua prossima prenotazione</p>
                                 <p class="truncate text-lg font-semibold text-white">{{ $booking->headset->label() }} · {{ $day }}</p>
                                 <p class="text-sm text-white/70">
                                     {{ $booking->schoolBreak->position }}ª pausa · <span class="font-mono">{{ $booking->schoolBreak->timeRange() }}</span>
                                 </p>
                                 {{-- Conto alla rovescia: lo aggiorna Alpine ogni secondo nel browser, senza ricaricare la pagina --}}
-                                <p class="mt-1 text-sm font-semibold text-sky-300 tabular-nums" wire:ignore
+                                <p class="mt-1 text-sm font-semibold text-lime tabular-nums" wire:ignore
                                    x-data="{
                                        start: {{ $start->getTimestampMs() }},
                                        end: {{ $booking->endsAt()->getTimestampMs() }},
@@ -373,22 +368,24 @@ new #[Title('Dashboard')] class extends Component {
                                    x-text="text"></p>
                             </div>
                         </div>
-                        <div class="mt-5">
-                            <flux:button size="sm" :href="route('bookings.index')" wire:navigate>Gestisci o annulla</flux:button>
-                        </div>
+                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ring-2 ring-black transition hover:bg-black hover:text-lime">
+                            Gestisci o annulla
+                        </a>
                     @else
-                        <p class="mt-4 max-w-md text-white/70">Nessuna prenotazione in programma. Scegli una pausa e un visore libero: bastano tre tocchi.</p>
-                        <div class="mt-6">
-                            <a href="{{ route('bookings.index') }}" wire:navigate class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-zinc-900 shadow-lg shadow-fuchsia-500/20 transition hover:scale-[1.03]">
-                                <flux:icon.calendar-days class="size-4" /> Prenota ora
-                            </a>
-                        </div>
+                        <p class="mt-4 max-w-md text-black/70">Nessuna prenotazione in programma. Scegli una pausa e un visore libero: bastano tre tocchi.</p>
+                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-5 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-sm font-bold text-lime transition hover:-translate-y-0.5">
+                            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5Z"/></svg>
+                            Prenota ora
+                        </a>
                     @endif
                 </div>
 
                 {{-- Visore 3D che gira da solo (solo su schermi medi e grandi) --}}
-                <div class="hidden h-64 sm:col-span-2 sm:block" wire:ignore>
+                <div class="relative hidden h-72 sm:col-span-2 sm:block" wire:ignore>
                     <x-headset-viewer model="quest3" />
+                    <div class="pointer-events-none absolute -top-2 right-0 rotate-6 rounded-[1.3rem] rounded-bl-md bg-grape px-3 py-1.5 font-marker text-sm text-white shadow-lg">
+                        Pronto a giocare?
+                    </div>
                 </div>
             </div>
         </section>
@@ -398,29 +395,23 @@ new #[Title('Dashboard')] class extends Component {
             <section class="{{ $card }} flex items-center gap-5">
                 {{-- Anello: quanta parte dei visori è libera nella prossima pausa --}}
                 <svg viewBox="0 0 100 100" class="size-24 shrink-0 -rotate-90" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="ring-free" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#34d399" />
-                            <stop offset="1" stop-color="#22d3ee" />
-                        </linearGradient>
-                    </defs>
                     <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(255 255 255 / 0.08)" stroke-width="10" />
-                    <circle cx="50" cy="50" r="42" fill="none" stroke="url(#ring-free)" stroke-width="10" stroke-linecap="round"
+                    <circle cx="50" cy="50" r="42" fill="none" stroke="var(--color-lime)" stroke-width="10" stroke-linecap="round"
                         stroke-dasharray="{{ $ringFilled }} {{ $ringLength }}" />
                 </svg>
                 <div>
-                    <p class="text-4xl font-semibold text-white tabular-nums">{{ $freeCount }}<span class="text-xl text-white/40">/{{ $totalCount }}</span></p>
-                    <p class="text-sm text-white/60">visori liberi nella prossima pausa prenotabile</p>
+                    <p class="font-display text-4xl font-black text-white tabular-nums">{{ sprintf('%02d', $freeCount) }}<span class="text-xl text-white/40">/{{ sprintf('%02d', $totalCount) }}</span></p>
+                    <p class="text-sm text-bone/60">visori liberi nella prossima pausa prenotabile</p>
                 </div>
             </section>
 
             <section class="{{ $card }} flex items-center gap-5">
-                <div class="flex size-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-indigo-500 to-fuchsia-500 shadow-lg shadow-fuchsia-500/30">
+                <div class="flex size-24 shrink-0 items-center justify-center rounded-3xl bg-grape">
                     <flux:icon.ticket class="size-10 text-white" />
                 </div>
                 <div>
-                    <p class="text-4xl font-semibold text-white tabular-nums">{{ $this->upcomingCount }}</p>
-                    <p class="text-sm text-white/60">{{ $this->upcomingCount === 1 ? 'prenotazione in programma' : 'prenotazioni in programma' }}</p>
+                    <p class="font-display text-4xl font-black text-white tabular-nums">{{ sprintf('%02d', $this->upcomingCount) }}</p>
+                    <p class="text-sm text-bone/60">{{ $this->upcomingCount === 1 ? 'prenotazione in programma' : 'prenotazioni in programma' }}</p>
                 </div>
             </section>
         </div>
@@ -463,7 +454,7 @@ new #[Title('Dashboard')] class extends Component {
     <section class="{{ $card }}">
         <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-                <h2 class="text-xl font-semibold text-white">Visori nella prossima pausa prenotabile</h2>
+                <h2 class="font-display text-xl font-extrabold text-white uppercase">Visori nella prossima pausa prenotabile</h2>
                 @if ($next = $this->nextBreak)
                     <p class="text-sm text-white/50">
                         {{ $next['day']->isToday() ? 'Oggi' : ucfirst($next['day']->locale('it')->isoFormat('dddd D MMM')) }}
@@ -474,7 +465,7 @@ new #[Title('Dashboard')] class extends Component {
                     <p class="text-sm text-white/50">Nessuna pausa nei prossimi giorni</p>
                 @endif
             </div>
-            <a href="{{ route('bookings.index') }}" wire:navigate class="text-sm font-medium text-sky-300 hover:text-sky-200">Vai a Prenota →</a>
+            <a href="{{ route('bookings.index') }}" wire:navigate class="text-sm font-semibold text-lime hover:underline">Vai a Prenota →</a>
         </div>
 
         <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
@@ -523,7 +514,7 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }} flex flex-col">
             <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300"><flux:icon.home class="size-5" /></span>
-                <h2 class="text-xl font-semibold text-white">Prestito a casa</h2>
+                <h2 class="font-display text-xl font-extrabold text-white uppercase">Prestito a casa</h2>
             </div>
 
             @if ($loan = $this->openLoan)
@@ -577,12 +568,12 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }} flex flex-col">
             <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-2xl bg-fuchsia-500/15 text-fuchsia-300"><flux:icon.light-bulb class="size-5" /></span>
-                <h2 class="text-xl font-semibold text-white">Proposte più votate</h2>
+                <h2 class="font-display text-xl font-extrabold text-white uppercase">Proposte più votate</h2>
             </div>
 
             @php
                 $maxVotes = max(1, (int) $this->topProposals->max('voters_count'));
-                $barColors = ['from-fuchsia-400 to-pink-500', 'from-indigo-400 to-violet-500', 'from-sky-400 to-cyan-400'];
+                $barColors = ['from-lime to-lime-dark', 'from-grape to-violet-500', 'from-sky-400 to-cyan-400'];
             @endphp
             <ol class="mt-5 space-y-4">
                 @forelse ($this->topProposals as $proposal)
@@ -609,7 +600,7 @@ new #[Title('Dashboard')] class extends Component {
     {{-- 4. Da fare (solo prof e subadmin con permessi) --}}
     @if (count($this->todo))
         <section class="space-y-3">
-            <h2 class="text-xl font-semibold text-white">Da fare</h2>
+            <h2 class="font-display text-xl font-extrabold text-white uppercase">Da fare</h2>
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 @foreach ($this->todo as $item)
                     @php
@@ -641,12 +632,12 @@ new #[Title('Dashboard')] class extends Component {
         @php
             $stats = $this->stats;
             $maxDay = max(1, collect($stats['days'])->max(fn ($d) => array_sum($d['counts'])));
-            $classColors = ['4B' => 'bg-sky-400', 'IFTS' => 'bg-fuchsia-400'];
+            $classColors = ['4B' => 'bg-lime', 'IFTS' => 'bg-grape'];
         @endphp
         <section class="{{ $card }}">
             <div class="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                    <h2 class="text-xl font-semibold text-white">Questa settimana</h2>
+                    <h2 class="font-display text-xl font-extrabold text-white uppercase">Questa settimana</h2>
                     <p class="text-sm text-white/50">Prenotazioni per giorno e per classe</p>
                 </div>
                 <div class="flex gap-4 text-xs text-white/60">

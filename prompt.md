@@ -526,3 +526,15 @@ aggiungi il callendario modificabile per ogni trimestre, esempio: il primo trime
 Cosa vi serve nel calendario della settimana di ogni trimestre? (esiste già la 'Settimana tipo' nella pagina Pause, con le pause modificabili toccandole) → Giorni giusti per classe (Recommended),Aggiungi toccando il calendario (Recommended)
 
 ---
+
+## 2026-12-01 09:56 — Claude Code (con 3 immagini allegate come esempio)
+
+fai un mix tra queste home page per la nostra home page, dashboard e login, sostituendo le immagini delle foto con i visori 3d, quindi copi solo il design
+
+---
+
+## 2026-12-01 10:09 — Claude Code
+
+Sì, unisci tutto
+
+---
