@@ -514,3 +514,9 @@ riprendiamo da dove ci siamo fermati ieri
 Sì, unisci e vai
 
 ---
+
+## 2026-12-01 09:47 — Claude Code
+
+aggiungi il callendario modificabile per ogni trimestre, esempio: il primo trimestre deve esserci il callendario per settimana in modo da poter modificare gli orari, perche tipo noi ifts siamo a scuola solo i primi 3 giorni mentre la 4b e qu il giovedi ed il venerdi
+
+---

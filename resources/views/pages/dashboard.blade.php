@@ -7,8 +7,10 @@ use App\Models\Loan;
 use App\Models\SchoolBreak;
 use App\Models\Term;
 use App\Models\User;
+use App\Services\BookingNotAllowed;
 use App\Services\BookingService;
 use Carbon\CarbonImmutable;
+use Flux\Flux;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
@@ -19,7 +21,8 @@ use Livewire\Component;
  * Dashboard: la prima pagina dopo il login. Riassume in un colpo d'occhio
  * la propria prenotazione, i visori nella prossima pausa, il prestito, le proposte
  * più votate e (solo per prof e subadmin) le cose da fare.
- * Qui si mostra soltanto: le azioni si fanno nelle pagine apposite.
+ * Da qui si può anche prenotare al volo un visore libero nella prossima pausa;
+ * le altre azioni si fanno nelle pagine apposite.
  */
 new #[Title('Dashboard')] class extends Component {
     private function user(): User
@@ -34,7 +37,8 @@ new #[Title('Dashboard')] class extends Component {
     }
 
     /**
-     * La prossima pausa (non ancora finita) della classe dell'utente, cercando fino a 2 settimane avanti.
+     * La prossima pausa ancora prenotabile (mancano più di 30 minuti all'inizio) della classe dell'utente,
+     * cercando fino a 2 settimane avanti: così i visori liberi si possono prenotare al volo.
      * Il prof non ha classe: per lui si usa la prima (4B).
      *
      * @return array{break: SchoolBreak, day: CarbonImmutable}|null
@@ -56,7 +60,7 @@ new #[Title('Dashboard')] class extends Component {
                 ->where('weekday', $day->dayOfWeekIso)
                 ->orderBy('starts_at')
                 ->get()
-                ->first(fn (SchoolBreak $b) => $b->endsOn($day)->isFuture());
+                ->first(fn (SchoolBreak $b) => $b->startsOn($day)->subMinutes(BookingService::CUTOFF_MINUTES)->isFuture());
 
             if ($break) {
                 return ['break' => $break, 'day' => $day];
@@ -152,6 +156,131 @@ new #[Title('Dashboard')] class extends Component {
 
         return $items;
     }
+
+    /**
+     * "Prenota al volo": si può prenotare dalla dashboard se la prossima pausa
+     * non è ancora chiusa (mancano più di 30 minuti). Le regole vere le controlla BookingService.
+     */
+    #[Computed]
+    public function canQuickBook(): bool
+    {
+        $next = $this->nextBreak;
+
+        return $next !== null
+            && ! $this->user()->isBlocked()
+            && $this->activeBooking === null
+            && now()->addMinutes(BookingService::CUTOFF_MINUTES)->lessThan($next['break']->startsOn($next['day']));
+    }
+
+    public function quickBook(int $headsetId): void
+    {
+        $next = $this->nextBreak;
+
+        try {
+            if (! $next) {
+                throw new BookingNotAllowed('Nessuna pausa nei prossimi giorni.');
+            }
+            $booking = app(BookingService::class)->book($this->user(), Headset::findOrFail($headsetId), $next['break'], $next['day']);
+            Flux::toast(variant: 'success', heading: 'Prenotato!', text: $booking->headset->label().' · '.$booking->schoolBreak->timeRange());
+        } catch (BookingNotAllowed $e) {
+            Flux::toast(variant: 'danger', heading: 'Non si può prenotare', text: $e->getMessage());
+        }
+    }
+
+    /**
+     * Avvisi per l'utente: le novità che lo riguardano.
+     *
+     * @return list<array{tone: string, icon: string, title: string, text: string}>
+     */
+    #[Computed]
+    public function notices(): array
+    {
+        $user = $this->user();
+        $notices = [];
+
+        // Prenotazioni future annullate dal prof (es. visore guasto) negli ultimi 7 giorni.
+        $cancelled = $user->bookings()
+            ->whereNotNull('cancel_reason')
+            ->whereDate('date', '>=', today()->toDateString())
+            ->where('cancelled_at', '>=', now()->subDays(7))
+            ->with('headset', 'schoolBreak')
+            ->get();
+        foreach ($cancelled as $booking) {
+            $notices[] = [
+                'tone' => 'rose', 'icon' => 'exclamation-triangle',
+                'title' => 'Prenotazione annullata',
+                'text' => $booking->headset->label().', '.$booking->date->locale('it')->isoFormat('dddd D MMMM').' '.$booking->schoolBreak->timeRange().'. '.$booking->cancel_reason.'. Prenotane un altro.',
+            ];
+        }
+
+        // Prestiti: approvato da ritirare, da riportare, rifiutato da poco.
+        foreach ($user->loans()->with('headset')->where('updated_at', '>=', now()->subDays(7))->get() as $loan) {
+            $due = $loan->due_at->locale('it')->isoFormat('dddd D MMMM [alle] HH:mm');
+
+            if ($loan->status === 'approvato' && $loan->pickup_date->isToday()) {
+                $notices[] = ['tone' => 'emerald', 'icon' => 'check-circle', 'title' => 'Prestito approvato',
+                    'text' => 'Ritira '.$loan->headset->label().' oggi alle '.config('quest.lessons_end').' e riportalo '.$due.'.'];
+            } elseif ($loan->status === 'approvato' && $loan->pickup_date->isFuture()) {
+                $notices[] = ['tone' => 'emerald', 'icon' => 'check-circle', 'title' => 'Prestito approvato',
+                    'text' => 'Ritira '.$loan->headset->label().' '.$loan->pickup_date->locale('it')->isoFormat('dddd D MMMM').' a fine lezioni.'];
+            } elseif ($loan->status === 'approvato' && $loan->returned_at === null) {
+                $notices[] = ['tone' => 'amber', 'icon' => 'clock', 'title' => 'Ricordati di riportarlo',
+                    'text' => $loan->headset->label().' va riportato '.$due.', altrimenti l\'account viene bloccato.'];
+            } elseif ($loan->status === 'rifiutato') {
+                $notices[] = ['tone' => 'zinc', 'icon' => 'x-circle', 'title' => 'Prestito rifiutato',
+                    'text' => 'Il prof non ha approvato il prestito di '.$loan->headset->label().'.'];
+            }
+        }
+
+        return $notices;
+    }
+
+    /**
+     * Statistiche per il prof sulla settimana in corso (da lunedì a venerdì).
+     *
+     * @return array{days: list<array{label: string, today: bool, counts: array<string, int>}>, total: int, slots: int, rate: int, topHeadset: ?string, topCount: int}
+     */
+    #[Computed]
+    public function stats(): array
+    {
+        $monday = CarbonImmutable::today()->startOfWeek();
+        $friday = $monday->addDays(4);
+        $available = Headset::where('available', true)->count();
+
+        $bookings = Booking::notCancelled()
+            ->whereDate('date', '>=', $monday->toDateString())
+            ->whereDate('date', '<=', $friday->toDateString())
+            ->with('schoolBreak', 'headset')
+            ->get();
+
+        $days = [];
+        $slots = 0;
+        for ($day = $monday; $day->lte($friday); $day = $day->addDay()) {
+            $ofDay = $bookings->filter(fn (Booking $b) => $b->date->isSameDay($day));
+            $counts = [];
+            foreach (User::CLASSI as $classe) {
+                $counts[$classe] = $ofDay->filter(fn (Booking $b) => $b->schoolBreak->classe === $classe)->count();
+            }
+            $days[] = ['label' => ucfirst($day->locale('it')->isoFormat('ddd')), 'today' => $day->isToday(), 'counts' => $counts];
+
+            // Posti disponibili quel giorno: pause di tutte le classi × visori disponibili.
+            $term = Term::forDate($day);
+            if ($term) {
+                $slots += SchoolBreak::where('term_id', $term->id)->where('weekday', $day->dayOfWeekIso)->count() * $available;
+            }
+        }
+
+        $top = $bookings->groupBy('headset_id')->sortByDesc(fn ($group) => $group->count())->first();
+
+        return [
+            'days' => $days,
+            'total' => $bookings->count(),
+            'slots' => $slots,
+            'rate' => $slots ? (int) round($bookings->count() / $slots * 100) : 0,
+            'topHeadset' => $top?->first()->headset->label(),
+            'topCount' => $top?->count() ?? 0,
+        ];
+    }
 }; ?>
 
 @php
@@ -222,8 +351,26 @@ new #[Title('Dashboard')] class extends Component {
                                 <p class="truncate text-lg font-semibold text-white">{{ $booking->headset->label() }} · {{ $day }}</p>
                                 <p class="text-sm text-white/70">
                                     {{ $booking->schoolBreak->position }}ª pausa · <span class="font-mono">{{ $booking->schoolBreak->timeRange() }}</span>
-                                    · <span class="font-medium text-sky-300">{{ $start->isPast() ? 'in corso' : $start->locale('it')->diffForHumans() }}</span>
                                 </p>
+                                {{-- Conto alla rovescia: lo aggiorna Alpine ogni secondo nel browser, senza ricaricare la pagina --}}
+                                <p class="mt-1 text-sm font-semibold text-sky-300 tabular-nums" wire:ignore
+                                   x-data="{
+                                       start: {{ $start->getTimestampMs() }},
+                                       end: {{ $booking->endsAt()->getTimestampMs() }},
+                                       text: '',
+                                       tick() {
+                                           const now = Date.now();
+                                           if (now >= this.end) { this.text = 'Pausa finita'; return; }
+                                           if (now >= this.start) { this.text = 'Adesso! Il visore è tuo fino alle {{ substr($booking->schoolBreak->ends_at, 0, 5) }}'; return; }
+                                           let s = Math.floor((this.start - now) / 1000);
+                                           const d = Math.floor(s / 86400); s %= 86400;
+                                           const h = Math.floor(s / 3600); s %= 3600;
+                                           const m = Math.floor(s / 60); s %= 60;
+                                           this.text = 'Tra ' + (d ? d + ' g ' : '') + (d || h ? h + ' h ' : '') + m + ' min ' + String(s).padStart(2, '0') + ' s';
+                                       },
+                                   }"
+                                   x-init="tick(); setInterval(() => tick(), 1000)"
+                                   x-text="text"></p>
                             </div>
                         </div>
                         <div class="mt-5">
@@ -263,7 +410,7 @@ new #[Title('Dashboard')] class extends Component {
                 </svg>
                 <div>
                     <p class="text-4xl font-semibold text-white tabular-nums">{{ $freeCount }}<span class="text-xl text-white/40">/{{ $totalCount }}</span></p>
-                    <p class="text-sm text-white/60">visori liberi nella prossima pausa</p>
+                    <p class="text-sm text-white/60">visori liberi nella prossima pausa prenotabile</p>
                 </div>
             </section>
 
@@ -289,11 +436,34 @@ new #[Title('Dashboard')] class extends Component {
         </div>
     @endif
 
+    {{-- Avvisi per te: prenotazioni annullate dal prof, prestiti approvati / da riportare / rifiutati --}}
+    @if ($notices = $this->notices)
+        @php
+            $noticeTones = [
+                'rose' => 'from-rose-500/20 to-rose-500/5 ring-rose-400/40 text-rose-300',
+                'emerald' => 'from-emerald-500/20 to-emerald-500/5 ring-emerald-400/40 text-emerald-300',
+                'amber' => 'from-amber-500/20 to-amber-500/5 ring-amber-400/40 text-amber-300',
+                'zinc' => 'from-white/10 to-white/[0.03] ring-white/15 text-zinc-300',
+            ];
+        @endphp
+        <section class="space-y-3" aria-label="Avvisi per te">
+            @foreach ($notices as $notice)
+                <div wire:key="n-{{ $loop->index }}" class="flex items-start gap-4 rounded-[2rem] bg-gradient-to-r p-5 ring-1 {{ $noticeTones[$notice['tone']] }}">
+                    <flux:icon :icon="$notice['icon']" class="mt-0.5 size-6 shrink-0" />
+                    <div>
+                        <p class="font-semibold text-white">{{ $notice['title'] }}</p>
+                        <p class="text-sm text-white/75">{{ $notice['text'] }}</p>
+                    </div>
+                </div>
+            @endforeach
+        </section>
+    @endif
+
     {{-- 2. Visori nella prossima pausa --}}
     <section class="{{ $card }}">
         <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-                <h2 class="text-xl font-semibold text-white">Visori nella prossima pausa</h2>
+                <h2 class="text-xl font-semibold text-white">Visori nella prossima pausa prenotabile</h2>
                 @if ($next = $this->nextBreak)
                     <p class="text-sm text-white/50">
                         {{ $next['day']->isToday() ? 'Oggi' : ucfirst($next['day']->locale('it')->isoFormat('dddd D MMM')) }}
@@ -311,8 +481,22 @@ new #[Title('Dashboard')] class extends Component {
             @foreach ($headsetsNow as ['headset' => $headset, 'status' => $status])
                 @php
                     [$label, $style, $dot, $text] = $statusStyle[$status] ?? $statusStyle['taken'];
+                    // Prenota al volo: i visori liberi diventano pulsanti, se la prossima pausa è ancora prenotabile.
+                    $quick = $status === 'free' && $this->canQuickBook;
+                    $next = $this->nextBreak;
                 @endphp
-                <div wire:key="h-{{ $headset->id }}" class="relative overflow-hidden rounded-2xl bg-gradient-to-b p-4 ring-1 transition hover:-translate-y-0.5 {{ $style }}">
+                <div wire:key="h-{{ $headset->id }}"
+                    @if ($quick)
+                        role="button" tabindex="0"
+                        wire:click="quickBook({{ $headset->id }})"
+                        wire:confirm="Prenotare {{ $headset->label() }} per la pausa {{ $next['break']->timeRange() }}?"
+                        @keydown.enter="$el.click()"
+                    @endif
+                    @class([
+                        'relative overflow-hidden rounded-2xl bg-gradient-to-b p-4 ring-1 transition hover:-translate-y-0.5',
+                        $style,
+                        'cursor-pointer hover:ring-emerald-300/70 focus-visible:outline-2 focus-visible:outline-emerald-300' => $quick,
+                    ])>
                     {{-- Numero grande "in filigrana" --}}
                     <span class="pointer-events-none absolute -right-1 -bottom-7 text-8xl font-black text-white/[0.06] tabular-nums">{{ $headset->number }}</span>
                     <div class="relative flex items-center justify-between gap-2">
@@ -328,7 +512,7 @@ new #[Title('Dashboard')] class extends Component {
                         </span>
                     </div>
                     <p class="relative mt-4 text-lg font-semibold text-white">{{ $headset->label() }}</p>
-                    <p class="relative text-xs text-white/50">{{ $headset->modelName() }}</p>
+                    <p class="relative text-xs text-white/50">{{ $quick ? 'Tocca per prenotarlo' : $headset->modelName() }}</p>
                 </div>
             @endforeach
         </div>
@@ -448,6 +632,63 @@ new #[Title('Dashboard')] class extends Component {
                         <p class="mt-1 text-sm text-white/60 group-hover:text-white">{{ $item['label'] }} →</p>
                     </a>
                 @endforeach
+            </div>
+        </section>
+    @endif
+
+    {{-- 5. Statistiche della settimana (solo il prof): servono a capire se i visori bastano --}}
+    @if ($user->isAdmin())
+        @php
+            $stats = $this->stats;
+            $maxDay = max(1, collect($stats['days'])->max(fn ($d) => array_sum($d['counts'])));
+            $classColors = ['4B' => 'bg-sky-400', 'IFTS' => 'bg-fuchsia-400'];
+        @endphp
+        <section class="{{ $card }}">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-semibold text-white">Questa settimana</h2>
+                    <p class="text-sm text-white/50">Prenotazioni per giorno e per classe</p>
+                </div>
+                <div class="flex gap-4 text-xs text-white/60">
+                    @foreach ($classColors as $classe => $color)
+                        <span class="flex items-center gap-1.5"><span class="size-2.5 rounded-full {{ $color }}"></span>{{ $classe }}</span>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mt-6 grid gap-8 md:grid-cols-[2fr_1fr]">
+                {{-- Barre impilate: altezza = prenotazioni del giorno, colori = classi --}}
+                <div class="flex h-48 items-end gap-3" role="img" aria-label="Prenotazioni per giorno della settimana">
+                    @foreach ($stats['days'] as $d)
+                        @php($sum = array_sum($d['counts']))
+                        <div class="flex h-full flex-1 flex-col items-center justify-end gap-2">
+                            <span class="text-xs text-white/60 tabular-nums">{{ $sum }}</span>
+                            <div class="flex w-full max-w-14 flex-col-reverse overflow-hidden rounded-xl bg-white/5" style="height: {{ max(4, round($sum / $maxDay * 100)) }}%">
+                                @foreach ($d['counts'] as $classe => $count)
+                                    @if ($count)
+                                        <div class="{{ $classColors[$classe] ?? 'bg-white/40' }}" style="height: {{ round($count / max(1, $sum) * 100) }}%" title="{{ $classe }}: {{ $count }}"></div>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <span @class(['text-xs', 'font-semibold text-white' => $d['today'], 'text-white/50' => ! $d['today']])>{{ $d['label'] }}</span>
+                        </div>
+                    @endforeach
+                </div>
+
+                <dl class="grid grid-cols-2 gap-4 md:grid-cols-1">
+                    <div>
+                        <dt class="text-sm text-white/50">Posti occupati</dt>
+                        <dd class="text-3xl font-semibold text-white tabular-nums">{{ $stats['rate'] }}%</dd>
+                        <dd class="text-xs text-white/40">{{ $stats['total'] }} prenotazioni su {{ $stats['slots'] }} posti</dd>
+                    </div>
+                    <div>
+                        <dt class="text-sm text-white/50">Visore più usato</dt>
+                        <dd class="text-xl font-semibold text-white">{{ $stats['topHeadset'] ?? '—' }}</dd>
+                        @if ($stats['topCount'])
+                            <dd class="text-xs text-white/40">{{ $stats['topCount'] }} prenotazioni</dd>
+                        @endif
+                    </div>
+                </dl>
             </div>
         </section>
     @endif
