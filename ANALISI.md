@@ -52,6 +52,7 @@
 | Grafica | pagina originale in stile "pagina prodotto Apple" (sfondo scuro, titoli grandi, animazioni allo scroll) applicata a tutta l'app; niente logo, testi o layout copiati da Apple | copia identica del sito Apple (non permessa: marchi e copyright) |
 | Modello 3D | file .glb con licenza libera (Creative Commons) trovato dagli autori, mostrato con model-viewer, con i crediti dell'autore | modello creato in codice; nessun 3D |
 | Nomi dei visori | "Quest 3 · 1"…"Quest 3 · 4" e "Quest 2", con un campo modello | nomi liberi |
+| Funzioni in più (01/12) | dall'elenco di 20 proposte gli autori hanno scelto le n. 7, 8, 9, 10, 15, 16, 17, 18, 19; ricarica dopo ogni uso, pagina Adesso pubblica senza nomi, chiusure per tutti o per una classe, export CSV + pagina stampabile | le altre 11 proposte (catalogo app, commenti, valutazioni, diario, registro azioni…) |
 | Prestito a casa: ritardo | l'admin segna la riconsegna; se il visore non torna in tempo il prestito risulta "in ritardo" e l'allievo non può più prenotare nessun visore | solo segnalazione |
 
 ## 4. Requisiti
@@ -100,3 +101,12 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R38 | Sulla propria prenotazione c'è il conto alla rovescia all'inizio della pausa | E4 | C | Dashboard → La tua prossima prenotazione |
 | R39 | Il prof vede le statistiche della settimana: prenotazioni per giorno e classe, posti occupati, visore più usato | E8 | C | Dashboard → Questa settimana (solo admin) |
 | R40 | Il prof può eliminare il profilo di un allievo o di un subadmin (non degli admin, non se stesso, non di chi ha un visore a casa) | E8, E18 | S | Amministrazione → Utenti, pulsante "Elimina" (deleteUser) |
+| R41 | Scheda di ogni visore con lo storico: chi l'ha usato e quando, prestiti e segnalazioni (solo per chi gestisce i visori) | E8, E11 | C | Amministrazione → Visori → "Scheda e storico" (/admin/visori/{n}) |
+| R42 | L'allievo segnala un problema su un visore; il prof lo vede in dashboard e in Visori e lo segna come risolto | E11 | S | pagina Segnala un problema (/segnala), Visori → Segnalazioni aperte |
+| R43 | Dopo ogni uso (pausa finita o prestito riconsegnato) il visore entra nella lista "da caricare e pulire" finché il prof non preme Fatto | E11 | S | Amministrazione → Visori → Da caricare e pulire (Headset::needsCare) |
+| R44 | Pagina pubblica da proiettare in aula con i visori liberi, prenotati, in uso, a casa e non disponibili, senza nomi, aggiornata ogni 30 secondi | E4 | C | /adesso |
+| R45 | Statistiche per il prof: visori più usati, fasce orarie più piene, giorni più richiesti, ritardi per classe, con grafici e tabella | E8 | C | Amministrazione → Statistiche (/admin/statistiche) |
+| R46 | Il prof pubblica un messaggio per tutti, visibile in home, dashboard e Adesso, con scadenza facoltativa | E8 | C | Amministrazione → Avvisi e chiusure |
+| R47 | Giorni di chiusura (gita, verifica, vacanze) per tutte le classi o per una: non si prenota e non si chiede il prestito | E5, E19 | S | Amministrazione → Avvisi e chiusure, BookingService, LoanService |
+| R48 | Esportazione di prenotazioni e prestiti in CSV (Excel) e in una pagina stampabile come PDF | E8 | C | Statistiche → Esporta per la scuola |
+| R49 | L'app si installa sul telefono come un'app (icona, tema scuro, schermo intero, pagina offline) | E1, E4 | C | manifest.webmanifest, sw.js, offline.html |
