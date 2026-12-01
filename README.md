@@ -8,8 +8,9 @@ Progetto di **Vasile Negru** e **Filippo Marcon**, corso 9dreams, Don Bosco San 
 
 | Chi | Cosa |
 |---|---|
-| Allievi (4B e IFTS) | Entrano con l'account Google della scuola dopo l'approvazione del prof · prenotano un visore per una pausa · chiedono un prestito a casa per una sera · propongono e votano nuove app |
-| Prof (admin) | Accetta o rifiuta chi chiede l'accesso · gestisce trimestri e orari delle pause · approva i prestiti e segna le riconsegne · segna i visori guasti · decide lo stato delle proposte · nomina dei subadmin scegliendo i loro permessi · sblocca chi è stato bloccato |
+| Allievi (4B e IFTS) | Entrano con Google o si registrano con l'email della scuola scegliendo la classe, poi il prof li accetta · prenotano un visore per una pausa (anche al volo dalla dashboard) · chiedono un prestito a casa per una sera · propongono e votano nuove app · segnalano un problema su un visore |
+| Prof (admin) | Accetta, rifiuta o elimina gli utenti · nomina dei subadmin scegliendo i loro permessi · gestisce trimestri, orari delle pause e giorni di chiusura · pubblica un avviso per tutti · approva i prestiti, segna le riconsegne e sblocca chi è in ritardo · segna i visori guasti e quelli caricati e puliti · vede statistiche ed esporta prenotazioni e prestiti |
+| In aula | La pagina pubblica **/adesso** (senza login e senza nomi) mostra in tempo reale i visori liberi e occupati, da proiettare sulla lavagna |
 
 Le regole di prenotazione (visore già occupato anche da una pausa sovrapposta dell'altra classe, una prenotazione attiva alla volta, turno successivo saltato, limite di 30 minuti, prestito max 1 a settimana, blocco per ritardo…) sono spiegate in [ANALISI.md](ANALISI.md), dove ogni requisito è collegato alla sua esigenza.
 
@@ -73,6 +74,23 @@ Facoltativo, in un secondo terminale: `php artisan schedule:work` controlla ogni
 
 Per ripartire da dati di prova puliti: `php artisan migrate:fresh --seed`.
 
+### Le pagine principali
+
+| Indirizzo | Pagina | Chi |
+|---|---|---|
+| `/` | Home con i visori 3D | tutti |
+| `/adesso` | Stato dei visori in tempo reale, da proiettare | tutti, senza login |
+| `/dashboard` | Riepilogo, prenota al volo, avvisi, conto alla rovescia | utenti accettati |
+| `/prenota`, `/prestito`, `/proposte`, `/segnala` | Prenotazioni, prestito a casa, proposte di app, segnalazioni | utenti accettati |
+| `/admin/utenti`, `/admin/visori`, `/admin/prestiti` | Gestione di utenti, visori (con scheda e storico) e prestiti | prof e subadmin con permesso |
+| `/admin/trimestri`, `/admin/avvisi` | Orari delle pause per trimestre, avvisi e giorni di chiusura | prof e subadmin con permesso |
+| `/admin/statistiche` | Statistiche ed esportazione CSV / stampa | prof e subadmin con permesso |
+| `/slide` | Le slide della presentazione | tutti |
+
+### Installarla come app
+
+Aprendo **http://localhost:8000** con Chrome o Edge compare l'icona "Installa" nella barra degli indirizzi; su iPhone/iPad: Condividi → "Aggiungi alla schermata Home". I browser permettono l'installazione solo su `localhost` o su un sito in **https**: dal tablet collegato con l'indirizzo IP del PC l'app si usa normalmente, ma non si installa.
+
 ## Utenti di prova
 
 Nella pagina di accesso aprire **"Accesso con account di prova"**. La password di tutti è `password`.
@@ -83,7 +101,7 @@ Nella pagina di accesso aprire **"Accesso con account di prova"**. La password d
 | `admin@quest.test` | Admin | Secondo amministratore, con gli stessi poteri del prof |
 | `sara@quest.test` | Subadmin (4B) | Vede solo le pagine admin per cui ha il permesso |
 | `luca@quest.test` | Studente 4B | Ha già una prenotazione attiva: non può prenotarne un'altra |
-| `marco@quest.test` | Studente 4B | Può prenotare subito, nei giorni della 4B (giovedì e venerdì) |
+| `marco@quest.test` | Studente 4B | Può prenotare subito, nei giorni della 4B (giovedì e venerdì), anche al volo dalla dashboard |
 | `andrea@quest.test` | Studente IFTS | Vede solo i giorni dell'IFTS (lunedì–mercoledì) |
 | `chiara@quest.test` | Studente IFTS | Ha un prestito a casa in attesa di approvazione |
 | `davide@quest.test` | Studente IFTS | Bloccato: non ha riportato un visore (il prof lo può sbloccare) |
@@ -116,8 +134,10 @@ php artisan test
 
 | Cartella / file | Contenuto |
 |---|---|
-| `app/Services/` | `BookingService` e `LoanService`: tutte le regole di prenotazioni e prestiti |
-| `app/Models/` | Utenti, visori, trimestri, pause (`SchoolBreak`), prenotazioni, prestiti, proposte |
+| `app/Services/` | `BookingService` e `LoanService` (tutte le regole di prenotazioni e prestiti), `StatsService` (statistiche) |
+| `app/Models/` | Utenti, visori, trimestri, pause (`SchoolBreak`), prenotazioni, prestiti, proposte, segnalazioni, avvisi, giorni di chiusura (`ClosureDay`) |
+| `app/Http/Controllers/` | Accedi con Google, esportazione CSV e pagina stampabile |
+| `public/manifest.webmanifest`, `public/sw.js` | App installabile (PWA) e pagina "sei offline" |
 | `resources/views/pages/` | Le pagine (componenti Livewire): prenota, prestito, proposte, admin |
 | `database/migrations/`, `database/seeders/` | Struttura del database e dati di prova |
 | `tests/Feature/` | I test automatici |
