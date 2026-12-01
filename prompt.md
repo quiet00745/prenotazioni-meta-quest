@@ -514,3 +514,23 @@ riprendiamo da dove ci siamo fermati ieri
 Sì, unisci e vai
 
 ---
+
+## 2026-12-01 09:32 — Claude Code (risposte alle domande di Claude)
+
+Con cosa facciamo le slide? Alla fine serve slide.pdf nel repository. → Pagina HTML nel progetto (Recommended)
+Quale scaletta (circa 10 minuti, stile 'vendita')? → 8 slide: problema → demo (Recommended)
+Come vi dividete la parola? (lo scrivo nelle note di ogni slide) → Alternati a metà (Recommended)
+
+---
+
+## 2026-12-01 09:32 — Claude Code
+
+hai aggiornato la cartella con le modifiche di ieri sera?
+
+---
+
+## 2026-12-01 09:32 — Claude Code
+
+del visore 3d che ruota scorrendo la pagina?
+
+---
