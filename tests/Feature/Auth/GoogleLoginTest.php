@@ -4,7 +4,6 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Route;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as GoogleUser;
@@ -50,6 +49,40 @@ class GoogleLoginTest extends TestCase
 
         // Finché il prof non accetta, l'app lo rimanda alla pagina di attesa.
         $this->get(route('bookings.index'))->assertRedirect(route('access.pending'));
+    }
+
+    public function test_al_primo_accesso_con_google_si_va_subito_a_scegliere_la_classe(): void
+    {
+        $this->fakeGoogle('nuovo.allievo@donboscosandona.it');
+
+        $this->get(route('google.callback'))->assertRedirect(route('access.pending'));
+
+        $this->get(route('access.pending'))
+            ->assertSee('Scegli la tua classe')
+            ->assertSee('value="4B"', false)
+            ->assertSee('value="IFTS"', false);
+    }
+
+    public function test_chi_e_gia_registrato_non_sceglie_di_nuovo_la_classe(): void
+    {
+        // Già accettato dal prof: entra direttamente nell'app.
+        User::factory()->create(['email' => 'giulia@donboscosandona.it', 'classe' => '4B']);
+        $this->fakeGoogle('giulia@donboscosandona.it', 'google-giulia');
+
+        $this->get(route('google.callback'))->assertRedirect(route('bookings.index'));
+        $this->assertSame('4B', User::where('email', 'giulia@donboscosandona.it')->value('classe'));
+    }
+
+    public function test_chi_ha_gia_scelto_la_classe_ma_aspetta_il_prof_vede_solo_l_attesa(): void
+    {
+        User::factory()->pending()->create(['email' => 'marco@donboscosandona.it', 'classe' => 'IFTS']);
+        $this->fakeGoogle('marco@donboscosandona.it', 'google-marco');
+
+        $this->get(route('google.callback'));
+
+        $this->get(route('access.pending'))
+            ->assertSee('Richiesta inviata')
+            ->assertDontSee('Scegli la tua classe');
     }
 
     public function test_un_account_fuori_dalla_scuola_viene_rifiutato_subito(): void
@@ -105,11 +138,5 @@ class GoogleLoginTest extends TestCase
 
         $this->actingAs($user)->get(route('bookings.index'))->assertRedirect(route('access.pending'));
         $this->actingAs($user)->get(route('access.pending'))->assertSee('Richiesta rifiutata');
-    }
-
-    public function test_la_registrazione_libera_non_esiste_piu(): void
-    {
-        $this->assertFalse(Route::has('register'));
-        $this->get('/register')->assertNotFound();
     }
 }

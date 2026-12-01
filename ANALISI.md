@@ -99,3 +99,4 @@ Priorità: **M** = indispensabile (deve funzionare alla demo), **S** = important
 | R37 | La dashboard mostra gli avvisi che riguardano l'utente: prenotazione annullata, prestito approvato o rifiutato, promemoria di riconsegna | E4, E11, E13 | C | Dashboard → Avvisi |
 | R38 | Sulla propria prenotazione c'è il conto alla rovescia all'inizio della pausa | E4 | C | Dashboard → La tua prossima prenotazione |
 | R39 | Il prof vede le statistiche della settimana: prenotazioni per giorno e classe, posti occupati, visore più usato | E8 | C | Dashboard → Questa settimana (solo admin) |
+| R40 | Il prof può eliminare il profilo di un allievo o di un subadmin (non degli admin, non se stesso, non di chi ha un visore a casa) | E8, E18 | S | Amministrazione → Utenti, pulsante "Elimina" (deleteUser) |

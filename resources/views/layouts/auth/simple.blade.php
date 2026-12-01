@@ -46,7 +46,7 @@
                     {{ $slot }}
                 </div>
                 <div class="pointer-events-none absolute -top-5 -right-2 rotate-6 rounded-[1.4rem] rounded-bl-md bg-grape px-4 py-2 font-marker text-base text-white shadow-xl">
-                    Bentornato!
+                    {{ request()->routeIs("register") ? "Benvenuto!" : "Bentornato!" }}
                 </div>
             </section>
         </div>
