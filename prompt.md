@@ -540,3 +540,9 @@ del visore 3d che ruota scorrendo la pagina?
 ok, cosa si puo mettere nella dashboard
 
 ---
+
+## 2026-12-01 09:42 — Claude Code (risposte alle domande di Claude)
+
+Cosa aggiungiamo alla dashboard? (la dashboard ha già: prossima prenotazione, anello visori liberi, visori nella prossima pausa, prestito, proposte top, cose da fare per il prof) → Prenota al volo (Recommended),Avvisi per te (Recommended),Conto alla rovescia,Statistiche per il prof
+
+---
