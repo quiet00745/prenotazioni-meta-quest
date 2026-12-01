@@ -27,6 +27,9 @@
                     <flux:sidebar.item icon="light-bulb" :href="route('proposals.index')" :current="request()->routeIs('proposals.index')" wire:navigate>
                         Proposte di app
                     </flux:sidebar.item>
+                    <flux:sidebar.item icon="exclamation-triangle" :href="route('reports.create')" :current="request()->routeIs('reports.create')" wire:navigate>
+                        Segnala un problema
+                    </flux:sidebar.item>
                     <flux:sidebar.item icon="sparkles" :href="route('home')">
                         Scopri i visori
                     </flux:sidebar.item>

@@ -42,6 +42,11 @@ Route::middleware(['auth', 'verified', 'approved'])->group(function () {
 
     // Visori: segnare guasti/scarichi o aggiungerne (permesso "gestire_visori").
     Route::livewire('admin/visori', 'pages::admin.headsets')->middleware('can:gestire_visori')->name('admin.headsets');
+    // Scheda di un visore con lo storico (contiene i nomi: solo per chi gestisce i visori).
+    Route::livewire('admin/visori/{headset}', 'pages::admin.headset-show')->middleware('can:gestire_visori')->name('admin.headsets.show');
+
+    // Segnala un problema su un visore: tutti gli utenti accettati.
+    Route::livewire('segnala', 'pages::reports.create')->name('reports.create');
 
     // Proposte di nuove app: tutti propongono e votano; lo stato lo cambia chi ha "gestire_proposte".
     Route::livewire('proposte', 'pages::proposals.index')->name('proposals.index');

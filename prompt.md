@@ -626,3 +626,12 @@ Qualità e accessibilità
                                                                                                                                                                                                                                                                                                 di queste opzioni aggiungi solo le opzioni 7,8,9,10,15,16,17,18,19
 
 ---
+
+## 2026-12-01 10:35 — Claude Code (risposte alle domande di Claude)
+
+9. Promemoria ricarica e pulizia: quando un visore finisce nella lista 'da caricare e igienizzare'? → Dopo ogni uso (Recommended)
+10. Pagina 'Adesso' da proiettare in aula: chi la vede e cosa mostra? → Pubblica, senza nomi (Recommended)
+17. Giorni di chiusura (gite, verifiche, vacanze): per chi valgono? → Tutti o una classe (Recommended)
+18. Esportazione per la scuola: in che formato? → CSV + pagina stampabile in PDF (Recommended)
+
+---
