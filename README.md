@@ -1,2 +1,132 @@
-# prenotazioni-meta-quest
-Quest: web app per prenotare i 5 visori Meta Quest della scuola durante le pause e proporre nuove app da acquistare. Realizzata con Laravel e Tailwind CSS da una coppia di allievi 9dreams, partendo da interviste a compagni e docenti. Include analisi delle esigenze, dati di prova e prompt usati con Claude Code.
+# Quest
+
+**Quest** è l'app web per prenotare i 5 visori Meta Quest della scuola (4 Meta Quest 3 e 1 Meta Quest 2) durante le pause e per proporre nuove app da acquistare.
+
+Progetto di **Vasile Negru** e **Filippo Marcon**, corso 9dreams, Don Bosco San Donà.
+
+## Cosa si può fare
+
+| Chi | Cosa |
+|---|---|
+| Allievi (4B e IFTS) | Entrano con l'account Google della scuola dopo l'approvazione del prof · prenotano un visore per una pausa · chiedono un prestito a casa per una sera · propongono e votano nuove app |
+| Prof (admin) | Accetta o rifiuta chi chiede l'accesso · gestisce trimestri e orari delle pause · approva i prestiti e segna le riconsegne · segna i visori guasti · decide lo stato delle proposte · nomina dei subadmin scegliendo i loro permessi · sblocca chi è stato bloccato |
+
+Le regole di prenotazione (visore già occupato anche da una pausa sovrapposta dell'altra classe, una prenotazione attiva alla volta, turno successivo saltato, limite di 30 minuti, prestito max 1 a settimana, blocco per ritardo…) sono spiegate in [ANALISI.md](ANALISI.md), dove ogni requisito è collegato alla sua esigenza.
+
+## Tecnologie
+
+- **Laravel 13** con lo starter kit **Livewire** (Livewire 4, Flux UI) e **Tailwind CSS 4**
+- **SQLite** come database
+- **Laravel Socialite** per "Accedi con Google"
+- **model-viewer** per i modelli 3D dei visori
+- Test automatici con PHPUnit (`php artisan test`)
+
+## Requisiti
+
+- PHP **8.3** o più recente, con le estensioni `mbstring`, `xml`, `curl`, `sqlite3`, `zip`, `bcmath`, `intl`
+- **Composer** 2
+- **Node.js 22.12** o più recente (consigliato Node 24 LTS) con **npm 10+**
+- **git**
+
+Su Ubuntu / WSL (quello che abbiamo usato noi):
+
+```bash
+sudo apt update
+sudo apt install -y php-cli php-mbstring php-xml php-curl php-sqlite3 php-zip php-bcmath php-intl sqlite3 unzip composer git
+# Node 24 LTS da NodeSource (la versione di Ubuntu è troppo vecchia per Vite+)
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+## Installazione su un altro PC
+
+```bash
+# 1. Scaricare il progetto
+git clone https://github.com/quiet00745/prenotazioni-meta-quest.git
+cd prenotazioni-meta-quest
+
+# 2. Librerie PHP e JavaScript
+composer install
+npm install
+
+# 3. Configurazione: copiare il file di esempio e generare la chiave segreta
+cp .env.example .env
+php artisan key:generate
+
+# 4. Database SQLite con i dati di prova (utenti, visori, trimestri, prenotazioni, prestiti, proposte)
+touch database/database.sqlite
+php artisan migrate --seed
+
+# 5. Compilare CSS e JavaScript
+npm run build
+```
+
+## Avvio
+
+```bash
+php artisan serve
+```
+
+Poi aprire **http://localhost:8000**.
+
+Facoltativo, in un secondo terminale: `php artisan schedule:work` controlla ogni 5 minuti i prestiti scaduti (li segna "in ritardo" e blocca l'allievo). Lo stesso controllo parte anche quando si aprono le pagine dei prestiti.
+
+Per ripartire da dati di prova puliti: `php artisan migrate:fresh --seed`.
+
+## Utenti di prova
+
+Nella pagina di accesso aprire **"Accesso con account di prova"**. La password di tutti è `password`.
+
+| Email | Ruolo | Da provare |
+|---|---|---|
+| `prof@quest.test` | Admin (prof) | Amministrazione: utenti, prestiti, visori, trimestri e orari |
+| `sara@quest.test` | Subadmin (4B) | Vede solo le pagine admin per cui ha il permesso |
+| `luca@quest.test` | Studente 4B | Ha già una prenotazione attiva: non può prenotarne un'altra |
+| `marco@quest.test` | Studente 4B | Può prenotare subito |
+| `andrea@quest.test` | Studente IFTS | Pause dell'IFTS, in parte sovrapposte a quelle della 4B |
+| `chiara@quest.test` | Studente IFTS | Ha un prestito a casa in attesa di approvazione |
+| `davide@quest.test` | Studente IFTS | Bloccato: non ha riportato un visore (il prof lo può sbloccare) |
+| `nuovo@quest.test` | Richiesta in attesa | Vede la pagina "Richiesta inviata" finché il prof non lo accetta |
+
+## Accedi con Google (facoltativo)
+
+Senza queste chiavi l'app funziona con gli utenti di prova; il pulsante "Accedi con Google" invece non funziona.
+
+1. Su **console.cloud.google.com** creare un progetto, poi in *API e servizi*:
+   - **Schermata consenso OAuth**: tipo *Interno* (solo account della scuola) oppure *Esterno* aggiungendo gli utenti di prova;
+   - **Credenziali → Crea credenziali → ID client OAuth → Applicazione web**, con URI di reindirizzamento `http://localhost:8000/auth/google/callback`.
+2. Copiare ID client e client secret nel file `.env` (**mai** nel repository):
+
+   ```env
+   GOOGLE_CLIENT_ID=...
+   GOOGLE_CLIENT_SECRET=...
+   QUEST_ADMIN_EMAILS=email-del-prof@donboscosandona.it
+   ```
+
+Solo gli account `@donboscosandona.it` possono chiedere l'accesso. Le email in `QUEST_ADMIN_EMAILS` entrano subito come admin, così il prof può accettare le prime richieste.
+
+## Test
+
+```bash
+php artisan test
+```
+
+## Com'è organizzato il repository
+
+| Cartella / file | Contenuto |
+|---|---|
+| `app/Services/` | `BookingService` e `LoanService`: tutte le regole di prenotazioni e prestiti |
+| `app/Models/` | Utenti, visori, trimestri, pause (`SchoolBreak`), prenotazioni, prestiti, proposte |
+| `resources/views/pages/` | Le pagine (componenti Livewire): prenota, prestito, proposte, admin |
+| `database/migrations/`, `database/seeders/` | Struttura del database e dati di prova |
+| `tests/Feature/` | I test automatici |
+| `public/models/` | I modelli 3D dei visori (crediti in `CREDITS.md`) |
+| `ANALISI.md` | Fonti, esigenze, decisioni e requisiti |
+| `CLAUDE.md` | Regole e informazioni sul progetto per Claude Code |
+| `prompt.md` | Tutti i prompt usati con Claude Code |
+
+Lavoriamo con un **branch per ogni funzionalità** (`feature/...`), unito a `main` con un merge commit quando funziona. La versione consegnata è il tag **`v1.0`**.
+
+## Crediti
+
+Modelli 3D con licenza CC-BY 4.0: "Meta Quest 3" di Elin e "Oculus quest 2" di NosTeam (Sketchfab), vedi [public/models/CREDITS.md](public/models/CREDITS.md). Meta Quest è un marchio di Meta Platforms, Inc.; Quest è un progetto scolastico non affiliato a Meta.
