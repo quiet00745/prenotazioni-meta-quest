@@ -702,3 +702,9 @@ Sì, unisci
 confronta i 3 file pdf che ti ho mandato a inizio proggetto e proponi altre idee per prendere un 10/10
 
 ---
+
+## 2026-12-01 13:02 — Claude Code
+
+confronta con il nostro sito/app e dicci se dobbiamo sistemare qualcosa
+
+---
