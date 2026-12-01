@@ -107,7 +107,7 @@
             </div>
             <div class="flex items-end gap-10">
                 <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-lime">19</p><p class="mt-2 text-[#8E8E93]">esigenze</p></div>
-                <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-white">39</p><p class="mt-2 text-[#8E8E93]">requisiti</p></div>
+                <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-white">49</p><p class="mt-2 text-[#8E8E93]">requisiti</p></div>
                 <p class="max-w-[22ch] pb-3 text-[clamp(1rem,1.3vw,1.3rem)] text-[#C7C7CC]">Ogni requisito è collegato alla sua esigenza e a dove si trova nell'app. Tutti realizzati.</p>
             </div>
         </div>
@@ -118,11 +118,13 @@
     <section class="slide">
         <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">La soluzione</p>
         <h2 class="max-w-[18ch] text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Quest: tutto quello che serve, dal telefono.</h2>
-        <dl class="mt-12 grid max-w-6xl gap-x-14 gap-y-9 text-[clamp(1.05rem,1.5vw,1.5rem)] md:grid-cols-2">
+        <dl class="mt-10 grid max-w-6xl gap-x-14 gap-y-7 text-[clamp(1rem,1.4vw,1.4rem)] md:grid-cols-2">
             <div><dt class="font-semibold text-[#F5F5F7]">Prenota una pausa</dt><dd class="mt-1 text-[#8E8E93]">Giorno, pausa, visore libero: tre tocchi.</dd></div>
             <div><dt class="font-semibold text-[#F5F5F7]">Portalo a casa</dt><dd class="mt-1 text-[#8E8E93]">Una sera a settimana, con l'ok del prof.</dd></div>
             <div><dt class="font-semibold text-[#F5F5F7]">Proponi un'app</dt><dd class="mt-1 text-[#8E8E93]">La classe vota, il prof decide cosa comprare.</dd></div>
             <div><dt class="font-semibold text-[#F5F5F7]">Il pannello del prof</dt><dd class="mt-1 text-[#8E8E93]">Chi entra, orari dei trimestri, visori guasti, prestiti.</dd></div>
+            <div><dt class="font-semibold text-[#F5F5F7]">Adesso, in aula</dt><dd class="mt-1 text-[#8E8E93]">Sul proiettore i visori liberi e occupati, senza nomi.</dd></div>
+            <div><dt class="font-semibold text-[#F5F5F7]">Visori sempre pronti</dt><dd class="mt-1 text-[#8E8E93]">Problemi segnalati, ricarica e pulizia dopo ogni uso.</dd></div>
         </dl>
         <aside class="notes"><b>Vasile</b>, poi passa la parola a Filippo: «Filippo vi fa vedere perché funziona davvero.»</aside>
     </section>
@@ -137,7 +139,7 @@
             <p>Si prenota e si annulla fino a 30 minuti prima. Le pause passate sono chiuse.</p>
             <p>Chi non riporta il visore viene bloccato in automatico; solo il prof lo sblocca.</p>
             <p>Si entra solo con l'account della scuola, e il prof accetta ogni richiesta.</p>
-            <p><span class="text-lime">106 test automatici</span> provano ogni regola e ogni caso limite.</p>
+            <p><span class="text-lime">134 test automatici</span> provano ogni regola e ogni caso limite.</p>
         </div>
         <aside class="notes"><b>Filippo.</b> Insistete sui casi limite: il prof li valuta. Se chiedono dove sono le regole: app/Services/BookingService.php e LoanService.php, ogni regola è un controllo con il suo messaggio in italiano.</aside>
     </section>
@@ -146,7 +148,7 @@
     <section class="slide">
         <p class="mb-4 font-marker text-[clamp(1.2rem,1.8vw,1.8rem)] text-lime">Demo</p>
         <h2 class="text-[clamp(2.2rem,4.4vw,4.4rem)] font-display font-extrabold leading-[1.05] tracking-tight">Proviamola.</h2>
-        <ol class="mt-10 max-w-5xl space-y-4 text-[clamp(1.05rem,1.55vw,1.55rem)] text-[#C7C7CC]">
+        <ol class="mt-8 max-w-5xl space-y-3 text-[clamp(1.05rem,1.55vw,1.55rem)] text-[#C7C7CC]">
             @foreach ([
                 "La home: il visore 3D che gira scorrendo, {$available} visori su {$headsets} disponibili ora.",
                 'Il prof accetta una richiesta di accesso e sceglie la classe.',
@@ -154,6 +156,7 @@
                 'Marco prenota al volo dalla dashboard, anche dal telefono.',
                 'Il prof segna un visore guasto: chi l\'aveva prenotato vede l\'avviso.',
                 'Davide è bloccato per un prestito in ritardo: il prof lo sblocca.',
+                'Sul proiettore: la pagina Adesso si aggiorna da sola.',
             ] as $i => $step)
                 <li class="flex gap-5">
                     <span class="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-lime font-display text-base font-black text-black">{{ $i + 1 }}</span>
@@ -175,7 +178,7 @@
             </div>
             <div>
                 <p class="font-semibold text-[#F5F5F7]">Git</p>
-                <p class="mt-2 text-[#8E8E93]">Oltre 85 commit, un branch per funzione unito a main quando i test passano. Consegna: tag v1.0. .env e vendor esclusi.</p>
+                <p class="mt-2 text-[#8E8E93]">Oltre 100 commit, un branch per funzione unito a main quando i test passano. Consegna: tag v1.0. .env e vendor esclusi.</p>
             </div>
             <div>
                 <p class="font-semibold text-[#F5F5F7]">Claude Code</p>
