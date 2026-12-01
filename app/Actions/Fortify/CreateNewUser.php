@@ -48,11 +48,11 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $input['password'],
             'classe' => $isProf ? null : $input['classe'],
             'role' => $isProf ? 'admin' : 'studente',
-            'status' => $isProf ? 'approvato' : 'in_attesa',
+            // Niente approvazione del prof (decisione del 01/12): si entra subito nell'app.
+            'status' => 'approvato',
         ]);
 
-        // Niente email di verifica: l'identità la controlla il prof quando accetta la richiesta
-        // (e sul PC della demo non c'è un server di posta).
+        // Niente email di verifica: basta l'email della scuola (e sul PC della demo non c'è un server di posta).
         $user->forceFill(['email_verified_at' => now()])->save();
 
         return $user;

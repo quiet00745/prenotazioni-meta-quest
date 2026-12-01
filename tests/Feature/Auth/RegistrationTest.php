@@ -35,7 +35,7 @@ class RegistrationTest extends TestCase
             ->assertSee('value="IFTS"', false);
     }
 
-    public function test_chi_si_registra_resta_in_attesa_con_la_sua_classe(): void
+    public function test_chi_si_registra_entra_subito_con_la_sua_classe(): void
     {
         $this->post(route('register.store'), $this->form());
 
@@ -43,12 +43,12 @@ class RegistrationTest extends TestCase
         $this->assertNotNull($user);
         $this->assertSame('IFTS', $user->classe);
         $this->assertSame('studente', $user->role);
-        $this->assertSame('in_attesa', $user->status);
+        $this->assertSame('approvato', $user->status);
 
-        // Finché il prof non accetta, vede solo la pagina di attesa.
+        // Niente approvazione del prof: può prenotare subito.
         $this->assertAuthenticated();
-        $this->get(route('bookings.index'))->assertRedirect(route('access.pending'));
-        $this->get(route('access.pending'))->assertSee('Richiesta inviata');
+        $this->get(route('bookings.index'))->assertOk();
+        $this->get(route('dashboard'))->assertOk();
     }
 
     public function test_servono_email_della_scuola_e_classe_valida(): void

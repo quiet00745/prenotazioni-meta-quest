@@ -146,9 +146,6 @@ new #[Title('Dashboard')] class extends Component {
         $user = $this->user();
         $items = [];
 
-        if ($user->hasPermission('gestire_utenti')) {
-            $items[] = ['label' => 'Richieste di accesso', 'count' => User::where('status', 'in_attesa')->count(), 'route' => 'admin.users', 'tone' => 'sky', 'icon' => 'user-plus'];
-        }
         if ($user->hasPermission('approvare_prestiti')) {
             $items[] = ['label' => 'Prestiti da approvare', 'count' => Loan::where('status', 'in_attesa')->count(), 'route' => 'admin.loans', 'tone' => 'amber', 'icon' => 'clipboard-document-check'];
             $items[] = ['label' => 'Visori da riavere', 'count' => Loan::whereIn('status', ['approvato', 'in_ritardo'])->whereNull('returned_at')->count(), 'route' => 'admin.loans', 'tone' => 'red', 'icon' => 'arrow-uturn-left'];

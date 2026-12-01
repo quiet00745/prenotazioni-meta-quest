@@ -41,8 +41,7 @@
                 @can('admin')
                     <flux:sidebar.group heading="Amministrazione" class="grid">
                         @can('gestire_utenti')
-                            @php($pending = \App\Models\User::where('status', 'in_attesa')->count())
-                            <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" :badge="$pending ?: null" wire:navigate>
+                            <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
                                 Utenti
                             </flux:sidebar.item>
                         @endcan

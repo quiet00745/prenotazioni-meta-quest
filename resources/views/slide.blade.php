@@ -138,7 +138,7 @@
             <p>Una prenotazione attiva alla volta, e dopo la pausa si salta un turno: tocca a tutti.</p>
             <p>Si prenota e si annulla fino a 30 minuti prima. Le pause passate sono chiuse.</p>
             <p>Chi non riporta il visore viene bloccato in automatico; solo il prof lo sblocca.</p>
-            <p>Si entra solo con l'account della scuola, e il prof accetta ogni richiesta.</p>
+            <p>Si entra solo con l'email della scuola: ti registri, scegli la classe e prenoti subito.</p>
             <p><span class="text-lime">134 test automatici</span> provano ogni regola e ogni caso limite.</p>
         </div>
         <aside class="notes"><b>Filippo.</b> Insistete sui casi limite: il prof li valuta. Se chiedono dove sono le regole: app/Services/BookingService.php e LoanService.php, ogni regola è un controllo con il suo messaggio in italiano.</aside>
@@ -151,7 +151,7 @@
         <ol class="mt-8 max-w-5xl space-y-3 text-[clamp(1.05rem,1.55vw,1.55rem)] text-[#C7C7CC]">
             @foreach ([
                 "La home: il visore 3D che gira scorrendo, {$available} visori su {$headsets} disponibili ora.",
-                'Il prof accetta una richiesta di accesso e sceglie la classe.',
+                'Un nuovo allievo si registra, sceglie la classe ed entra subito.',
                 'Luca prova a prenotare un secondo visore: l\'app glielo impedisce.',
                 'Marco prenota al volo dalla dashboard, anche dal telefono.',
                 'Il prof segna un visore guasto: chi l\'aveva prenotato vede l\'avviso.',

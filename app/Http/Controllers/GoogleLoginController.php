@@ -16,10 +16,9 @@ use Throwable;
  * 2. Google, dopo il login, rimanda a callback() con un codice.
  * 3. callback(): Socialite scambia il codice con i dati dell'account (nome, email, id).
  *    - Solo gli account della scuola (@donboscosandona.it) possono entrare.
- *    - Al primo accesso (utente mai registrato) si crea l'utente "in attesa" e SENZA classe,
- *      e lo si manda subito a scegliere la classe (pagina Richiesta di accesso); poi il prof lo accetta.
- *    - Chi è già registrato non sceglie di nuovo la classe: entra direttamente
- *      (o vede la pagina di attesa, se il prof non l'ha ancora accettato).
+ *    - Al primo accesso (utente mai registrato) si crea l'utente SENZA classe e lo si manda
+ *      a sceglierla; poi entra subito nell'app (niente approvazione del prof, decisione del 01/12).
+ *    - Chi è già registrato non sceglie di nuovo la classe: entra direttamente.
  *    - Le email in QUEST_ADMIN_EMAILS entrano subito come admin (il prof).
  */
 class GoogleLoginController extends Controller
@@ -66,10 +65,10 @@ class GoogleLoginController extends Controller
         if (! $user) {
             $isProf = in_array($email, config('quest.admin_emails'), true);
 
-            // Nuova richiesta di accesso: classe da scegliere, stato "in attesa" (il prof entra subito).
+            // Nuovo utente: entra subito (niente approvazione del prof), deve solo scegliere la classe.
             $user = new User([
                 'role' => $isProf ? 'admin' : 'studente',
-                'status' => $isProf ? 'approvato' : 'in_attesa',
+                'status' => 'approvato',
             ]);
         }
 
@@ -85,7 +84,7 @@ class GoogleLoginController extends Controller
         request()->session()->regenerate();
 
         // Primo accesso di un allievo (nessuna classe ancora): subito alla scelta della classe.
-        if ($user->classe === null && $user->status === 'in_attesa') {
+        if ($user->needsClasse()) {
             return redirect()->route('access.pending');
         }
 

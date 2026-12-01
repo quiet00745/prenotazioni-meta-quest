@@ -31,7 +31,7 @@
         </a>
         @endif
 
-        {{-- Registrazione con email e password: si sceglie la classe, poi il prof accetta --}}
+        {{-- Registrazione con email e password: si sceglie la classe e si entra subito --}}
         <a href="{{ route('register') }}" wire:navigate data-test="register-button"
             class="flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-base font-semibold text-bone ring-2 ring-grape transition hover:bg-grape hover:text-white">
             {{ $google ? 'Non hai Google?' : 'Prima volta?' }} <span class="font-bold">Registrati</span>

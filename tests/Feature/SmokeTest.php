@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 /**
  * Controllo generale ("smoke test"): con i dati del seeder apre OGNI pagina
- * come ospite, utente in attesa, studente, subadmin e prof, in momenti diversi
+ * come ospite, allievo senza classe, studente, subadmin e prof, in momenti diversi
  * della settimana (durante una pausa, di sera, nel weekend, fuori dai trimestri).
  * Nessuna pagina deve dare errore, e ognuno vede solo quello che gli spetta.
  */
@@ -61,9 +61,9 @@ class SmokeTest extends TestCase
             $this->get($url)->assertRedirect(route('login'));
         }
 
-        // In attesa di approvazione: solo la pagina "richiesta inviata".
-        $this->actingAs(User::where('email', 'nuovo@quest.test')->first());
-        $this->get('/richiesta-accesso')->assertOk();
+        // Primo accesso con Google, classe non ancora scelta: solo la pagina di scelta della classe.
+        $this->actingAs(User::factory()->create(['classe' => null]));
+        $this->get('/richiesta-accesso')->assertOk()->assertSee('Scegli la tua classe');
         $this->get('/dashboard')->assertRedirect(route('access.pending'));
 
         // Studenti delle due classi: le loro pagine sì, quelle admin no.
