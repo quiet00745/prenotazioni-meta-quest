@@ -43,4 +43,15 @@ class NowPageTest extends TestCase
             ->assertSee('Oggi non è a scuola')     // la 4B il lunedì non c'è
             ->assertDontSee('Nome Segreto');       // niente nomi
     }
+
+    public function test_ogni_visore_ha_il_modello_3d_del_suo_tipo(): void
+    {
+        Headset::create(['number' => 1, 'name' => 'Quest 3 · 1', 'model' => 'quest3']);
+        Headset::create(['number' => 5, 'name' => 'Quest 2', 'model' => 'quest2']);
+
+        $html = $this->get(route('now'))->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, 'models/quest3.glb'));
+        $this->assertSame(1, substr_count($html, 'models/quest2.glb'));
+    }
 }

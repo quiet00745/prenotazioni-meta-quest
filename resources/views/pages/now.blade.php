@@ -125,7 +125,14 @@ new #[Layout('layouts::screen')] #[Title('Adesso')] class extends Component {
             @php([$label, $style] = $styles[$status])
             <div wire:key="now-{{ $headset->id }}" class="flex flex-col justify-between rounded-[2rem] p-6 ring-2 {{ $style }}">
                 <span class="font-display text-7xl leading-none font-black text-white tabular-nums sm:text-8xl">{{ sprintf('%02d', $headset->number) }}</span>
-                <div class="mt-6">
+
+                {{-- Il modello 3D del visore (Quest 3 o Quest 2) che gira da solo.
+                     wire:ignore: l'aggiornamento ogni 30 secondi non lo ricarica da capo. --}}
+                <div wire:ignore wire:key="now-3d-{{ $headset->id }}" @class(['relative -mx-4 my-1 h-48 sm:h-56', 'opacity-40 grayscale' => $status === 'unavailable'])>
+                    <x-headset-viewer :model="$headset->model" />
+                </div>
+
+                <div>
                     <p class="font-display text-xl font-extrabold uppercase">{{ $label }}</p>
                     <p class="text-sm text-bone/70">{{ $detail ?? $headset->modelName() }}</p>
                 </div>
