@@ -123,17 +123,16 @@ new #[Layout('layouts::screen')] #[Title('Adesso')] class extends Component {
     <section class="relative grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
         @foreach ($this->headsets as ['headset' => $headset, 'status' => $status, 'detail' => $detail])
             @php([$label, $style] = $styles[$status])
-            <div wire:key="now-{{ $headset->id }}" class="flex flex-col justify-between overflow-hidden rounded-[2rem] p-5 ring-2 {{ $style }}">
+            <div wire:key="now-{{ $headset->id }}" class="flex flex-col justify-between rounded-[2rem] p-5 ring-2 {{ $style }}">
                 <span class="font-display text-6xl leading-none font-black text-white tabular-nums sm:text-7xl">{{ sprintf('%02d', $headset->number) }}</span>
 
-                {{-- Il modello 3D del visore (Quest 3 o Quest 2) che gira da solo, grande:
-                     la telecamera si avvicina (distanza 55–60% di quella normale) e l'area esce dai margini della scheda.
+                {{-- Il modello 3D del visore (Quest 3 o Quest 2) che gira da solo.
+                     La distanza della telecamera la sceglie model-viewer ("auto"): è calcolata perché il modello
+                     stia tutto nel riquadro in QUALSIASI rotazione, così girandolo non si taglia mai.
+                     Per farlo grande, il riquadro occupa tutta la larghezza della scheda (-mx-5 annulla il margine p-5).
                      wire:ignore: l'aggiornamento ogni 30 secondi non lo ricarica da capo. --}}
-                <div wire:ignore wire:key="now-3d-{{ $headset->id }}" @class(['relative -mx-5 h-60 sm:h-72 lg:h-80', 'opacity-40 grayscale' => $status === 'unavailable'])>
-                    <x-headset-viewer :model="$headset->model"
-                        camera-orbit="0deg 78deg {{ $headset->model === 'quest2' ? '60%' : '55%' }}"
-                        min-camera-orbit="auto auto 0%"
-                        field-of-view="28deg" />
+                <div wire:ignore wire:key="now-3d-{{ $headset->id }}" @class(['relative -mx-5 h-56 sm:h-64 lg:h-72', 'opacity-40 grayscale' => $status === 'unavailable'])>
+                    <x-headset-viewer :model="$headset->model" camera-orbit="0deg 78deg auto" />
                 </div>
 
                 <div>

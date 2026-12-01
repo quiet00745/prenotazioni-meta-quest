@@ -672,3 +672,9 @@ I hit my usage limit while you were working, but it has reset now. Please contin
 ingrandiscili
 
 ---
+
+## 2026-12-01 12:48 — Claude Code
+
+il modello 3d viene ritagliato però, non voglio che sia ritagliato, voglio che se lo muovo si veda tutto non tagliato
+
+---
