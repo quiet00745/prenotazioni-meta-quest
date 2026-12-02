@@ -144,7 +144,8 @@
             <div><p class="font-display text-[clamp(3rem,7vw,7rem)] leading-none font-black text-white">49</p><p class="mt-2 text-[#8E8E93]">requisiti, tutti nell'app</p></div>
             <p class="max-w-[30ch] pb-3 text-[clamp(1rem,1.4vw,1.4rem)] text-[#C7C7CC]">In ANALISI.md ogni requisito è collegato alla sua esigenza e alla pagina dove si trova.</p>
         </div>
-        <aside class="notes"><b>Vasile · 1 min.</b> Dite chi avete ascoltato, con onestà: è una domanda probabile.</aside>
+        <p class="mt-10 text-[clamp(1rem,1.5vw,1.5rem)] text-[#C7C7CC]"><span class="text-white">Chi abbiamo ascoltato:</span> noi due, il prof. Andrea Ros, la classe 4B e la classe IFTS.</p>
+        <aside class="notes"><b>Vasile · 1 min.</b> Fonti in ANALISI.md: noi due, il prof. Ros, la 4B e l'IFTS, a voce in classe.</aside>
     </section>
 
     {{-- 6 · Le regole — Filippo --}}
