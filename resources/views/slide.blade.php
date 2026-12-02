@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {{--
-    Slide della presentazione (mercoledì 2/12), nello stesso stile dell'app.
+    Slide della presentazione (mercoledì 9/12, prorogata dal 2/12), nello stesso stile dell'app.
     Dal vivo: http://localhost:8000/slide — frecce ← → (o swipe) per cambiare slide, N per le note, F per lo schermo intero.
     PDF: stampa del browser (una slide per pagina, 16:9) → slide.pdf nella radice del repository.
 --}}

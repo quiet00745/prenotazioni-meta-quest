@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {{--
-    Copione della presentazione (mercoledì 2/12): il testo da dire, diviso tra Vasile e Filippo,
+    Copione della presentazione (mercoledì 9/12, prorogata dal 2/12): il testo da dire, diviso tra Vasile e Filippo,
     con la slide di riferimento e i tempi. Circa 10 minuti in tutto.
     Dal vivo: http://localhost:8000/copione — PDF: stampa del browser (A4) → copione.pdf nella radice del repository.
 --}}
@@ -96,7 +96,7 @@
     <header class="border-b-4 border-black pb-6">
         <p class="font-marker text-xl text-grape">Il copione</p>
         <h1 class="font-display text-5xl leading-none font-black uppercase">Quest</h1>
-        <p class="mt-3 text-zinc-600">Presentazione di mercoledì 2 dicembre · circa 10 minuti · Vasile Negru e Filippo Marcon</p>
+        <p class="mt-3 text-zinc-600">Presentazione di mercoledì 9 dicembre · circa 10 minuti · Vasile Negru e Filippo Marcon</p>
         <div class="mt-5 flex flex-wrap gap-3 text-sm">
             <span class="inline-flex items-center gap-2 rounded-full bg-[#d4ff3a] px-3 py-1 font-semibold text-black">
                 <span class="size-2 rounded-full bg-black"></span> Vasile · slide 1–5, 9, 10 · circa {{ $count('Vasile') }} parole
