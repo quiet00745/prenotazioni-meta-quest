@@ -847,3 +847,9 @@ la sezione slide, animala un po tra una slide e l'altra ricreando l'effetto del 
 Sì, unisci
 
 ---
+
+## 2026-12-02 10:49 — Claude Code
+
+c'e un problema, sulla pagina scopri i visori scorrendo sulla barra superiore non cam bia la posizione rimane sempre su hom, senza andare non so tipo su come funziona ecc segna come se sono sempre su home anche se magari sono su come funziona
+
+---
