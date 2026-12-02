@@ -21,20 +21,26 @@
     @include('partials.head', ['title' => 'Prenota un visore'])
 </head>
 <body class="min-h-screen overflow-x-hidden bg-black font-sans text-bone antialiased">
+    <x-backdrop />
 
-    {{-- Barra in alto --}}
-    <header class="sticky top-0 z-50 bg-black/70 backdrop-blur-xl">
-        <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 text-sm">
-            <a href="{{ route('home') }}" class="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight">
-                <x-app-logo-icon class="size-7" /> QUEST<span class="text-lime">.</span>
+    {{-- Barra in alto (stile vetro): logo a sinistra, menu a pillola centrato, pulsante con la freccia a destra --}}
+    <header class="sticky top-0 z-50 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-5 pt-3 pb-2">
+        <nav class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 text-sm">
+            <a href="{{ route('home') }}" class="glass flex items-center gap-2 rounded-full py-1.5 pr-4 pl-2 font-display text-base font-semibold tracking-wide text-white">
+                <x-app-logo-icon class="size-7" /> Quest
             </a>
-            <div class="flex items-center gap-7">
-                <a href="#visori" class="hidden text-bone/70 transition hover:text-lime sm:inline">Visori</a>
-                <a href="#come-funziona" class="hidden text-bone/70 transition hover:text-lime sm:inline">Come funziona</a>
-                <a href="{{ $cta }}" class="rounded-full bg-grape px-5 py-2 font-semibold text-white transition hover:bg-lime hover:text-black">
-                    {{ auth()->check() ? 'Prenota' : 'Accedi' }}
-                </a>
+            <div class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex">
+                <a href="#top" class="rounded-full bg-white px-4 py-1.5 font-medium text-black">Home</a>
+                <a href="#visori" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Visori</a>
+                <a href="#come-funziona" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Come funziona</a>
+                <a href="{{ route('now') }}" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Adesso</a>
             </div>
+            <a href="{{ $cta }}" class="glass flex items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 font-semibold text-white transition hover:bg-white/15">
+                {{ auth()->check() ? 'Prenota' : 'Accedi' }}
+                <span class="flex size-8 items-center justify-center rounded-full bg-lime text-black">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                </span>
+            </a>
         </nav>
     </header>
 
@@ -63,82 +69,103 @@
                 </div>
             </div>
 
-        {{-- HERO --}}
-        <section class="relative overflow-hidden px-5">
-            {{-- Scritta gigante sbiadita sullo sfondo --}}
-            <p class="pointer-events-none absolute -top-6 right-[-4%] font-display text-[26vw] leading-none font-black text-white/[0.035] select-none lg:text-[20rem]" aria-hidden="true">VR</p>
-            {{-- Macchie di colore piatte negli angoli --}}
-            <div class="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-grape/70 blur-2xl" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute bottom-10 -left-16 size-56 rounded-full bg-sky-500/40 blur-3xl" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute top-1/3 -right-20 size-72 rounded-full bg-orange-500/25 blur-3xl" aria-hidden="true"></div>
+        {{-- HERO in stile vetro: una "finestra" arrotondata con il visore 3D grande (su schermi grandi è quello
+             della scena, che poi segue lo scorrimento), il titolo sottile a sinistra, la barra di icone verticale
+             e in basso una fila di schede di vetro: visore in evidenza, numeri, scheda scura per prenotare. --}}
+        <section id="top" class="relative px-5 pt-4">
+            @php($featured = $headsets->firstWhere('available', true) ?? $headsets->first())
+            <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-grape/55 via-[#16112a] to-black ring-1 ring-white/10 lg:min-h-[calc(100svh-6.5rem)]">
+                {{-- "Orizzonte" di luce lime sotto al visore e scritta VR gigante e sbiadita --}}
+                <div class="pointer-events-none absolute right-[-20%] bottom-[-40%] h-[75%] w-[85%] rounded-[100%] bg-lime/20 blur-3xl" aria-hidden="true"></div>
+                <p class="pointer-events-none absolute -top-8 right-[-3%] font-display text-[26vw] leading-none font-black text-white/[0.04] select-none lg:text-[19rem]" aria-hidden="true">VR</p>
 
-            <div class="relative mx-auto grid max-w-6xl items-center gap-6 pt-10 pb-10 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-10 lg:py-12">
-                <div class="relative text-center lg:text-left">
-                    <p data-reveal class="font-marker text-2xl text-bone/90 sm:text-3xl">
-                        Ciao,
-                        <x-doodle type="arrow" class="inline size-10 -rotate-12 text-bone/70" />
-                    </p>
-                    <h1 data-reveal data-reveal-delay="1" class="relative mt-1 font-display text-[3.6rem] leading-[0.9] font-black tracking-tight text-white uppercase sm:text-8xl xl:text-[8.5rem]">
-                        <span class="block font-marker text-3xl font-normal text-lime normal-case sm:text-4xl">la pausa diventa</span>
-                        Quest
-                        <x-doodle type="crown" class="absolute -top-2 right-24 hidden size-12 rotate-12 text-lime lg:block" />
-                    </h1>
-                    <x-doodle type="underline" class="mx-auto -mt-2 h-8 w-64 text-lime lg:mx-0 sm:w-80" />
-
-                    <p data-reveal data-reveal-delay="2" class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-lg font-medium text-bone/80 lg:justify-start">
-                        <span>Prenota un visore</span><span class="size-1.5 rounded-full bg-lime"></span>
-                        <span>Portalo a casa</span><span class="size-1.5 rounded-full bg-lime"></span>
-                        <span>Proponi un'app</span>
-                    </p>
-
-                    <div data-reveal data-reveal-delay="3" class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                        <a href="{{ $cta }}" class="inline-flex items-center gap-3 rounded-full bg-lime px-7 py-3.5 text-base font-bold text-black shadow-[0_0_40px_-8px] shadow-lime/60 transition hover:-translate-y-0.5">
-                            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5Z"/></svg>
-                            Prenota ora
+                {{-- Barra di icone verticale (da schermi grandi) --}}
+                <nav class="glass absolute top-1/2 left-5 z-30 hidden -translate-y-[60%] flex-col items-center gap-2 rounded-full p-2 xl:flex" aria-label="Scorciatoie">
+                    @foreach ([
+                        ['#top', 'Inizio', '<path d="M3 10.5 10 4l7 6.5V17h-4.5v-4h-5v4H3z"/>'],
+                        ['#visori', 'I visori', '<rect x="2.5" y="6" width="15" height="8" rx="4"/><circle cx="7" cy="10" r="1.5"/><circle cx="13" cy="10" r="1.5"/>'],
+                        ['#come-funziona', 'Come funziona', '<circle cx="10" cy="10" r="7.5"/><path d="M8 7.8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.9M10 14h.01"/>'],
+                        [route('now'), 'Adesso in aula', '<rect x="2.5" y="4" width="15" height="10" rx="2"/><path d="M7 17h6"/>'],
+                    ] as [$href, $label, $icon])
+                        <a href="{{ $href }}" title="{{ $label }}" aria-label="{{ $label }}" @class(['flex size-11 items-center justify-center rounded-full transition', 'bg-white text-black' => $loop->first, 'text-bone/80 hover:bg-white/10 hover:text-white' => ! $loop->first])>
+                            <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icon !!}</svg>
                         </a>
-                        <a href="#visori" class="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-semibold text-bone ring-2 ring-grape transition hover:bg-grape">
-                            Guarda i visori
-                            <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
-                        </a>
+                    @endforeach
+                </nav>
+
+                <div class="relative grid items-center gap-6 px-6 pt-10 pb-6 sm:px-10 lg:grid-cols-2 lg:pt-16 lg:pb-52 xl:pl-24">
+                    <div class="relative text-center lg:text-left">
+                        <p data-reveal class="font-marker text-2xl text-lime sm:text-3xl">la pausa diventa</p>
+                        <h1 data-reveal data-reveal-delay="1" class="mt-2 font-display text-[3.4rem] leading-[0.95] font-light tracking-tight text-white sm:text-7xl xl:text-[6.5rem]">Quest</h1>
+                        <p data-reveal data-reveal-delay="2" class="mx-auto mt-5 max-w-md text-lg text-bone/75 lg:mx-0">
+                            Prenoti uno dei {{ $headsets->count() }} visori della scuola per la tua pausa, lo porti a casa per una sera, proponi le app da comprare.
+                        </p>
+
+                        <div data-reveal data-reveal-delay="3" class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                            <a href="{{ $cta }}" class="inline-flex items-center gap-3 rounded-full bg-lime py-2 pr-2 pl-6 text-base font-bold text-black shadow-[0_0_40px_-8px] shadow-lime/60 transition hover:-translate-y-0.5">
+                                Prenota ora
+                                <span class="flex size-9 items-center justify-center rounded-full bg-black text-lime">
+                                    <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+                                </span>
+                            </a>
+                            <a href="#visori" class="inline-flex items-center gap-3 text-base font-semibold text-white">
+                                <span class="glass flex size-11 items-center justify-center rounded-full">
+                                    <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6 4v12l10-6z"/></svg>
+                                </span>
+                                Guarda i visori
+                            </a>
+                        </div>
                     </div>
 
-                    <p class="mt-10 hidden items-center gap-3 text-sm text-bone/50 lg:flex">
-                        <span class="flex h-8 w-5 justify-center rounded-full ring-2 ring-bone/40"><span class="mt-1.5 h-2 w-1 animate-bounce rounded-full bg-bone/60"></span></span>
-                        Scorri: il visore ti segue
-                    </p>
+                    {{-- Sul telefono e sul tablet il visore ruota qui; su schermi grandi arriva quello della scena --}}
+                    <div class="relative h-[22rem] sm:h-[28rem] lg:h-[30rem]">
+                        <div class="h-full lg:hidden">
+                            <x-headset-viewer model="quest3" scroll-from="30deg 78deg" scroll-to="390deg 68deg" />
+                        </div>
+                        <span class="glass pointer-events-none absolute top-[30%] left-0 z-30 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-white sm:left-4">
+                            <span class="size-2 rounded-full bg-white"></span> Realtà mista
+                        </span>
+                    </div>
                 </div>
 
-                {{-- Colonna del visore: sul telefono il visore ruota sul posto, su schermi grandi arriva quello della scena.
-                     Sopra: fumetto, etichette con il pallino e scarabocchi. --}}
-                <div class="relative h-[24rem] sm:h-[30rem] lg:h-[38rem]">
-                    <div class="h-full lg:hidden">
-                        <x-headset-viewer model="quest3" scroll-from="30deg 78deg" scroll-to="390deg 68deg" />
+                {{-- Fila di schede di vetro in fondo alla finestra --}}
+                <div class="relative z-30 grid gap-4 px-4 pb-4 sm:px-6 sm:pb-6 md:grid-cols-[1.25fr_1fr_0.8fr] lg:absolute lg:inset-x-0 lg:bottom-0 xl:pl-24">
+                    {{-- Visore in evidenza --}}
+                    <a href="#visore-{{ $featured?->number }}" class="glass flex items-center gap-4 rounded-[1.75rem] p-3 pr-5 transition hover:bg-white/10">
+                        <span class="flex size-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-lime to-lime-dark font-display text-3xl font-black text-black">{{ sprintf('%02d', $featured?->number ?? 1) }}</span>
+                        <span class="min-w-0">
+                            <span class="block text-xs text-bone/60">Libero adesso</span>
+                            <span class="block font-display text-lg font-normal text-white">{{ $featured?->label() }}</span>
+                            <span class="block text-sm text-bone/60">{{ $featured?->modelName() }} · {{ sprintf('%02d', $featured?->number ?? 1) }} di {{ sprintf('%02d', $headsets->count()) }}</span>
+                        </span>
+                    </a>
+
+                    {{-- Numeri --}}
+                    <div class="glass grid grid-cols-3 divide-x divide-white/10 rounded-[1.75rem] py-4">
+                        @foreach ([
+                            [sprintf('%02d', $headsets->count()), 'visori'],
+                            [sprintf('%02d', $available), 'pronti ora'],
+                            ['03', 'tocchi'],
+                        ] as [$value, $label])
+                            <div class="px-3 text-center">
+                                <p class="font-display text-2xl font-semibold text-white tabular-nums">{{ $value }}</p>
+                                <p class="text-xs text-bone/60">{{ $label }}</p>
+                            </div>
+                        @endforeach
                     </div>
 
-                    <div class="pointer-events-none absolute top-2 right-2 z-30 rotate-6 rounded-[1.6rem] rounded-bl-md bg-grape px-5 py-3 font-marker text-lg leading-tight text-white shadow-xl sm:right-10 sm:text-xl">
-                        Prenota in<br>3 tocchi!
-                    </div>
-                    <span class="pointer-events-none absolute top-[38%] left-0 z-30 flex items-center gap-2 rounded-xl bg-white/90 px-3.5 py-2 text-sm font-semibold text-black shadow-lg sm:left-4">
-                        <span class="size-2 rounded-full bg-black"></span> Realtà mista
-                    </span>
-                    <span class="pointer-events-none absolute right-0 bottom-[16%] z-30 flex items-center gap-2 rounded-xl bg-white/90 px-3.5 py-2 text-sm font-semibold text-black shadow-lg sm:right-8">
-                        <span class="size-2 rounded-full bg-lime ring-2 ring-black"></span> {{ $available }} pronti adesso
-                    </span>
-                    <x-doodle type="star" class="absolute top-[18%] left-[12%] z-30 size-8 text-yellow-300" />
-                    <x-doodle type="spark" class="absolute bottom-[8%] left-[20%] z-30 size-9 text-lime" />
-                    <x-doodle type="squiggle" class="absolute top-[8%] left-[40%] z-30 h-8 w-16 text-sky-400" />
+                    {{-- Scheda scura per prenotare --}}
+                    <a href="{{ $cta }}" class="group flex items-center justify-between gap-3 rounded-[1.75rem] bg-black/80 p-5 ring-1 ring-white/10 backdrop-blur-xl transition hover:ring-lime/50">
+                        <span>
+                            <span class="block font-display text-lg font-normal text-white">La tua pausa</span>
+                            <span class="block text-sm text-bone/60">prenotala in tre tocchi</span>
+                        </span>
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white text-black transition group-hover:bg-lime">
+                            <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"/></svg>
+                        </span>
+                    </a>
                 </div>
             </div>
-
-            {{-- Pager verticale: un pallino per ogni visore (lime = disponibile), porta all'elenco --}}
-            <nav class="absolute top-1/2 right-3 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 xl:flex" aria-label="Visori">
-                <span class="font-display text-xs text-bone/60">01</span>
-                @foreach ($headsets as $headset)
-                    <a href="#visore-{{ $headset->number }}" title="{{ $headset->label() }} · {{ $headset->available ? 'disponibile' : 'non disponibile' }}"
-                        @class(['rounded-full transition hover:scale-125', 'size-3.5 bg-lime ring-4 ring-lime/20' => $loop->first && $headset->available, 'size-2.5 bg-lime' => ! $loop->first && $headset->available, 'size-2.5 bg-bone/25' => ! $headset->available])></a>
-                @endforeach
-                <span class="font-display text-xs text-bone/60">{{ sprintf('%02d', $headsets->count()) }}</span>
-            </nav>
         </section>
 
         {{-- NUMERI: il visore della scena si ferma a sinistra e "guarda" i numeri --}}

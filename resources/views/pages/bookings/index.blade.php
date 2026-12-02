@@ -205,7 +205,7 @@ new #[Title('Prenota un visore')] class extends Component {
         <div class="flex flex-col gap-4 rounded-[1.75rem] bg-lime/10 p-5 ring-1 ring-lime/40 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="font-marker text-lg text-lime">La tua prenotazione</p>
-                <p class="font-display text-lg font-extrabold text-white uppercase">
+                <p class="font-display text-xl font-normal tracking-tight text-white">
                     {{ $this->activeBooking->headset->label() }} ·
                     {{ ucfirst($this->activeBooking->date->locale('it')->isoFormat('dddd D MMMM')) }} ·
                     {{ $this->activeBooking->schoolBreak->timeRange() }}
@@ -223,7 +223,7 @@ new #[Title('Prenota un visore')] class extends Component {
     {{-- Scelta del giorno --}}
     <section class="space-y-3">
         <div class="flex items-center justify-between">
-            <h2 class="font-display text-lg font-extrabold text-white uppercase">Giorno</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Giorno</h2>
 
             @if (auth()->user()->classe === null)
                 {{-- Il prof può vedere le pause di entrambe le classi --}}
@@ -277,7 +277,7 @@ new #[Title('Prenota un visore')] class extends Component {
         </div>
     @endif
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">Pause</h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">Pause</h2>
 
         @forelse ($this->breaks as $break)
             <div wire:key="break-{{ $break->id }}" class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
@@ -338,7 +338,7 @@ new #[Title('Prenota un visore')] class extends Component {
 
     {{-- Le mie prenotazioni --}}
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">Le tue prenotazioni</h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">Le tue prenotazioni</h2>
 
         <div class="divide-y divide-zinc-200 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             @forelse ($this->myBookings as $booking)

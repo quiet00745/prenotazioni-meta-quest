@@ -80,7 +80,7 @@ new #[Title('Prestiti')] class extends Component {
         ['Visori fuori', $this->out, 'out'],
     ] as [$heading, $loans, $kind])
         <section class="space-y-3">
-            <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
+            <h2 class="flex items-center gap-2 font-display text-xl font-normal tracking-tight text-white">
                 {{ $heading }}
                 @if ($loans->isNotEmpty())
                     <span class="rounded-full bg-lime px-2 py-0.5 text-xs font-bold text-black">{{ $loans->count() }}</span>
@@ -119,7 +119,7 @@ new #[Title('Prestiti')] class extends Component {
     @endforeach
 
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">Ultimi chiusi</h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">Ultimi chiusi</h2>
         <div class="divide-y divide-white/10 overflow-hidden rounded-[1.75rem] bg-zinc-900/60 ring-1 ring-white/10">
             @forelse ($this->history as $loan)
                 <div wire:key="hist-{{ $loan->id }}" class="flex items-center justify-between px-5 py-3 text-sm">

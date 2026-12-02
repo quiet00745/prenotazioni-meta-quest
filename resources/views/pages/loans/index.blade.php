@@ -175,7 +175,7 @@ new #[Title('Prestito a casa')] class extends Component {
     @endif
 
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">I tuoi prestiti</h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">I tuoi prestiti</h2>
         <div class="divide-y divide-white/10 overflow-hidden rounded-[1.75rem] bg-zinc-900/60 ring-1 ring-white/10">
             @forelse ($this->myLoans as $loan)
                 <div wire:key="l-{{ $loan->id }}" class="flex items-center justify-between gap-3 px-5 py-3.5">

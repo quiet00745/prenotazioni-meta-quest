@@ -164,7 +164,7 @@ new #[Title('Proposte di app')] class extends Component {
 
                 <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-lg font-extrabold text-white uppercase">{{ $proposal->name }}</h2>
+                        <h2 class="font-display text-xl font-normal tracking-tight text-white">{{ $proposal->name }}</h2>
                         <span @class([
                             'rounded-full px-2 py-0.5 text-xs font-medium',
                             'bg-amber-500/15 text-amber-300' => $proposal->status === 'in_attesa',

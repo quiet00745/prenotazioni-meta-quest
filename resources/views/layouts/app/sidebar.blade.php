@@ -4,10 +4,11 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-black text-white antialiased">
-        {{-- Bagliore colorato fisso in alto, come nella home --}}
-        <div class="pointer-events-none fixed inset-x-0 -top-40 -z-0 mx-auto h-96 max-w-4xl rounded-full bg-gradient-to-r from-grape/20 via-grape/10 to-lime/10 blur-3xl"></div>
+        {{-- Bagliori fissi dietro a tutto: i pannelli di vetro li sfocano --}}
+        <x-backdrop />
 
-        <flux:sidebar sticky collapsible="mobile" class="border-e border-white/10 bg-zinc-950/70 backdrop-blur-xl">
+        {{-- Menu laterale di vetro, sospeso e arrotondato (sul telefono si apre a scomparsa) --}}
+        <flux:sidebar sticky collapsible="mobile" class="glass max-lg:!z-50 max-lg:!bg-black/85 lg:!top-3 lg:m-3 lg:!h-[calc(100dvh-1.5rem)] lg:rounded-[2rem]">
             <flux:sidebar.header>
                 <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
@@ -81,7 +82,7 @@
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
-        <flux:header class="sticky top-0 z-40 border-b border-white/10 bg-black/60 backdrop-blur-xl lg:hidden">
+        <flux:header class="glass sticky top-3 z-40 mx-3 mt-3 rounded-full !border-white/10 lg:hidden">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
             <flux:spacer />

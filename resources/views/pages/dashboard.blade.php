@@ -317,34 +317,31 @@ new #[Title('Dashboard')] class extends Component {
 @endphp
 
 <div class="relative mx-auto w-full max-w-6xl space-y-6">
-    {{-- Macchia viola in alto a destra, come nella home --}}
-    <div class="pointer-events-none absolute -top-28 right-0 -z-10 size-80 rounded-full bg-grape/40 blur-3xl" aria-hidden="true"></div>
-
     {{-- Funzione 16: avviso del prof per tutti --}}
     <x-announcement />
 
     <div class="grid gap-6 xl:grid-cols-3">
-        {{-- 1. HERO: pannello lime con saluto a pennarello, nome da poster, prossima prenotazione e visore 3D --}}
-        <section class="relative overflow-hidden rounded-[2.5rem] bg-lime p-7 text-black xl:col-span-2">
-            <p class="pointer-events-none absolute -right-4 -bottom-10 font-display text-[9rem] leading-none font-black text-black/[0.06] select-none" aria-hidden="true">VR</p>
-            <x-doodle type="star" class="absolute top-6 right-[38%] size-7 text-black" />
+        {{-- 1. HERO in stile vetro: una "finestra" con il visore 3D grande, saluto e nome in caratteri sottili,
+             la prossima prenotazione in una scheda di vetro ed etichette di vetro sopra il visore. --}}
+        <section class="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-grape/50 via-[#17122b] to-black p-7 ring-1 ring-white/10 xl:col-span-2">
+            {{-- "Orizzonte" di luce lime dietro al visore --}}
+            <div class="pointer-events-none absolute right-[-15%] bottom-[-45%] h-[80%] w-[80%] rounded-[100%] bg-lime/15 blur-3xl" aria-hidden="true"></div>
 
             <div class="relative grid items-center gap-4 md:grid-cols-[1.1fr_1fr]">
                 <div>
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-black px-3 py-1 text-xs font-semibold text-white">
+                    <span class="glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-white">
                         <flux:icon.calendar class="size-3.5" />
                         {{ ucfirst(now()->locale('it')->isoFormat('dddd D MMMM')) }}
                     </span>
-                    <p class="mt-4 font-marker text-2xl">{{ $greeting }},</p>
-                    <h1 class="font-display text-5xl leading-[0.9] font-black uppercase sm:text-6xl">{{ $firstName }}</h1>
-                    <x-doodle type="underline" class="h-5 w-40 text-grape" />
+                    <p class="mt-5 font-marker text-2xl text-lime">{{ $greeting }},</p>
+                    <h1 class="font-display text-5xl leading-[1] font-light tracking-tight text-white sm:text-6xl">{{ ucfirst(mb_strtolower($firstName)) }}</h1>
 
                     @if ($booking = $this->activeBooking)
                         @php
                             $start = $booking->startsAt();
                             $day = $booking->date->isToday() ? 'Oggi' : ($booking->date->isTomorrow() ? 'Domani' : ucfirst($booking->date->locale('it')->isoFormat('dddd D MMMM')));
                         @endphp
-                        <div class="mt-5 flex items-center gap-4 rounded-2xl bg-black p-4 text-white">
+                        <div class="glass mt-6 flex items-center gap-4 rounded-[1.75rem] p-4 text-white">
                             <x-headset-number :headset="$booking->headset" size="lg" />
                             <div class="min-w-0">
                                 <p class="text-xs font-medium text-white/50">La tua prossima prenotazione</p>
@@ -373,28 +370,28 @@ new #[Title('Dashboard')] class extends Component {
                                    x-text="text"></p>
                             </div>
                         </div>
-                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold ring-2 ring-black transition hover:bg-black hover:text-lime">
+                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
                             Gestisci o annulla
                         </a>
                     @else
-                        <p class="mt-4 max-w-md text-black/70">Nessuna prenotazione in programma. Scegli una pausa e un visore libero: bastano tre tocchi.</p>
-                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-5 inline-flex items-center gap-3 rounded-full bg-black px-6 py-3 text-sm font-bold text-lime transition hover:-translate-y-0.5">
+                        <p class="mt-4 max-w-md text-bone/70">Nessuna prenotazione in programma. Scegli una pausa e un visore libero: bastano tre tocchi.</p>
+                        <a href="{{ route('bookings.index') }}" wire:navigate class="mt-6 inline-flex items-center gap-3 rounded-full bg-lime px-6 py-3 text-sm font-bold text-black shadow-[0_0_40px_-10px] shadow-lime/70 transition hover:-translate-y-0.5">
                             <svg class="size-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5v13l11-6.5-11-6.5Z"/></svg>
                             Prenota ora
                         </a>
                     @endif
                 </div>
 
-                {{-- Visore 3D che gira da solo (da tablet in su), con fumetto ed etichette a pallino --}}
+                {{-- Visore 3D che gira da solo (da tablet in su), con etichette di vetro --}}
                 <div class="relative hidden h-80 md:block lg:h-96" wire:ignore>
                     <x-headset-viewer model="quest3" />
                     <div class="pointer-events-none absolute top-0 right-2 rotate-6 rounded-[1.3rem] rounded-bl-md bg-grape px-4 py-2 font-marker text-base text-white shadow-lg">
                         Pronto a giocare?
                     </div>
-                    <span class="pointer-events-none absolute top-[42%] -left-2 flex items-center gap-2 rounded-xl bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                    <span class="glass pointer-events-none absolute top-[42%] -left-2 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-white">
                         <span class="size-2 rounded-full bg-lime"></span> {{ sprintf('%02d', $freeCount) }} liberi
                     </span>
-                    <span class="pointer-events-none absolute right-4 bottom-6 flex items-center gap-2 rounded-xl bg-black px-3 py-1.5 text-xs font-semibold text-white">
+                    <span class="glass pointer-events-none absolute right-4 bottom-6 flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-white">
                         <span class="size-2 rounded-full bg-grape"></span> Classe {{ $user->classe ?? 'tutte' }}
                     </span>
                 </div>
@@ -481,7 +478,7 @@ new #[Title('Dashboard')] class extends Component {
     <section class="{{ $card }}">
         <div class="flex flex-wrap items-end justify-between gap-2">
             <div>
-                <h2 class="font-display text-xl font-extrabold text-white uppercase">Visori nella prossima pausa prenotabile</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Visori nella prossima pausa prenotabile</h2>
                 @if ($next = $this->nextBreak)
                     <p class="text-sm text-white/50">
                         {{ $next['day']->isToday() ? 'Oggi' : ucfirst($next['day']->locale('it')->isoFormat('dddd D MMM')) }}
@@ -540,7 +537,7 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }} flex flex-col">
             <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300"><flux:icon.home class="size-5" /></span>
-                <h2 class="font-display text-xl font-extrabold text-white uppercase">Prestito a casa</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Prestito a casa</h2>
             </div>
 
             @if ($loan = $this->openLoan)
@@ -594,7 +591,7 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }} flex flex-col">
             <div class="flex items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-2xl bg-fuchsia-500/15 text-fuchsia-300"><flux:icon.light-bulb class="size-5" /></span>
-                <h2 class="font-display text-xl font-extrabold text-white uppercase">Proposte più votate</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Proposte più votate</h2>
             </div>
 
             @php
@@ -626,7 +623,7 @@ new #[Title('Dashboard')] class extends Component {
     {{-- 4. Da fare (solo prof e subadmin con permessi) --}}
     @if (count($this->todo))
         <section class="space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-white uppercase">Da fare</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Da fare</h2>
             <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 @foreach ($this->todo as $item)
                     @php
@@ -663,7 +660,7 @@ new #[Title('Dashboard')] class extends Component {
         <section class="{{ $card }}">
             <div class="flex flex-wrap items-end justify-between gap-2">
                 <div>
-                    <h2 class="font-display text-xl font-extrabold text-white uppercase">Questa settimana</h2>
+                    <h2 class="font-display text-xl font-normal tracking-tight text-white">Questa settimana</h2>
                     <p class="text-sm text-white/50">Prenotazioni per giorno e per classe</p>
                 </div>
                 <div class="flex gap-4 text-xs text-white/60">

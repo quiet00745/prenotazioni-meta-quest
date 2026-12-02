@@ -59,7 +59,7 @@ new #[Title('Scheda visore')] class extends Component {
     <header class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <a href="{{ route('admin.headsets') }}" wire:navigate class="text-sm font-semibold text-lime hover:underline">← Visori</a>
-            <h1 class="mt-2 flex items-center gap-4 font-display text-4xl font-black text-white uppercase sm:text-5xl">
+            <h1 class="mt-2 flex items-center gap-4 font-display text-4xl font-light tracking-tight text-white sm:text-5xl">
                 <span class="text-lime">{{ sprintf('%02d', $headset->number) }}</span> {{ $headset->label() }}
             </h1>
             <p class="text-bone/60">{{ $headset->modelName() }} · {{ $headset->available ? 'Disponibile' : 'Non disponibile'.($headset->note ? ': '.$headset->note : '') }}</p>
@@ -83,7 +83,7 @@ new #[Title('Scheda visore')] class extends Component {
     <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         {{-- Storico degli usi --}}
         <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-xl font-extrabold text-white uppercase">Chi l'ha usato</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Chi l'ha usato</h2>
             <ol class="mt-4 divide-y divide-white/5">
                 @forelse ($this->uses as $use)
                     <li wire:key="u-{{ $use->id }}" class="flex items-center justify-between gap-3 py-2.5 text-sm">
@@ -106,7 +106,7 @@ new #[Title('Scheda visore')] class extends Component {
         <div class="space-y-6">
             {{-- Segnalazioni (funzione 8) --}}
             <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-                <h2 class="font-display text-xl font-extrabold text-white uppercase">Segnalazioni</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Segnalazioni</h2>
                 <div class="mt-4 space-y-3">
                     @forelse ($this->reports as $report)
                         <div wire:key="rep-{{ $report->id }}" @class(['rounded-2xl p-3 ring-1', 'bg-amber-500/10 ring-amber-400/30' => ! $report->resolved_at, 'bg-black/30 ring-white/5' => $report->resolved_at])>
@@ -128,7 +128,7 @@ new #[Title('Scheda visore')] class extends Component {
 
             {{-- Prestiti --}}
             <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-                <h2 class="font-display text-xl font-extrabold text-white uppercase">Prestiti a casa</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Prestiti a casa</h2>
                 <ol class="mt-4 space-y-2 text-sm">
                     @forelse ($this->loans as $loan)
                         <li wire:key="l-{{ $loan->id }}" class="flex justify-between gap-2">
