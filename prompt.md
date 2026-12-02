@@ -768,3 +768,9 @@ su analisi.md metti come fonti, professor ross, 4b, ifts
 Sì, unisci
 
 ---
+
+## 2026-12-02 10:03 — Claude Code
+
+no non dobbiamo farlo prima di oggi perche il prof ha prolungato il tempo disponibile fino a mercoledi prossimo
+
+---

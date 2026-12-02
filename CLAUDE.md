@@ -34,7 +34,8 @@ Le esigenze NON vanno inventate: le raccolgono gli autori con interviste (compag
 
 - Lun 30/11: introduzione + 3 ore di lavoro
 - Mar 1/12: 2 ore di lavoro (+ casa)
-- Mer 2/12: consegna a inizio lezione (tag `v1.0`) e presentazione
+- ~~Mer 2/12: consegna a inizio lezione (tag `v1.0`) e presentazione~~
+- **Proroga (comunicata dagli autori il 02/12):** il prof ha prolungato il tempo disponibile fino a **mercoledì 9/12**. Il tag `v1.0` si crea entro quella data, e sempre solo quando gli autori lo chiedono.
 
 Priorità: prima la prenotazione funzionante, poi le funzioni in più.
 
