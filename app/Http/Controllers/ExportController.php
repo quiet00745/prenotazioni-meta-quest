@@ -67,9 +67,18 @@ class ExportController extends Controller
             fwrite($out, "\xEF\xBB\xBF");                 // BOM: Excel capisce che è UTF-8 (accenti)
             fputcsv($out, $header, ';', escape: '');
             foreach ($rows as $row) {
-                fputcsv($out, $row, ';', escape: '');
+                fputcsv($out, array_map($this->safeCell(...), $row), ';', escape: '');
             }
             fclose($out);
         }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /**
+     * Sicurezza ("CSV injection"): un testo scritto da un utente che inizia con = + - @ (es. il nome
+     * "=HYPERLINK(...)") in Excel diventerebbe una formula. Un apostrofo davanti lo fa leggere come testo.
+     */
+    private function safeCell(mixed $value): mixed
+    {
+        return is_string($value) && preg_match('/^[=+\-@\t\r]/', $value) ? "'".$value : $value;
     }
 }

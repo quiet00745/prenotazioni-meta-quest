@@ -76,12 +76,11 @@ new #[Title('Trimestri')] class extends Component {
     {
         $term = Term::findOrFail($id);
 
-        // Eliminare un trimestre cancellerebbe anche pause e prenotazioni: lo si impedisce se ce ne sono di future.
-        $futureBookings = $term->breaks()
-            ->whereHas('bookings', fn ($q) => $q->whereNull('cancelled_at')->whereDate('date', '>=', today()->toDateString()))
-            ->exists();
-        if ($futureBookings) {
-            Flux::toast(variant: 'danger', heading: 'Non si può eliminare', text: 'Ci sono prenotazioni future in questo trimestre.');
+        // Eliminare un trimestre cancellerebbe anche le sue pause e TUTTE le prenotazioni collegate,
+        // comprese quelle passate (storico, statistiche, esportazioni): lo si impedisce se ce n'è anche una sola.
+        $hasBookings = $term->breaks()->whereHas('bookings')->exists();
+        if ($hasBookings) {
+            Flux::toast(variant: 'danger', heading: 'Non si può eliminare', text: 'Questo trimestre ha già delle prenotazioni: eliminandolo si perderebbe lo storico. Puoi modificarne le date o le pause.');
 
             return;
         }

@@ -152,6 +152,8 @@ new #[Title('Pause del trimestre')] class extends Component {
     public function save(): void
     {
         $this->validate([
+            // La classe arriva dal browser: si accettano solo le classi vere (4B, IFTS).
+            'classe' => ['required', 'in:'.implode(',', \App\Models\User::CLASSI)],
             'weekdays' => ['required', 'array', 'min:1'],
             'weekdays.*' => ['integer', 'between:1,6'],
             'starts_at' => ['required', 'date_format:H:i'],

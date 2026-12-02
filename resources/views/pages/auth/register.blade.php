@@ -34,7 +34,7 @@
                 passwordrules="{{ \Illuminate\Validation\Rules\Password::defaults()->toPasswordRulesString() }}" viewable />
 
             <button type="submit" data-test="register-user-button" class="flex w-full items-center justify-center gap-2 rounded-full bg-lime px-5 py-3.5 text-base font-bold text-black transition hover:-translate-y-0.5">
-                Invia la richiesta
+                Registrati ed entra
             </button>
         </form>
 

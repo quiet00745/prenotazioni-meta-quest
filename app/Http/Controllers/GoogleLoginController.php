@@ -61,15 +61,22 @@ class GoogleLoginController extends Controller
         }
 
         $user = User::where('google_id', $googleUser->getId())->orWhere('email', $email)->first();
+        $isProf = in_array($email, config('quest.admin_emails'), true);
 
         if (! $user) {
-            $isProf = in_array($email, config('quest.admin_emails'), true);
-
             // Nuovo utente: entra subito (niente approvazione del prof), deve solo scegliere la classe.
             $user = new User([
                 'role' => $isProf ? 'admin' : 'studente',
                 'status' => 'approvato',
             ]);
+        } elseif ($user->google_id === null) {
+            // Account creato prima con "Registrati" e mai collegato a Google. Google ora DIMOSTRA che l'email
+            // è di questa persona: se qualcuno si era registrato con l'email di un altro, la sua password
+            // smette di funzionare (il vero proprietario entra con Google). Il prof diventa admin solo qui.
+            $user->password = Str::random(40);
+            if ($isProf) {
+                $user->forceFill(['role' => 'admin', 'classe' => null]);
+            }
         }
 
         $user->fill([

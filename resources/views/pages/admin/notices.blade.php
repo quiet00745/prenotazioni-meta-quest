@@ -74,14 +74,28 @@ new #[Title('Avvisi e chiusure')] class extends Component {
             'reason.required' => 'Scrivi il motivo (es. gita, verifica, vacanze).',
         ]);
 
-        ClosureDay::create([
+        $closure = ClosureDay::create([
             'starts_on' => $data['startsOn'],
             'ends_on' => $data['closureEndsOn'] ?: $data['startsOn'],   // un giorno solo se la fine è vuota
             'classe' => $data['classe'] ?: null,
             'reason' => $data['reason'],
         ]);
+
+        // Le prenotazioni già fatte per quei giorni (della classe chiusa, o di tutti) vengono annullate
+        // con il motivo: chi aveva prenotato vede l'avviso in dashboard e può prenotare un altro giorno.
+        $cancelled = \App\Models\Booking::notCancelled()
+            ->whereDate('date', '>=', $closure->starts_on->toDateString())
+            ->whereDate('date', '<=', $closure->ends_on->toDateString())
+            ->when($closure->classe, fn ($q) => $q->whereHas('schoolBreak', fn ($b) => $b->where('classe', $closure->classe)))
+            ->with('schoolBreak')
+            ->get()
+            ->filter(fn ($booking) => $booking->startsAt()->isFuture())
+            ->each(fn ($booking) => $booking->update(['cancelled_at' => now(), 'cancel_reason' => "Giorno di chiusura: {$closure->reason}"]))
+            ->count();
+
         $this->reset('startsOn', 'closureEndsOn', 'classe', 'reason');
-        Flux::toast(variant: 'success', text: 'Chiusura aggiunta: in quei giorni non si prenota.');
+        Flux::toast(variant: 'success', text: 'Chiusura aggiunta: in quei giorni non si prenota.'
+            .($cancelled ? " Annullate {$cancelled} prenotazioni già fatte." : ''));
     }
 
     public function removeClosure(int $id): void

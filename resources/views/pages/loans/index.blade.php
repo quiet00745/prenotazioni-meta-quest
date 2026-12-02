@@ -56,7 +56,7 @@ new #[Title('Prestito a casa')] class extends Component {
             $days->push([
                 'date' => $day->toDateString(),
                 'label' => $day->isToday() ? 'Stasera' : ucfirst($day->locale('it')->isoFormat('ddd D MMM')),
-                'due' => ucfirst($service->dueAt($day)->locale('it')->isoFormat('ddd D MMM [alle] HH:mm')),
+                'due' => ucfirst($service->dueAt($day, $classe)->locale('it')->isoFormat('ddd D MMM [alle] HH:mm')),
             ]);
         }
 
@@ -73,7 +73,7 @@ new #[Title('Prestito a casa')] class extends Component {
         $date = $this->date ? CarbonImmutable::parse($this->date) : null;
 
         return Headset::orderBy('number')->orderBy('name')->get()->each(function (Headset $headset) use ($service, $date) {
-            $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date);
+            $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date, classe: Auth::user()->classe);
             $headset->statusLabel = match (true) {
                 ! $headset->available => 'Non disponibile',
                 ! $headset->free => 'Già in prestito',

@@ -9,6 +9,7 @@ use App\Models\Loan;
 use App\Models\SchoolBreak;
 use App\Models\User;
 use Carbon\CarbonInterface;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -32,16 +33,21 @@ class BookingService
     {
         // La transazione evita che due persone che cliccano nello stesso istante
         // prendano lo stesso visore: il controllo e il salvataggio avvengono insieme.
-        return DB::transaction(function () use ($user, $headset, $break, $date) {
-            $this->ensureCanBook($user, $headset, $break, $date);
+        try {
+            return DB::transaction(function () use ($user, $headset, $break, $date) {
+                $this->ensureCanBook($user, $headset, $break, $date);
 
-            return Booking::create([
-                'user_id' => $user->id,
-                'headset_id' => $headset->id,
-                'break_id' => $break->id,
-                'date' => $date->toDateString(),
-            ]);
-        });
+                return Booking::create([
+                    'user_id' => $user->id,
+                    'headset_id' => $headset->id,
+                    'break_id' => $break->id,
+                    'date' => $date->toDateString(),
+                ]);
+            });
+        } catch (UniqueConstraintViolationException) {
+            // Due persone hanno prenotato lo stesso visore nello stesso istante: il database ne accetta una sola.
+            $this->deny("{$headset->label()} è già prenotato in questo orario. Scegli un altro visore.");
+        }
     }
 
     /**

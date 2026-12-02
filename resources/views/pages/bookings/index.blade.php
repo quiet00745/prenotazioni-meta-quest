@@ -286,7 +286,7 @@ new #[Title('Prenota un visore')] class extends Component {
                     <p class="font-mono text-sm text-zinc-500 dark:text-zinc-400">{{ $break->timeRange() }}</p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
                     @foreach ($this->headsets as $headset)
                         @php($status = $this->status($headset, $break))
 
