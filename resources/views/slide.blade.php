@@ -74,7 +74,7 @@
                     <span class="block font-marker text-[clamp(1.6rem,2.8vw,2.8rem)] font-normal text-lime normal-case">la pausa, in un altro mondo</span>
                     Quest
                 </h1>
-                <p class="mt-8 text-[clamp(1.1rem,1.6vw,1.6rem)] text-[#8E8E93]">Vasile Negru e Filippo Marcon<br>Corso 9dreams, Don Bosco San Donà</p>
+                <p class="mt-8 text-[clamp(1.1rem,1.6vw,1.6rem)] text-[#8E8E93]">Vasile Negru e Filippo Marcon<br>Associazione no profit 9dreams, Don Bosco San Donà</p>
             </div>
             <div class="h-[42vh] md:h-[60vh]">
                 {{-- Dal vivo il visore 3D si gira col dito; nel PDF (che non stampa il 3D) un'immagine dello stesso modello. --}}

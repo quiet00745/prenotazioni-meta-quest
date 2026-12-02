@@ -2,7 +2,7 @@
 
 **Quest** è l'app web per prenotare i 5 visori Meta Quest della scuola (4 Meta Quest 3 e 1 Meta Quest 2) durante le pause e per proporre nuove app da acquistare.
 
-Progetto di **Vasile Negru** e **Filippo Marcon**, corso 9dreams, Don Bosco San Donà.
+Progetto di **Vasile Negru** e **Filippo Marcon**, associazione no profit 9dreams, Don Bosco San Donà.
 
 ## Cosa si può fare
 

@@ -10,7 +10,7 @@ Ogni volta che l'utente scrive un prompt, prima di fare qualsiasi altra cosa, ag
 
 ## Il progetto
 
-"Quest": applicazione web per la scuola (corso 9dreams) che permette di:
+"Quest": applicazione web per la scuola, realizzata da due membri dell'associazione no profit 9dreams (non è un corso: precisazione degli autori del 02/12), che permette di:
 - prenotare i 5 visori Meta Quest durante le pause delle lezioni;
 - proporre nuove applicazioni da acquistare per i visori.
 

@@ -302,7 +302,7 @@
 
     <footer class="px-5 pb-10">
         <div class="mx-auto max-w-6xl space-y-2 rounded-[2rem] bg-panel p-6 text-xs text-bone/40 ring-1 ring-white/5">
-            <p class="flex items-center gap-2 text-sm text-bone/70"><x-app-logo-icon class="size-5" /> Quest: progetto di Vasile Negru e Filippo Marcon, corso 9dreams.</p>
+            <p class="flex items-center gap-2 text-sm text-bone/70"><x-app-logo-icon class="size-5" /> Quest: progetto di Vasile Negru e Filippo Marcon, associazione no profit 9dreams.</p>
             <p>
                 Modelli 3D (CC-BY 4.0):
                 <a class="underline" href="https://sketchfab.com/3d-models/meta-quest-3-65a813833dc04eeeb7d33bdca58c184c" target="_blank" rel="noopener">"Meta Quest 3" di Elin</a>,

@@ -805,3 +805,21 @@ Sì, unisci
 Sì, aggiorna
 
 ---
+
+## 2026-12-02 10:27 — Claude Code
+
+non facciamo parte del corso 9dreams, ma siamo l'associazione autofinanziata 9dreams
+
+---
+
+## 2026-12-02 10:27 — Claude Code
+
+oppure associazione noproffit
+
+---
+
+## 2026-12-02 10:27 — Claude Code
+
+noprofit
+
+---
