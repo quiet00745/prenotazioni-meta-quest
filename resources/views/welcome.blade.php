@@ -30,9 +30,9 @@
                 <x-app-logo-icon class="size-7" /> Quest
             </a>
             <div class="glass hidden items-center gap-1 rounded-full p-1.5 md:flex">
-                <a href="#top" class="rounded-full bg-white px-4 py-1.5 font-medium text-black">Home</a>
-                <a href="#visori" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Visori</a>
-                <a href="#come-funziona" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Come funziona</a>
+                <a href="#top" data-spy="#top" aria-current="true" class="rounded-full px-4 py-1.5 font-medium transition bg-white text-black">Home</a>
+                <a href="#visori" data-spy="#visori" class="rounded-full px-4 py-1.5 font-medium transition text-bone/80 hover:bg-white/10 hover:text-white">Visori</a>
+                <a href="#come-funziona" data-spy="#come-funziona" class="rounded-full px-4 py-1.5 font-medium transition text-bone/80 hover:bg-white/10 hover:text-white">Come funziona</a>
                 <a href="{{ route('now') }}" class="rounded-full px-4 py-1.5 text-bone/80 transition hover:bg-white/10 hover:text-white">Adesso</a>
             </div>
             <a href="{{ $cta }}" class="glass flex items-center gap-3 rounded-full py-1.5 pr-1.5 pl-5 font-semibold text-white transition hover:bg-white/15">
@@ -87,7 +87,7 @@
                         ['#come-funziona', 'Come funziona', '<circle cx="10" cy="10" r="7.5"/><path d="M8 7.8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.9M10 14h.01"/>'],
                         [route('now'), 'Adesso in aula', '<rect x="2.5" y="4" width="15" height="10" rx="2"/><path d="M7 17h6"/>'],
                     ] as [$href, $label, $icon])
-                        <a href="{{ $href }}" title="{{ $label }}" aria-label="{{ $label }}" @class(['flex size-11 items-center justify-center rounded-full transition', 'bg-white text-black' => $loop->first, 'text-bone/80 hover:bg-white/10 hover:text-white' => ! $loop->first])>
+                        <a href="{{ $href }}" title="{{ $label }}" aria-label="{{ $label }}" @if (str_starts_with($href, '#')) data-spy="{{ $href }}" @endif @class(['flex size-11 items-center justify-center rounded-full transition', 'bg-white text-black' => $loop->first, 'text-bone/80 hover:bg-white/10 hover:text-white' => ! $loop->first])>
                             <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icon !!}</svg>
                         </a>
                     @endforeach
@@ -311,5 +311,38 @@
             </p>
         </div>
     </footer>
+    {{-- Menu che segue lo scorrimento: la voce della sezione che si sta guardando diventa bianca
+         (sia nel menu a pillola in alto sia nella barra di icone). Una sezione è "quella attuale"
+         quando il suo inizio ha superato il 40% dello schermo; in fondo alla pagina vale l'ultima. --}}
+    <script>
+        (() => {
+            const links = [...document.querySelectorAll('[data-spy]')];
+            const ids = [...new Set(links.map((a) => a.dataset.spy))];
+            const sections = ids.map((id) => document.querySelector(id)).filter(Boolean);
+            const on = ['bg-white', 'text-black'];
+            const off = ['text-bone/80', 'hover:bg-white/10', 'hover:text-white'];
+
+            function update() {
+                const line = window.innerHeight * 0.4;
+                let current = sections[0];
+                for (const s of sections) {
+                    if (s.getBoundingClientRect().top <= line) current = s;
+                }
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                    current = sections[sections.length - 1];
+                }
+                for (const a of links) {
+                    const active = a.dataset.spy === '#' + current.id;
+                    a.classList.remove(...(active ? off : on));
+                    a.classList.add(...(active ? on : off));
+                    active ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+                }
+            }
+
+            window.addEventListener('scroll', update, { passive: true });   // solo tre misure: leggero
+            window.addEventListener('resize', update);
+            update();
+        })();
+    </script>
 </body>
 </html>
