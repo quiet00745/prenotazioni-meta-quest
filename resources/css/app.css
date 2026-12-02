@@ -20,7 +20,10 @@
     --color-lime-dark: #a8cc1f;
     --color-grape: #7c4dff;      /* secondo accento: fumetti, bordi, pannelli */
     --color-bone: #ececec;       /* testo chiaro, un po' caldo */
-    --color-panel: #141418;      /* pannelli scuri arrotondati */
+    /* Stile vetro (mix del 02/12 con l'esempio "Spaces That Inspire"): i pannelli sono vetro sfocato
+       sopra i bagliori colorati dello sfondo. bg-panel resta il nome usato in tutte le pagine. */
+    --color-panel: rgb(255 255 255 / 0.05);
+    --color-panel-solid: #141418; /* pannello pieno, dove il vetro non si leggerebbe */
     /* Grafici che confrontano le classi: colori verificati con il validatore (contrasto, daltonismo) sullo sfondo scuro. */
     --color-chart-4b: #7a9a12;
     --color-chart-ifts: #7c4dff;
@@ -78,6 +81,24 @@ select:focus[data-flux-control] {
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */
+
+/* ---------- Quest: stile vetro ---------- */
+
+/* Ogni pannello bg-panel sfoca quello che ha dietro e ha un bordo sottile di luce in alto. */
+.bg-panel {
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    backdrop-filter: blur(24px) saturate(140%);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.08);
+}
+
+/* Vetro più marcato per menu, barre e schede sopra il visore 3D. */
+@utility glass {
+    background-color: rgb(255 255 255 / 0.07);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+    backdrop-filter: blur(28px) saturate(150%);
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.12), 0 20px 50px -20px rgb(0 0 0 / 0.6);
+    border: 1px solid rgb(255 255 255 / 0.1);
+}
 
 /* ---------- Quest: animazioni "stile Apple" ---------- */
 

@@ -4,6 +4,7 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Contracts\Provider;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\User as GoogleUser;
@@ -123,6 +124,26 @@ class GoogleLoginTest extends TestCase
         $user = User::where('email', 'prof.vero@donboscosandona.it')->first();
         $this->assertSame('admin', $user->role);
         $this->assertSame('approvato', $user->status);
+    }
+
+    public function test_se_qualcuno_si_era_registrato_con_l_email_del_prof_google_gli_toglie_l_account(): void
+    {
+        config(['quest.admin_emails' => ['prof.vero@donboscosandona.it']]);
+        // Un furbo si registra con l'email del prof e una sua password.
+        $this->post(route('register.store'), [
+            'name' => 'Furbo', 'email' => 'prof.vero@donboscosandona.it', 'classe' => '4B',
+            'password' => 'password-del-furbo', 'password_confirmation' => 'password-del-furbo',
+        ]);
+        $this->post(route('logout'));
+
+        // Il prof vero entra con Google: l'account diventa suo e admin, la password del furbo non vale più.
+        $this->fakeGoogle('prof.vero@donboscosandona.it', 'google-prof');
+        $this->get(route('google.callback'));
+
+        $user = User::where('email', 'prof.vero@donboscosandona.it')->first();
+        $this->assertSame('admin', $user->role);
+        $this->assertNull($user->classe);
+        $this->assertFalse(Hash::check('password-del-furbo', $user->password));
     }
 
     public function test_al_secondo_accesso_si_ritrova_lo_stesso_utente_senza_cambiargli_ruolo_e_stato(): void

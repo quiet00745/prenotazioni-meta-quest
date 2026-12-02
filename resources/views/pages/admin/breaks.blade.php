@@ -152,6 +152,8 @@ new #[Title('Pause del trimestre')] class extends Component {
     public function save(): void
     {
         $this->validate([
+            // La classe arriva dal browser: si accettano solo le classi vere (4B, IFTS).
+            'classe' => ['required', 'in:'.implode(',', \App\Models\User::CLASSI)],
             'weekdays' => ['required', 'array', 'min:1'],
             'weekdays.*' => ['integer', 'between:1,6'],
             'starts_at' => ['required', 'date_format:H:i'],
@@ -299,7 +301,7 @@ new #[Title('Pause del trimestre')] class extends Component {
     <section class="rounded-[1.75rem] bg-white p-4 ring-1 ring-zinc-200 sm:p-5 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h2 class="font-display text-lg font-extrabold text-white uppercase">Settimana tipo</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Settimana tipo</h2>
                 <p class="text-sm text-zinc-500 dark:text-zinc-400">Uguale per tutte le settimane del trimestre. Tocca una pausa per modificarla, oppure uno spazio vuoto per aggiungerne una alla {{ $classe }} in quel giorno e a quell'ora.</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
@@ -403,7 +405,7 @@ new #[Title('Pause del trimestre')] class extends Component {
     <div class="grid gap-4 lg:grid-cols-3">
         {{-- Aggiungi / modifica --}}
         <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 lg:col-span-2 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-            <h2 class="mb-4 font-display text-lg font-extrabold text-white uppercase">
+            <h2 class="mb-4 font-display text-xl font-normal tracking-tight text-white">
                 {{ $editingId ? 'Modifica pausa' : 'Aggiungi una pausa ('.$classe.')' }}
             </h2>
             <form id="form-pausa" wire:submit="save" class="space-y-4">
@@ -436,7 +438,7 @@ new #[Title('Pause del trimestre')] class extends Component {
 
         {{-- Copia da un altro trimestre --}}
         <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-            <h2 class="mb-1 font-display text-lg font-extrabold text-white uppercase">Copia orario</h2>
+            <h2 class="mb-1 font-display text-xl font-normal tracking-tight text-white">Copia orario</h2>
             <p class="mb-4 text-sm text-zinc-500 dark:text-zinc-400">Parti dall'orario di un altro trimestre e poi cambia solo quello che serve.</p>
             <form wire:submit="copyFrom" class="space-y-3">
                 <flux:select wire:model="copyFromTermId" placeholder="Scegli il trimestre">

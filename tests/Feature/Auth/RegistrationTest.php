@@ -60,15 +60,15 @@ class RegistrationTest extends TestCase
         $this->assertSame(0, User::count());
     }
 
-    public function test_l_email_del_prof_nel_env_entra_subito_come_admin(): void
+    public function test_con_la_registrazione_nessuno_diventa_admin_neanche_con_l_email_del_prof(): void
     {
+        // Senza server di posta nessuno dimostra che l'email è sua: admin si diventa solo con Google.
         config(['quest.admin_emails' => ['prof.vero@donboscosandona.it']]);
 
         $this->post(route('register.store'), $this->form(['email' => 'prof.vero@donboscosandona.it']));
 
         $user = User::where('email', 'prof.vero@donboscosandona.it')->first();
-        $this->assertSame('admin', $user->role);
-        $this->assertSame('approvato', $user->status);
-        $this->assertNull($user->classe);
+        $this->assertSame('studente', $user->role);
+        $this->assertSame('IFTS', $user->classe);
     }
 }

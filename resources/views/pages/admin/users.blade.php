@@ -109,7 +109,7 @@ new #[Title('Utenti')] class extends Component {
 
     {{-- Utenti attivi --}}
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">Iscritti <span class="text-bone/40">· {{ $this->approved->count() }}</span></h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">Iscritti <span class="text-bone/40">· {{ $this->approved->count() }}</span></h2>
         <div class="divide-y divide-zinc-200 overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-zinc-200 dark:divide-zinc-800 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
             @foreach ($this->approved as $user)
                 <div wire:key="u-{{ $user->id }}" class="px-5 py-4">

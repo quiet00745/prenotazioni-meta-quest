@@ -56,7 +56,7 @@ new #[Title('Prestito a casa')] class extends Component {
             $days->push([
                 'date' => $day->toDateString(),
                 'label' => $day->isToday() ? 'Stasera' : ucfirst($day->locale('it')->isoFormat('ddd D MMM')),
-                'due' => ucfirst($service->dueAt($day)->locale('it')->isoFormat('ddd D MMM [alle] HH:mm')),
+                'due' => ucfirst($service->dueAt($day, $classe)->locale('it')->isoFormat('ddd D MMM [alle] HH:mm')),
             ]);
         }
 
@@ -73,7 +73,7 @@ new #[Title('Prestito a casa')] class extends Component {
         $date = $this->date ? CarbonImmutable::parse($this->date) : null;
 
         return Headset::orderBy('number')->orderBy('name')->get()->each(function (Headset $headset) use ($service, $date) {
-            $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date);
+            $headset->free = $headset->available && $date && ! $service->isTakenThatNight($headset, $date, classe: Auth::user()->classe);
             $headset->statusLabel = match (true) {
                 ! $headset->available => 'Non disponibile',
                 ! $headset->free => 'Già in prestito',
@@ -175,7 +175,7 @@ new #[Title('Prestito a casa')] class extends Component {
     @endif
 
     <section class="space-y-3">
-        <h2 class="font-display text-lg font-extrabold text-white uppercase">I tuoi prestiti</h2>
+        <h2 class="font-display text-xl font-normal tracking-tight text-white">I tuoi prestiti</h2>
         <div class="divide-y divide-white/10 overflow-hidden rounded-[1.75rem] bg-zinc-900/60 ring-1 ring-white/10">
             @forelse ($this->myLoans as $loan)
                 <div wire:key="l-{{ $loan->id }}" class="flex items-center justify-between gap-3 px-5 py-3.5">

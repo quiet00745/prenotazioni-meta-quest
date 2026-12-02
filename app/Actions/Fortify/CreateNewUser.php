@@ -12,10 +12,10 @@ use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 /**
  * Registrazione con email e password (in alternativa ad "Accedi con Google").
- * Valgono le stesse regole della richiesta di accesso con Google:
+ * Valgono le stesse regole dell'accesso con Google:
  *  - solo email della scuola (@donboscosandona.it);
  *  - l'allievo sceglie la sua classe (4B o IFTS);
- *  - l'account nasce "in attesa": finché il prof non lo accetta si vede solo la pagina di attesa.
+ *  - l'account nasce "approvato": si entra subito, senza l'approvazione del prof (decisione del 01/12).
  */
 class CreateNewUser implements CreatesNewUsers
 {
@@ -39,15 +39,15 @@ class CreateNewUser implements CreatesNewUsers
             'classe.in' => 'Classe non valida.',
         ])->validate();
 
-        $email = Str::lower($input['email']);
-        $isProf = in_array($email, config('quest.admin_emails'), true);
-
+        // Sicurezza: con email e password nessuno dimostra che l'indirizzo è davvero suo (non c'è un server di posta).
+        // Per questo chi si registra qui è SEMPRE uno studente, anche con un'email della lista QUEST_ADMIN_EMAILS:
+        // il prof diventa admin solo entrando con Google, che verifica di chi è l'email.
         $user = User::create([
             'name' => $input['name'],
-            'email' => $email,
+            'email' => Str::lower($input['email']),
             'password' => $input['password'],
-            'classe' => $isProf ? null : $input['classe'],
-            'role' => $isProf ? 'admin' : 'studente',
+            'classe' => $input['classe'],
+            'role' => 'studente',
             // Niente approvazione del prof (decisione del 01/12): si entra subito nell'app.
             'status' => 'approvato',
         ]);

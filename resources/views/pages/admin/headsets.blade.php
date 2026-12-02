@@ -115,7 +115,7 @@ new #[Title('Visori')] class extends Component {
     <div class="grid gap-4 md:grid-cols-2">
         {{-- Funzione 9: da caricare e igienizzare dopo l'uso --}}
         <section class="rounded-[1.75rem] bg-panel p-5 ring-1 ring-white/5">
-            <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
+            <h2 class="flex items-center gap-2 font-display text-xl font-normal tracking-tight text-white">
                 <flux:icon.bolt class="size-5 text-lime" /> Da caricare e pulire
             </h2>
             <div class="mt-3 space-y-2">
@@ -134,7 +134,7 @@ new #[Title('Visori')] class extends Component {
 
         {{-- Funzione 8: segnalazioni degli allievi --}}
         <section class="rounded-[1.75rem] bg-panel p-5 ring-1 ring-white/5">
-            <h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-white uppercase">
+            <h2 class="flex items-center gap-2 font-display text-xl font-normal tracking-tight text-white">
                 <flux:icon.exclamation-triangle class="size-5 text-amber-300" /> Segnalazioni aperte
             </h2>
             <div class="mt-3 space-y-2">

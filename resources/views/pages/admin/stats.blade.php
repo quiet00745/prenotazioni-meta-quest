@@ -34,7 +34,7 @@ new #[Title('Statistiche')] class extends Component {
     <header class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <p class="font-marker text-xl text-lime">Amministrazione</p>
-            <h1 class="font-display text-4xl leading-none font-black text-white uppercase sm:text-5xl">Statistiche</h1>
+            <h1 class="font-display text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl">Statistiche</h1>
             <p class="mt-1 text-bone/60">{{ $s['total'] }} pause prenotate e usate · {{ $s['period'] }}</p>
         </div>
         {{-- Filtro del periodo: uno solo, sopra tutti i grafici --}}
@@ -60,7 +60,7 @@ new #[Title('Statistiche')] class extends Component {
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- Visori più usati: barre orizzontali, una serie --}}
         <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-lg font-extrabold text-white uppercase">Visori più usati</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Visori più usati</h2>
             <ol class="mt-4 space-y-3">
                 @foreach ($s['byHeadset'] as $row)
                     <li title="{{ $row['label'] }}: {{ $row['count'] }} pause">
@@ -74,7 +74,7 @@ new #[Title('Statistiche')] class extends Component {
         {{-- Fasce orarie più piene: il colore dice la classe, e la classe è anche scritta --}}
         <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
             <div class="flex items-center justify-between gap-3">
-                <h2 class="font-display text-lg font-extrabold text-white uppercase">Fasce orarie più piene</h2>
+                <h2 class="font-display text-xl font-normal tracking-tight text-white">Fasce orarie più piene</h2>
                 <div class="flex gap-3 text-xs text-bone/70">
                     @foreach ($classColor as $classe => $color)
                         <span class="flex items-center gap-1.5"><span class="size-2.5 rounded-sm {{ $color }}"></span>{{ $classe }}</span>
@@ -95,7 +95,7 @@ new #[Title('Statistiche')] class extends Component {
 
         {{-- Giorni della settimana: barre verticali, una serie --}}
         <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-lg font-extrabold text-white uppercase">Giorni più richiesti</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Giorni più richiesti</h2>
             <div class="mt-6 flex h-44 items-end gap-3" role="img" aria-label="Prenotazioni per giorno della settimana">
                 @foreach ($s['byWeekday'] as $row)
                     <div class="flex h-full flex-1 flex-col items-center justify-end gap-2" title="{{ $row['label'] }}: {{ $row['count'] }}">
@@ -109,7 +109,7 @@ new #[Title('Statistiche')] class extends Component {
 
         {{-- Ritardi per classe: è una percentuale da leggere, non serve un grafico --}}
         <section class="rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-lg font-extrabold text-white uppercase">Ritardi nei prestiti</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Ritardi nei prestiti</h2>
             <dl class="mt-5 grid grid-cols-2 gap-4">
                 @foreach ($s['delays'] as $classe => $d)
                     <div class="rounded-2xl bg-black/30 p-4">

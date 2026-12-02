@@ -13,7 +13,7 @@
         @elseif ($eyebrow)
             <p class="font-marker text-xl text-lime">{{ $eyebrow }}</p>
         @endif
-        <h1 @class(['font-display text-4xl leading-none font-black text-white uppercase sm:text-5xl', 'mt-2' => $back])>{{ $title }}</h1>
+        <h1 @class(['font-display text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl', 'mt-2' => $back])>{{ $title }}</h1>
         {{-- La descrizione può essere un testo (description="...") o HTML (<x-slot:description>) --}}
         @if (filled((string) $description))
             <p class="mt-2 max-w-2xl text-bone/60">{{ $description }}</p>

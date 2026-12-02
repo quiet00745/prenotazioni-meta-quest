@@ -76,12 +76,11 @@ new #[Title('Trimestri')] class extends Component {
     {
         $term = Term::findOrFail($id);
 
-        // Eliminare un trimestre cancellerebbe anche pause e prenotazioni: lo si impedisce se ce ne sono di future.
-        $futureBookings = $term->breaks()
-            ->whereHas('bookings', fn ($q) => $q->whereNull('cancelled_at')->whereDate('date', '>=', today()->toDateString()))
-            ->exists();
-        if ($futureBookings) {
-            Flux::toast(variant: 'danger', heading: 'Non si può eliminare', text: 'Ci sono prenotazioni future in questo trimestre.');
+        // Eliminare un trimestre cancellerebbe anche le sue pause e TUTTE le prenotazioni collegate,
+        // comprese quelle passate (storico, statistiche, esportazioni): lo si impedisce se ce n'è anche una sola.
+        $hasBookings = $term->breaks()->whereHas('bookings')->exists();
+        if ($hasBookings) {
+            Flux::toast(variant: 'danger', heading: 'Non si può eliminare', text: 'Questo trimestre ha già delle prenotazioni: eliminandolo si perderebbe lo storico. Puoi modificarne le date o le pause.');
 
             return;
         }
@@ -102,7 +101,7 @@ new #[Title('Trimestri')] class extends Component {
             <div wire:key="term-{{ $term->id }}" class="flex flex-col gap-4 rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 sm:flex-row sm:items-center sm:justify-between dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
                 <div>
                     <div class="flex items-center gap-2">
-                        <p class="font-display text-lg font-extrabold text-white uppercase">{{ $term->name }}</p>
+                        <p class="font-display text-xl font-normal tracking-tight text-white">{{ $term->name }}</p>
                         @if ($current)
                             <span class="rounded-full bg-lime/15 px-2 py-0.5 text-xs font-semibold text-lime">In corso</span>
                         @endif
@@ -125,7 +124,7 @@ new #[Title('Trimestri')] class extends Component {
 
     {{-- Form crea / modifica --}}
     <section class="rounded-[1.75rem] bg-white p-5 ring-1 ring-zinc-200 dark:bg-zinc-900/60 dark:backdrop-blur-xl dark:ring-white/10">
-        <h2 class="mb-4 font-display text-lg font-extrabold text-white uppercase">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
+        <h2 class="mb-4 font-display text-xl font-normal tracking-tight text-white">{{ $editingId ? 'Modifica trimestre' : 'Nuovo trimestre' }}</h2>
         <form wire:submit="save" class="grid gap-4 sm:grid-cols-3">
             <flux:input wire:model="name" label="Nome" placeholder="es. 2° trimestre" />
             <flux:input wire:model="starts_on" type="date" label="Inizio" />

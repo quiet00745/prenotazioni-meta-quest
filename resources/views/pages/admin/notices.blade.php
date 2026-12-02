@@ -74,14 +74,28 @@ new #[Title('Avvisi e chiusure')] class extends Component {
             'reason.required' => 'Scrivi il motivo (es. gita, verifica, vacanze).',
         ]);
 
-        ClosureDay::create([
+        $closure = ClosureDay::create([
             'starts_on' => $data['startsOn'],
             'ends_on' => $data['closureEndsOn'] ?: $data['startsOn'],   // un giorno solo se la fine è vuota
             'classe' => $data['classe'] ?: null,
             'reason' => $data['reason'],
         ]);
+
+        // Le prenotazioni già fatte per quei giorni (della classe chiusa, o di tutti) vengono annullate
+        // con il motivo: chi aveva prenotato vede l'avviso in dashboard e può prenotare un altro giorno.
+        $cancelled = \App\Models\Booking::notCancelled()
+            ->whereDate('date', '>=', $closure->starts_on->toDateString())
+            ->whereDate('date', '<=', $closure->ends_on->toDateString())
+            ->when($closure->classe, fn ($q) => $q->whereHas('schoolBreak', fn ($b) => $b->where('classe', $closure->classe)))
+            ->with('schoolBreak')
+            ->get()
+            ->filter(fn ($booking) => $booking->startsAt()->isFuture())
+            ->each(fn ($booking) => $booking->update(['cancelled_at' => now(), 'cancel_reason' => "Giorno di chiusura: {$closure->reason}"]))
+            ->count();
+
         $this->reset('startsOn', 'closureEndsOn', 'classe', 'reason');
-        Flux::toast(variant: 'success', text: 'Chiusura aggiunta: in quei giorni non si prenota.');
+        Flux::toast(variant: 'success', text: 'Chiusura aggiunta: in quei giorni non si prenota.'
+            .($cancelled ? " Annullate {$cancelled} prenotazioni già fatte." : ''));
     }
 
     public function removeClosure(int $id): void
@@ -94,13 +108,13 @@ new #[Title('Avvisi e chiusure')] class extends Component {
 <div class="mx-auto w-full max-w-5xl space-y-8">
     <header>
         <p class="font-marker text-xl text-lime">Amministrazione</p>
-        <h1 class="font-display text-4xl leading-none font-black text-white uppercase sm:text-5xl">Avvisi e chiusure</h1>
+        <h1 class="font-display text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl">Avvisi e chiusure</h1>
     </header>
 
     <div class="grid gap-6 lg:grid-cols-2">
         {{-- Funzione 16: messaggio a tutti --}}
         <section class="space-y-4 rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-xl font-extrabold text-white uppercase">Messaggio a tutti</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Messaggio a tutti</h2>
             <p class="text-sm text-bone/60">Compare in home, nella dashboard e nella pagina Adesso.</p>
             <form wire:submit="publish" class="space-y-4">
                 <flux:textarea wire:model="message" label="Messaggio" rows="2" placeholder="es. Mercoledì i visori sono fuori uso per l'aggiornamento" />
@@ -124,7 +138,7 @@ new #[Title('Avvisi e chiusure')] class extends Component {
 
         {{-- Funzione 17: giorni di chiusura --}}
         <section class="space-y-4 rounded-[2rem] bg-panel p-6 ring-1 ring-white/5">
-            <h2 class="font-display text-xl font-extrabold text-white uppercase">Giorni di chiusura</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Giorni di chiusura</h2>
             <p class="text-sm text-bone/60">Gite, verifiche, vacanze: in quei giorni non si prenotano pause e non si chiedono prestiti.</p>
             <form wire:submit="addClosure" class="grid gap-4 sm:grid-cols-2">
                 <flux:input wire:model="startsOn" type="date" label="Dal" />

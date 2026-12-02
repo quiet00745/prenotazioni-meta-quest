@@ -72,7 +72,7 @@ App funzionante, ANALISI.md, CLAUDE.md, prompt.md, README.md (installazione e av
 
 - Permessi dei subadmin: lista JSON in `users.permissions`, scelti dal prof.
 - Classi: colonna di testo (`4B`, `IFTS`), niente tabella a parte.
-- Login: "Accedi con Google" (solo @donboscosandona.it, compare solo se nel .env ci sono le chiavi Google) oppure Registrati con email della scuola + classe. **Nessuna approvazione del prof** (decisa il 30/11, tolta dagli autori il 01/12): si entra subito; chi entra con Google la prima volta sceglie solo la classe. Le email in `QUEST_ADMIN_EMAILS` (.env) entrano come admin.
+- Login: "Accedi con Google" (solo @donboscosandona.it, compare solo se nel .env ci sono le chiavi Google) oppure Registrati con email della scuola + classe. **Nessuna approvazione del prof** (decisa il 30/11, tolta dagli autori il 01/12): si entra subito; chi entra con Google la prima volta sceglie solo la classe. Le email in `QUEST_ADMIN_EMAILS` (.env) diventano admin solo con Google; con Registrati si è sempre studenti, e quando Google si collega a un account registrato a mano la vecchia password smette di valere (controllo generale del 02/12). L'email non si cambia dal profilo.
 - Le chiavi Google (`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`) vanno SOLO nel `.env`, mai nel repository.
 - Anche il prof (admin) può prenotare e chiedere prestiti; solo il prof può sbloccare un allievo (svuota `blocked_at`).
 - Regole di prenotazione e prestito: vedi ANALISI.md (R11–R15, R23–R30).

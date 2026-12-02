@@ -122,7 +122,7 @@ Senza queste chiavi l'app funziona con gli utenti di prova; il pulsante "Accedi 
    QUEST_ADMIN_EMAILS=email-del-prof@donboscosandona.it
    ```
 
-Solo gli account `@donboscosandona.it` possono entrare: al primo accesso l'allievo sceglie la classe e usa subito l'app. Le email in `QUEST_ADMIN_EMAILS` entrano subito come admin.
+Solo gli account `@donboscosandona.it` possono entrare: al primo accesso l'allievo sceglie la classe e usa subito l'app. Le email in `QUEST_ADMIN_EMAILS` diventano admin **solo entrando con Google** (che dimostra di chi è l'email); con "Registrati" si è sempre studenti. L'email non si cambia dal profilo.
 
 ## Test
 

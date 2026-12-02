@@ -59,7 +59,7 @@ new #[Title('Segnala un problema')] class extends Component {
 <div class="mx-auto w-full max-w-3xl space-y-8">
     <header>
         <p class="font-marker text-xl text-lime">Qualcosa non va?</p>
-        <h1 class="font-display text-4xl leading-none font-black text-white uppercase sm:text-5xl">Segnala un problema</h1>
+        <h1 class="font-display text-4xl leading-[1.05] font-light tracking-tight text-white sm:text-5xl">Segnala un problema</h1>
         <p class="mt-2 text-bone/60">Controller scarico, lente sporca, cinghia rotta: avvisa il prof così lo sistema prima della prossima pausa.</p>
     </header>
 
@@ -87,7 +87,7 @@ new #[Title('Segnala un problema')] class extends Component {
 
     @if ($this->myReports->isNotEmpty())
         <section class="space-y-3">
-            <h2 class="font-display text-xl font-extrabold text-white uppercase">Le tue segnalazioni</h2>
+            <h2 class="font-display text-xl font-normal tracking-tight text-white">Le tue segnalazioni</h2>
             @foreach ($this->myReports as $report)
                 <div wire:key="my-{{ $report->id }}" class="flex items-start justify-between gap-4 rounded-2xl bg-panel p-4 ring-1 ring-white/5">
                     <div>
