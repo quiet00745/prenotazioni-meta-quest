@@ -6,34 +6,33 @@
 |---|---|---|---|---|---|
 | F1 | Vasile Negru | allievo, utilizzatore dei visori | esperienza diretta | 30/11 | esigenze raccolte |
 | F2 | Filippo Marcon | allievo, utilizzatore dei visori | esperienza diretta | 30/11 | esigenze raccolte |
-| F3 | Compagni di classe | utilizzatori | richiesta di intervista | 30/11 | nessuna risposta |
-| F4 | Docenti / prof | committente, gestore dei visori | richiesta di intervista | 30/11 | nessuna risposta |
-
-> Da completare: indicare per ogni esigenza chi l'ha espressa (F1, F2…) e aggiungere eventuali nuove fonti.
+| F3 | Prof. Andrea Ros | docente, committente e responsabile dei visori | chiesto a voce in classe | 30/11 – 01/12 | esigenze confermate |
+| F4 | Classe 4B | allievi, utilizzatori dei visori | chiesto a voce in classe | 30/11 – 01/12 | esigenze confermate |
+| F5 | Classe IFTS | allievi, utilizzatori dei visori | chiesto a voce in classe | 30/11 – 01/12 | esigenze confermate |
 
 ## 2. Esigenze emerse
 
 | ID | Esigenza | Fonte |
 |---|---|---|
-| E1 | L'app deve avere un aspetto futuristico, in stile Apple (pulito, elegante) | F1, F2 |
-| E2 | Si accede con l'account scolastico | F1, F2 |
-| E3 | Possono accedere solo gli allievi della 4B e dell'IFTS | F1, F2 |
-| E4 | L'app deve essere semplice e intuitiva | F1, F2 |
-| E5 | Gli orari devono poter essere modificati facilmente, perché cambiano ogni trimestre (3 trimestri) | F1, F2 |
-| E6 | I visori vanno distribuiti in modo equo: chi ha una prenotazione non deve poterne accumulare altre e non deve poter usare il visore in due pause di fila | F1, F2 |
-| E7 | Chi gestisce deve sapere in anticipo chi arriva: niente cambi all'ultimo momento | F1, F2 |
-| E8 | Il prof è il responsabile e deve poter delegare alcuni compiti ad allievi di fiducia, scegliendo lui cosa possono fare | F1, F2 |
-| E9 | Gli allievi devono poter proporre nuove app per i visori e far capire quali sono le più richieste | F1, F2 |
-| E10 | Il prof decide quali app proposte approvare o acquistare | F1, F2 |
-| E11 | Un visore guasto o scarico non deve essere prenotabile | F1, F2 |
-| E12 | Gli allievi devono poter portare un visore a casa, con l'obbligo di riportarlo il giorno dopo | F1, F2 |
-| E13 | Chi non riporta il visore in tempo deve essere penalizzato | F1, F2 |
-| E14 | Anche il prof deve poter prenotare i visori | F1, F2 |
-| E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2 |
-| E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2 |
-| E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2 |
-| E18 | ~~Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta~~ → rivista dagli autori il 01/12: chi si registra con l'email della scuola entra subito, senza aspettare il prof | F1, F2 |
-| E19 | Le classi sono a scuola in giorni diversi (l'IFTS da lunedì a mercoledì, la 4B giovedì e venerdì) e il calendario delle pause di ogni trimestre deve rispecchiarlo ed essere facile da modificare | F1, F2 |
+| E1 | L'app deve avere un aspetto futuristico, in stile Apple (pulito, elegante) | F1, F2, F3, F4, F5 |
+| E2 | Si accede con l'account scolastico | F1, F2, F3, F4, F5 |
+| E3 | Possono accedere solo gli allievi della 4B e dell'IFTS | F1, F2, F3, F4, F5 |
+| E4 | L'app deve essere semplice e intuitiva | F1, F2, F3, F4, F5 |
+| E5 | Gli orari devono poter essere modificati facilmente, perché cambiano ogni trimestre (3 trimestri) | F1, F2, F3, F4, F5 |
+| E6 | I visori vanno distribuiti in modo equo: chi ha una prenotazione non deve poterne accumulare altre e non deve poter usare il visore in due pause di fila | F1, F2, F3, F4, F5 |
+| E7 | Chi gestisce deve sapere in anticipo chi arriva: niente cambi all'ultimo momento | F1, F2, F3, F4, F5 |
+| E8 | Il prof è il responsabile e deve poter delegare alcuni compiti ad allievi di fiducia, scegliendo lui cosa possono fare | F1, F2, F3, F4, F5 |
+| E9 | Gli allievi devono poter proporre nuove app per i visori e far capire quali sono le più richieste | F1, F2, F3, F4, F5 |
+| E10 | Il prof decide quali app proposte approvare o acquistare | F1, F2, F3, F4, F5 |
+| E11 | Un visore guasto o scarico non deve essere prenotabile | F1, F2, F3, F4, F5 |
+| E12 | Gli allievi devono poter portare un visore a casa, con l'obbligo di riportarlo il giorno dopo | F1, F2, F3, F4, F5 |
+| E13 | Chi non riporta il visore in tempo deve essere penalizzato | F1, F2, F3, F4, F5 |
+| E14 | Anche il prof deve poter prenotare i visori | F1, F2, F3, F4, F5 |
+| E15 | Il prof deve poter rimediare a un blocco sbagliato | F1, F2, F3, F4, F5 |
+| E16 | L'app deve sembrare una pagina prodotto in stile Apple, con il modello 3D dei visori | F1, F2, F3, F4, F5 |
+| E17 | La scuola ha due modelli di visore: 4 Meta Quest 3 e 1 Meta Quest 2 | F1, F2, F3, F4, F5 |
+| E18 | ~~Il prof deve decidere chi può usare l'app: gli allievi entrano con Google ma il prof accetta o rifiuta ogni richiesta~~ → rivista dagli autori il 01/12: chi si registra con l'email della scuola entra subito, senza aspettare il prof | F1, F2, F3, F4, F5 |
+| E19 | Le classi sono a scuola in giorni diversi (l'IFTS da lunedì a mercoledì, la 4B giovedì e venerdì) e il calendario delle pause di ogni trimestre deve rispecchiarlo ed essere facile da modificare | F1, F2, F3, F4, F5 |
 
 ## 3. Decisioni prese dagli autori
 

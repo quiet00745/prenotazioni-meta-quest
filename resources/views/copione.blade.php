@@ -34,7 +34,7 @@
             'E Quest si installa sul telefono come una vera app, con la sua icona.',
         ]],
         ['Vasile', '5 · Le esigenze', '1 min', [
-            'Non abbiamo inventato queste funzioni: siamo partiti da chi i visori li usa davvero, cioè noi e i nostri compagni.',
+            'Non abbiamo inventato queste funzioni: siamo partiti da chi i visori li usa e li gestisce. Abbiamo chiesto in classe al professor Ros, ai compagni della 4B e a quelli dell\'IFTS, e abbiamo aggiunto la nostra esperienza.',
             'Abbiamo raccolto diciannove esigenze e le abbiamo trasformate in quarantanove requisiti. Ogni requisito è collegato alla sua esigenza e alla pagina dell\'app dove si trova: è tutto scritto nel file ANALISI.md.',
             'Adesso Filippo vi fa vedere perché funziona davvero.',
         ]],
