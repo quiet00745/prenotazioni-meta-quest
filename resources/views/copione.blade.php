@@ -63,7 +63,7 @@
             'Le decisioni le abbiamo prese noi: Claude ci proponeva le opzioni, noi sceglievamo e poi controllavamo il risultato nel browser e con i test. Ogni prompt è registrato in prompt.md.',
         ]],
         ['Filippo', '9 · Come l\'abbiamo costruita', '30 s', [
-            'Su GitHub abbiamo usato un branch per ogni funzione e un commit per ogni passo che funzionava: più di centotrenta commit.',
+            'Su GitHub abbiamo usato un branch per ogni funzione e un commit per ogni passo che funzionava: più di centoquaranta commit.',
             'Il repository è condiviso con il prof, e i file riservati come il .env non sono mai stati caricati.',
         ]],
         ['Vasile', '10 · Chiusura', '15 s', [

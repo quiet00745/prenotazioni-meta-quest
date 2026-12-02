@@ -9,11 +9,11 @@
 
     $headsets = Headset::count();
 
-    // Numeri del progetto mostrati nelle slide (aggiornati il 01/12, prima della consegna).
-    $tests = 138;
-    $commits = 130;
-    $branches = 28;
-    $prompts = 100;
+    // Numeri del progetto mostrati nelle slide (aggiornati il 02/12, dopo il controllo generale).
+    $tests = 146;
+    $commits = 140;
+    $branches = 31;
+    $prompts = 110;
 @endphp
 <html lang="it" class="dark">
 <head>
