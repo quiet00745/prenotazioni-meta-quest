@@ -829,3 +829,15 @@ noprofit
 Sì, correggi
 
 ---
+
+## 2026-12-02 10:30 — Claude Code
+
+Fatto
+
+---
+
+## 2026-12-02 10:31 — Claude Code
+
+la sezione slide, animala un po tra una slide e l'altra ricreando l'effetto del visore 3d che si muove scorrendo spostando pero le scritte in modo che non si sovvrapongano al visore
+
+---
